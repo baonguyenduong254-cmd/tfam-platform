@@ -125,5 +125,29 @@
   "romeo_harkon": {
     "uniform": "/wardrobe/official234/romeo_harkon-uniform.webp",
     "office": "/wardrobe/official234/romeo_harkon-office.webp"
+  },
+  "teressa": {
+    "uniform": "/portraits/castilian-dossiers-v1/teressa-hero.webp"
+  },
+  "vilezia_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/vilezia_mendoza-hero.webp"
+  },
+  "luna_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/luna_mendoza-hero.webp"
+  },
+  "ilumina_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/ilumina_mendoza-hero.webp"
+  },
+  "mirana_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/mirana_mendoza-hero.webp"
+  },
+  "carrera_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/carrera_mendoza-hero.webp"
+  },
+  "evana_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/evana_mendoza-hero.webp"
+  },
+  "anatasia_mendoza": {
+    "uniform": "/portraits/castilian-dossiers-v1/anatasia_mendoza-hero.webp"
   }
 }

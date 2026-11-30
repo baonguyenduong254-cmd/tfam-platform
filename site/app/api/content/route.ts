@@ -1,3 +1,4 @@
+import {CASTILIAN_DOSSIER_REVISION, upgradeCastilianDossiers} from '../../../lib/castilian-dossier-upgrade';
 import { withCharacterPortraits } from '../../../lib/character-portraits';
 import { env } from 'cloudflare:workers';
 import seed from '../../../lib/seed.json';
@@ -7,10 +8,10 @@ export async function GET(){
  try{
   const db=env.DB!;
   let row=await db.prepare('SELECT body, revision FROM content WHERE id = ?').bind('atlas').first<{body:string;revision:number}>();
-  if(!row)return Response.json({data:withCharacterPortraits(upgradeAtlas(seed)),revision:0},{headers:{'Cache-Control':'no-store'}});
+  if(!row)return Response.json({data:withCharacterPortraits(upgradeCastilianDossiers(upgradeAtlas(seed))),revision:0},{headers:{'Cache-Control':'no-store'}});
   let data=JSON.parse(row.body);
-  if((data.atlasRevision||0)<25){
-   const upgraded=upgradeAtlas(data);
+  if((data.atlasRevision||0)<25||(data.castilianDossierRevision||0)<CASTILIAN_DOSSIER_REVISION){
+   const upgraded=upgradeCastilianDossiers(upgradeAtlas(data));
    const update=await db.prepare('UPDATE content SET body=?, revision=revision+1 WHERE id=? AND revision=?').bind(JSON.stringify(upgraded),'atlas',row.revision).run();
    if(update.meta.changes){data=upgraded;row.revision+=1;}
    else{row=await db.prepare('SELECT body, revision FROM content WHERE id = ?').bind('atlas').first<{body:string;revision:number}>();if(!row)throw Error('Content disappeared');data=JSON.parse(row.body);}
