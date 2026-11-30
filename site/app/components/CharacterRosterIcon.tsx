@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {assetUrl} from '../../lib/media/asset-url';
+import {castilianPortraitPath} from '../../lib/castilian-dossier-art';
 import seatIcons from '../../lib/character-seat-icons.json';
 
 import studioIcons from '../../lib/character-seat-studio-icons.json';
@@ -85,11 +86,13 @@ const v270Icons = new Set([
 ]);
 
 export function hasOfficialRosterIcon(characterId?: string): boolean {
-  return !!characterId && (studioIconIds.has(characterId) || seatIconIds.has(characterId) || officialIcons.has(characterId) || v270Icons.has(characterId));
+  return !!characterId && (!!castilianPortraitPath(characterId) || studioIconIds.has(characterId) || seatIconIds.has(characterId) || officialIcons.has(characterId) || v270Icons.has(characterId));
 }
 
 export function rosterIconPath(characterId?: string): string | undefined {
   if (!characterId) return undefined;
+  const portrait = castilianPortraitPath(characterId);
+  if (portrait) return portrait;
   if (studioIconIds.has(characterId)) return '/portraits/seat-studio-hd/' + characterId + '.webp';
   if (characterId === 'juliet_spencer') return '/portraits/seat/juliet.png';
   if (characterId === 'evelyne_vesper') return '/portraits/seat/evelyne.png';
