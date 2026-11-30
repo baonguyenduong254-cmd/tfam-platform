@@ -4,6 +4,7 @@ const portraits = new Set(ids);
 const assetFolder = '/portraits/castilian-dossiers-v1';
 
 export function castilianPortraitPath(id: string): string | undefined {
+  if (id === 'teressa') return `${assetFolder}/teressa-portrait-v2.webp`;
   return portraits.has(id) ? `${assetFolder}/${id}-portrait.webp` : undefined;
 }
 

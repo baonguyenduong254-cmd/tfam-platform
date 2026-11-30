@@ -5,7 +5,7 @@ import {restoreMissingGuardEntries} from './castilian-guard-register';
 
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 3;
+export const CASTILIAN_DOSSIER_REVISION = 4;
 
 export function upgradeCastilianDossiers<T extends {characters?: Character[]; castilianDossierRevision?: number}>(data: T): T {
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;
@@ -15,7 +15,7 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
   const presented = withCastilianPresentation(data);
   const characters = restoreMissingGuardEntries(presented.characters || []).map(character => {
     const portrait = castilianPortraitPath(character.id);
-    const art = revision < 2 && portrait
+    const art = portrait && (revision < 2 || character.id === 'teressa')
       ? {...character, portrait_asset: portrait, portrait_thumbnail: portrait}
       : character;
     const guard = guardById.get(character.id);

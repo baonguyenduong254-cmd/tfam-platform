@@ -127,27 +127,35 @@
     "office": "/wardrobe/official234/romeo_harkon-office.webp"
   },
   "teressa": {
-    "uniform": "/portraits/castilian-dossiers-v1/teressa-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/teressa-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/teressa-office.webp"
   },
   "vilezia_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/vilezia_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/vilezia_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/vilezia_mendoza-office.webp"
   },
   "luna_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/luna_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/luna_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/luna_mendoza-office.webp"
   },
   "ilumina_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/ilumina_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/ilumina_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/ilumina_mendoza-office.webp"
   },
   "mirana_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/mirana_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/mirana_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/mirana_mendoza-office.webp"
   },
   "carrera_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/carrera_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/carrera_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/carrera_mendoza-office.webp"
   },
   "evana_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/evana_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/evana_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/evana_mendoza-office.webp"
   },
   "anatasia_mendoza": {
-    "uniform": "/portraits/castilian-dossiers-v1/anatasia_mendoza-hero.webp"
+    "uniform": "/wardrobe/mendoza-v1/anatasia_mendoza-uniform.webp",
+    "office": "/wardrobe/mendoza-v1/anatasia_mendoza-office.webp"
   }
 }
