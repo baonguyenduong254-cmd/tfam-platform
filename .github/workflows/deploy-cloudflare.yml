@@ -81,6 +81,24 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/sync-dossier-r2.mjs
 
+      - name: Checkout immutable exhibit artwork
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9f0a5fafd03d20d0f81c7440db1b52a7cb8d9249
+          path: .vestigium-r2-upload
+          sparse-checkout: .github/vestigium-r2
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Upload and verify Castilian Vestigium artwork
+        if: steps.check_secrets.outputs.ready == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/sync-castilian-vestigium-r2.mjs
+
       - name: Build production bundle
         if: steps.check_secrets.outputs.ready == 'true'
         working-directory: site
@@ -95,6 +113,19 @@ jobs:
           CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
         run: node scripts/prepare-cloudflare-deploy.mjs
 
+      - name: Verify canonical links and public R2 assets
+        if: steps.check_secrets.outputs.ready == 'true'
+        working-directory: site
+        run: node scripts/check-castilian-vestigium-sync.mjs --remote-art
+
+      - name: Verify production D1 before deploying
+        if: steps.check_secrets.outputs.ready == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/verify-castilian-vestigium-release.mjs
+
       - name: Deploy to Cloudflare Workers
         if: steps.check_secrets.outputs.ready == 'true'
         working-directory: site
@@ -102,6 +133,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy --config dist/server/wrangler.cloudflare.json
+
+      - name: Verify live Worker and migrated character dossiers
+        if: steps.check_secrets.outputs.ready == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/verify-castilian-vestigium-release.mjs --after
 
       - name: Delete retired male wardrobe objects
         if: steps.check_secrets.outputs.ready == 'true' && github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Retire male wardrobe artwork')

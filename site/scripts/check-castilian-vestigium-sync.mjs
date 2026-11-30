@@ -39,7 +39,7 @@ if (process.argv.includes('--remote-art')) {
   for (const name of art) {
     const key = files['/vestigium/art/' + name];
     assert.ok(key, name + ' missing from published paths');
-    const result = await fetch(baseUrl + '/' + key, {method:'HEAD', signal:AbortSignal.timeout(15_000)});
+    const result = await fetch(baseUrl + '/' + key + '?verify=' + Date.now(), {method:'HEAD', signal:AbortSignal.timeout(15_000)});
     assert.equal(result.status, 200, key);
     assert.match(result.headers.get('content-type') || '', /^image\/webp/i);
   }

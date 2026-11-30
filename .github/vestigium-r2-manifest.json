@@ -1,0 +1,203 @@
+{
+  "files": [
+    {
+      "name": "vestigium_arm_excalibur.webp",
+      "bytes": 38614,
+      "sha256": "4c0ab79acfa9a490d19e21f6a7f7c8677737e2ed5c4b0201cc9f983f498198e4"
+    },
+    {
+      "name": "vestigium_arm_exilium.webp",
+      "bytes": 149588,
+      "sha256": "16043b91e78b3d31fdb971fc65532f527d44a2213e651cd01caec86190af053a"
+    },
+    {
+      "name": "vestigium_arm_lanza_corona.webp",
+      "bytes": 91570,
+      "sha256": "59718ba357b542010472779b79a8f424d91dd6c28cae58ee42235aa002db3f95"
+    },
+    {
+      "name": "vestigium_arm_lex_silentium.webp",
+      "bytes": 55648,
+      "sha256": "81e3f2de4f26b6647623f88ef49198e063c2cd060c07b1da644d52cc5abf54ba"
+    },
+    {
+      "name": "vestigium_rg_01_speculum.webp",
+      "bytes": 157578,
+      "sha256": "2fe27cb077473dc115c8228338abe47a901c958841045475df10ca45392dcf88"
+    },
+    {
+      "name": "vestigium_rg_02_sutura.webp",
+      "bytes": 147022,
+      "sha256": "73d949893f939dc2d453dbf3ad35e48cdc3a8e9f4b79b75bff356ddaad2a9c06"
+    },
+    {
+      "name": "vestigium_rg_03_vinculum.webp",
+      "bytes": 98266,
+      "sha256": "b62c811ae96ef4d6c985fead1231fbcced6ce54f07e7c91d83b723976c695504"
+    },
+    {
+      "name": "vestigium_rg_04_zodiacum.webp",
+      "bytes": 228606,
+      "sha256": "12ea16ae38587983acf671156a20b69a8444d270af20faf90563e23ad8f2e36a"
+    },
+    {
+      "name": "vestigium_rg_05_pentaprisma.webp",
+      "bytes": 192312,
+      "sha256": "ce3c98b0bf0402d4e1f5d4759e8e7abb6a9b1a02d8007a89861babcd4c130242"
+    },
+    {
+      "name": "vestigium_rg_06_penitencia.webp",
+      "bytes": 37164,
+      "sha256": "b1056529e2ec065726accbb9262dbdd47e23602e07c99e5f190300606b7c681b"
+    },
+    {
+      "name": "vestigium_rg_07_absolucion.webp",
+      "bytes": 55424,
+      "sha256": "aedfb21d55016c5393b3b972275e631e98701953ba790e23db292ff379983fbd"
+    },
+    {
+      "name": "vestigium_rg_08_octava_forja.webp",
+      "bytes": 98990,
+      "sha256": "d50531f3b5b6e8962f19252164f4dbb50e11ef474b12a5531f8cb7cbb855405a"
+    },
+    {
+      "name": "vestigium_rg_10_lys_invicta.webp",
+      "bytes": 239888,
+      "sha256": "23e3a516b215457cdce0f2621539d598474e38fb39ea5b37a7d633b5369344a7"
+    },
+    {
+      "name": "vestigium_rg_11_danse_macabre.webp",
+      "bytes": 156446,
+      "sha256": "c9b30ac6fa9e0a4bbc7537f592f1cb94100dcc0ce67a4814ddf00586e4088a16"
+    },
+    {
+      "name": "vestigium_rg_12_oathbreaker.webp",
+      "bytes": 132404,
+      "sha256": "ad60723e2e8978c1b069720ea9ba41221aab85af38425e9bc3cfa1c8a577d6fe"
+    },
+    {
+      "name": "vestigium_rg_13_corona_lunae.webp",
+      "bytes": 106684,
+      "sha256": "b0b6f62dbb1aef24608d5f9e660154c877c983c96dcf35708ccf2f5d600be3b9"
+    },
+    {
+      "name": "vestigium_rg_18_corrida.webp",
+      "bytes": 64576,
+      "sha256": "b71c66c503638b0f6e6a55955a3e306bec14315e4477ba16973f51ca0671d0be"
+    },
+    {
+      "name": "vestigium_rg_22_northwall.webp",
+      "bytes": 165728,
+      "sha256": "fb17c4173a54fb924ab1a8d8282364a9682231b619dfe5c22508b4b5b35cbdf6"
+    },
+    {
+      "name": "vestigium_rg_25_gravitas.webp",
+      "bytes": 36742,
+      "sha256": "dc3165338cbbb97a8ba94dcffc7a2f1ae8bcb8600112ca1eaf0e20bdc5580c03"
+    },
+    {
+      "name": "vestigium_rg_26_sanguis_solis.webp",
+      "bytes": 127642,
+      "sha256": "f5199ffbf374ae8b546b3b95e2ff7d7e45105dd2cd0d218baafd13a7b17a5957"
+    },
+    {
+      "name": "vestigium_rg_28_coup_de_grace.webp",
+      "bytes": 64392,
+      "sha256": "da2ef9f311f9294c85793969c3cebd9ea853b25e4087083195c8c5060d91fa31"
+    },
+    {
+      "name": "vestigium_rg_32_winterthorn.webp",
+      "bytes": 95132,
+      "sha256": "4690aaf4739cb0bcd4e1001cad0e39c7fd84b655a5041a2057c664d2a0d0430d"
+    },
+    {
+      "name": "vestigium_rg_34_rosarium.webp",
+      "bytes": 67086,
+      "sha256": "411477158949310c2db51cf512fa8c618ca91f95dc83193a7aab467d1ead8d96"
+    },
+    {
+      "name": "vestigium_rg_37_trilogia_animas.webp",
+      "bytes": 69500,
+      "sha256": "22c4a4cf197e3a806a0ab66cd7b93e8b9fa59e2e855aafea7460c5f764c8ad76"
+    },
+    {
+      "name": "vestigium_rg_42_skoll_hati.webp",
+      "bytes": 167124,
+      "sha256": "669cd9c3ef67529fb7e249adb287c19c4cf7ab862f103598d053ab1ee281c514"
+    },
+    {
+      "name": "vestigium_rg_43_dissonantia.webp",
+      "bytes": 89480,
+      "sha256": "83cced33d93a42cb29a9251f238b93526e8cb305f1675c4783035f0ecfd7ae6f"
+    },
+    {
+      "name": "vestigium_rg_44_sarab.webp",
+      "bytes": 74022,
+      "sha256": "0742d62afdb7c7e81cfcc9ee762e35af06f2d867a7e895a8361391a1423e5b8d"
+    },
+    {
+      "name": "vestigium_rg_52_gleipnir.webp",
+      "bytes": 205088,
+      "sha256": "9b58e9bded9c30e9431f9886f27103a4c140828e9c252e78227cc186a4a41124"
+    },
+    {
+      "name": "vestigium_rg_55_qamar.webp",
+      "bytes": 154420,
+      "sha256": "b036e5a72cbfee8b1fa3df0112161ad81abdcf056ae92deb192fb09b8094b6ef"
+    },
+    {
+      "name": "vestigium_rg_56_fiat_lux.webp",
+      "bytes": 62828,
+      "sha256": "2dbec7079a4200db77f84e6be8eacb9311633a19ec55e8349095164e356fb53d"
+    },
+    {
+      "name": "vestigium_rg_62_vacio_celeste.webp",
+      "bytes": 121656,
+      "sha256": "b31487bb1a6588ba00d7446deea733728666ae63442a51e87d438c2173cfa9e1"
+    },
+    {
+      "name": "vestigium_rg_68_teatro_marionetas.webp",
+      "bytes": 70092,
+      "sha256": "ad68d3fb8aaab54402bc2905ec0ef44490cd65d4a8e2cf00fb33a985294b2ecb"
+    },
+    {
+      "name": "vestigium_rg_70_sentencia.webp",
+      "bytes": 134362,
+      "sha256": "41babf42fb29fa8a740782bcc038ced68415da3a966f9acb879d8fc7e64df748"
+    },
+    {
+      "name": "vestigium_rg_81_vincula_animata.webp",
+      "bytes": 212196,
+      "sha256": "c6f6a415096891871306837fa615b3f2f024f80b48c916b93a9130736bb96f21"
+    },
+    {
+      "name": "vestigium_rg_88_haute_couture.webp",
+      "bytes": 116886,
+      "sha256": "f86cf4ba88e94883958f3cbfe1643b7ee4fc93da19007d457989a216061a4196"
+    },
+    {
+      "name": "vestigium_rg_89_orbis.webp",
+      "bytes": 196632,
+      "sha256": "23149dee5d84d9d69d105123e233d8f7b4c4b379e57905c84afe5585e7a32855"
+    },
+    {
+      "name": "vestigium_rg_90_akano.webp",
+      "bytes": 87944,
+      "sha256": "13309522552da587c1d69b05e698d5d5a96f6d01ffe8eb69b061fd59e4b8856e"
+    },
+    {
+      "name": "vestigium_rg_97_magnum_opus.webp",
+      "bytes": 195636,
+      "sha256": "442ae928b3f9c205cad096052c5594de667594e21ba31eea5aad86e9f98d27e1"
+    },
+    {
+      "name": "vestigium_rg_99_vestigia_nulla.webp",
+      "bytes": 126304,
+      "sha256": "8bf24c2b268480f245157f78f47e18960f0db0d5e646835d4f223ea094595392"
+    }
+  ],
+  "fallback": {
+    "name": "vestigium_arm_stormroar.webp",
+    "key": "images/vestigium/full/armament-gam-bao.webp"
+  }
+}
