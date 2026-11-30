@@ -10,6 +10,7 @@ import {assetUrl} from '../../lib/media/asset-url';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {canRevealBond,canRevealExhibit,presentCharacter} from '../../lib/revelation';
 import {playBrassClick,playVelvetChime} from '../../lib/tactile-sfx';
+import {characterCutout} from '../../lib/character-artwork';
 import {getLooks} from '../../lib/wardrobe-looks';
 import CharacterRadar from './CharacterRadar';
 import {useDiscovery} from './DiscoveryProgress';
@@ -74,11 +75,12 @@ export default function CharacterStageView({character,roster,index,total,isOverl
  const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:'rgba(226, 178, 108, 0.28)';
 
  const availableSkins=useMemo(()=>STAGE_SKINS.filter(s=>getLooks(safeCharacter.id,s.id).length>0||(s.id==='uniform'&&!!canonicalCharacterArtwork(safeCharacter))),[safeCharacter]);
- const activeSkin=STAGE_SKINS.find(s=>s.id===selectedSkin)||availableSkins[0]||STAGE_SKINS[0];
+ const activeSkin=availableSkins.find(s=>s.id===selectedSkin)||availableSkins[0]||STAGE_SKINS[0];
  const isMature=!!activeSkin.adult;
  const looks=useMemo(()=>getLooks(safeCharacter.id,activeSkin.id),[safeCharacter.id,activeSkin.id]);
  const activeLook=looks.find(l=>l.id===variant)||looks[0];
- const portrait=activeLook?.src||(activeSkin.id==='uniform'?canonicalCharacterArtwork(safeCharacter):undefined);
+ const stageCutout=activeSkin.id==='uniform'&&!activeLook?characterCutout(safeCharacter,false,true):undefined;
+ const portrait=activeLook?.src||(activeSkin.id==='uniform'?(stageCutout||canonicalCharacterArtwork(safeCharacter)):undefined);
  const environment=activeLook?.background||'/evelyne-stage/background-'+(activeSkin.id==='naughty_office'?'office':activeSkin.id)+'.webp';
  const hasError=!!portrait&&failedSrc===portrait;
 
