@@ -7,7 +7,7 @@ import {hasWardrobe,getLooks} from '../../lib/wardrobe-looks';
 import {characterCutout} from '../../lib/character-artwork';
 type R=Record<string,any>;
 export default function CharacterStage({character,faction,name}:{character:R;faction:R;name:string}){
- const cutout=characterCutout(character);
+ const cutout=characterCutout(character,false,true);
  return <><CharacterDepth identity={character.id}><SceneStage className={'character-scene '+(cutout?'has-cutout':'has-original')} identity={character.id}>
   <div className="character-scene-environment" data-scene-plane="environment" aria-hidden="true"><MediaImage src={sceneArt(faction)} alt="" width={1672} height={941}/></div>
   <div className="character-scene-light" aria-hidden="true"/>
