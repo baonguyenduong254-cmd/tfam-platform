@@ -1163,5 +1163,46 @@
         "background": "/evelyne-stage/background-afterwork.webp"
       }
     ]
+  },
+  "teressa": {
+    "afterwork": [
+      {
+        "id": "teressa_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/teressa-v1/teressa-afterwork.webp",
+        "thumbnail": "/wardrobe/teressa-v1/teressa-afterwork-thumb.webp",
+        "background": "/wardrobe/scenes/testarossa_afterwork.webp",
+        "scene": "Crimson and gold evening room",
+        "size": 96,
+        "bottom": 7,
+        "warmth": 0.035
+      }
+    ],
+    "naughty_office": [
+      {
+        "id": "teressa_naughty_office",
+        "label": "Collection 2026",
+        "src": "/wardrobe/teressa-v1/teressa-naughty_office.webp",
+        "thumbnail": "/wardrobe/teressa-v1/teressa-naughty_office-thumb.webp",
+        "background": "/wardrobe/scenes/testarossa_naughty_office.webp",
+        "scene": "Crimson royal command chamber",
+        "size": 84,
+        "bottom": 7,
+        "warmth": 0.015
+      }
+    ],
+    "beach": [
+      {
+        "id": "teressa_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/teressa-v1/teressa-beach.webp",
+        "thumbnail": "/wardrobe/teressa-v1/teressa-beach-thumb.webp",
+        "background": "/wardrobe/scenes/testarossa_beach.webp",
+        "scene": "Crimson sunset coastal garden",
+        "size": 84,
+        "bottom": 8,
+        "warmth": 0.015
+      }
+    ]
   }
 }
