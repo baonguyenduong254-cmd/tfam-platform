@@ -98,8 +98,13 @@ export function castilianCanonRating(id:string):CanonRating|undefined{return can
 export function characterRating(character:Record<string,any>):RatingBreakdown|null{
  const canon=castilianCanonRating(character.id);
  const base=characterAttributes(character);
- const vestItems=((connections.items as Record<string,unknown[]>)[character.id]||[]).length;
- if(canon)return ratingBreakdown(canon.scores,canon.overallScore,canon.archetype,vestItems,base?.rationale_en,courtGroup(character));
+ const vestItems=Array.isArray(character.vestigiumIds)?character.vestigiumIds.length:((connections.items as Record<string,unknown[]>)[character.id]||[]).length;
+ const authored=character.rating_axes as Partial<Record<RatingAxisKey,number>>|undefined;
+ if(canon){
+  const scores={...canon.scores};
+  for(const {key} of RATING_AXES){const value=authored?.[key];if(typeof value==='number'&&Number.isFinite(value))scores[key]=clamp(value);}
+  return ratingBreakdown(scores,canon.overallScore,canon.archetype,vestItems,base?.rationale_en,courtGroup(character));
+ }
  if(!base)return null;
 
  const b=Number(base.battlecraft??70);
@@ -141,7 +146,6 @@ export function characterRating(character:Record<string,any>):RatingBreakdown|nu
  };
 
  // Respect explicit author overrides if provided on the record
- const authored=character.rating_axes as Partial<Record<RatingAxisKey,number>>|undefined;
  const scores:Record<RatingAxisKey,number>={
   martial:typeof authored?.martial==='number'?clamp(authored.martial):derived.martial,
   vestigium:typeof authored?.vestigium==='number'?clamp(authored.vestigium):derived.vestigium,

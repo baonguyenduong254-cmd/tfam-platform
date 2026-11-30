@@ -2,11 +2,12 @@ import {castilianPortraitPath, newCastilianGuard} from './castilian-dossier-art'
 
 import {castilianCanonRating} from './character-rating';
 import {withCastilianPresentation} from './castilian-presentation';
+import {syncCastilianDossier} from './castilian-dossiers-sync';
 import {restoreMissingGuardEntries} from './castilian-guard-register';
 
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 5;
+export const CASTILIAN_DOSSIER_REVISION = 6;
 
 export function upgradeCastilianDossiers<T extends {characters?: Character[]; castilianDossierRevision?: number}>(data: T): T {
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;
@@ -39,5 +40,5 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
     const names = canon.name ? {name: canon.name, name_en: canon.name, name_vi: canon.name} : {};
     return {...character, ...names, role_en: canon.archetype, rating_axes: canon.scores};
   });
-  return {...presented, characters: ratedCharacters, castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  return {...presented, characters: ratedCharacters.map(syncCastilianDossier), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
 }

@@ -1,0 +1,1769 @@
+{
+  "isabella_testarossa_de_aragon": {
+    "name": "Isabella Testarossa de Aragón",
+    "preserve": true,
+    "public_lore_vi": "Nữ hoàng Isabella trị vì Castilian và trực tiếp chỉ huy trên chiến trường.",
+    "public_lore_en": "Isabella rules Castilian and leads from the field.",
+    "lore_vi": "Nữ hoàng Isabella trị vì Castilian và trực tiếp chỉ huy trên chiến trường.",
+    "lore_en": "Isabella rules Castilian as its queen and directs its armies from the court and the field.",
+    "traits_vi": [
+      "Uy quyền vương giả",
+      "Quyết đoán"
+    ],
+    "traits_en": [
+      "Royal Authority",
+      "Decisiveness"
+    ],
+    "skills_vi": [
+      "Quân lược",
+      "Chỉ huy vương quân"
+    ],
+    "skills_en": [
+      "Military Strategy",
+      "Royal Command"
+    ],
+    "specialBonds": [
+      {
+        "id": "testarossa_uno",
+        "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "spouse"
+      },
+      {
+        "id": "martinez",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "arm_lanza_corona"
+    ]
+  },
+  "edward_spencer": {
+    "name": "Edward Spencer",
+    "preserve": true,
+    "public_lore_vi": "Edward Spencer là Đại Đô đốc hạm đội Castilian.",
+    "public_lore_en": "Edward Spencer serves as Grand Admiral of the Castilian fleet.",
+    "lore_vi": "Edward Spencer là Đại Đô đốc hạm đội Castilian.",
+    "lore_en": "Edward Spencer serves as Grand Admiral of the Castilian fleet. He trained at the English Royal Academy alongside Marco Stones, Romeo Harkon and Victoria Valdes.",
+    "traits_vi": [
+      "Tầm nhìn hải chiến",
+      "Kỷ luật"
+    ],
+    "traits_en": [
+      "Naval Foresight",
+      "Discipline"
+    ],
+    "skills_vi": [
+      "Chỉ huy hạm đội",
+      "Tổ chức tác chiến"
+    ],
+    "skills_en": [
+      "Fleet Command",
+      "Operational Planning"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "spouse"
+      },
+      {
+        "id": "juliet_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "marco_stones",
+        "kind": "special"
+      },
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-edward-academy-sabre",
+      "armament-gam-bao"
+    ]
+  },
+  "juliet_spencer": {
+    "name": "Juliet Spencer",
+    "preserve": true,
+    "public_lore_vi": "Juliet Spencer phụng sự triều đình Castilian.",
+    "public_lore_en": "Juliet Spencer serves the Castilian court.",
+    "lore_vi": "Juliet Spencer phụng sự triều đình Castilian.",
+    "lore_en": "Juliet Spencer serves the Castilian court and belongs to the Spencer household.",
+    "traits_vi": [
+      "Kín đáo",
+      "Nhạy bén"
+    ],
+    "traits_en": [
+      "Discretion",
+      "Discernment"
+    ],
+    "skills_vi": [
+      "Điều hành nội chính",
+      "Thẩm định tin tình báo"
+    ],
+    "skills_en": [
+      "Court Administration",
+      "Intelligence Assessment"
+    ],
+    "specialBonds": [
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "arm_lex_silentium"
+    ]
+  },
+  "testarossa_uno": {
+    "name": "Testarossa",
+    "number": 1,
+    "public_lore_vi": "Testarossa là Cận vệ Uno và là người bảo hộ của Nữ hoàng Isabella.",
+    "public_lore_en": "Testarossa serves as Guard Uno and protects Queen Isabella.",
+    "lore_vi": "Không có tuổi thơ theo nghĩa con người; thức tỉnh như một Vestigium tồn tại gần hai thế kỷ, am hiểu kiếm thuật, y thuật và sự mong manh của các vương triều. Trở thành người bảo hộ gắn bó cá nhân với Nữ hoàng Isabella và dùng Kính Giới nối liền những chiến tuyến bị chia cắt.",
+    "lore_en": "Testarossa never had a human childhood. She awoke as a Vestigium almost two centuries ago and learned swordsmanship, medicine and how easily dynasties fall. She became Isabella's protector and uses Speculum to join fronts that war has divided.",
+    "traits_vi": [
+      "Điềm tĩnh qua hai thế kỷ",
+      "Tận tụy với Nữ hoàng",
+      "Lạnh tĩnh khi cứu chữa"
+    ],
+    "traits_en": [
+      "Two-Century Poise",
+      "Sovereign Devotion",
+      "Surgical Detachment"
+    ],
+    "skills_vi": [
+      "Di chuyển qua gương",
+      "Sơ cứu và nối mô",
+      "Khống chế bằng xích"
+    ],
+    "skills_en": [
+      "Mirror Traversal",
+      "Combat Triage & Tissue Mending",
+      "Chain Interdiction"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
+        "kind": "special",
+        "chapter": "chapter_229"
+      },
+      {
+        "id": "victoria_valdes",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "complex-uno-speculum"
+    ]
+  },
+  "scarlet": {
+    "name": "Scarlet Halcyone",
+    "number": 2,
+    "public_lore_vi": "Scarlet Halcyone là nữ quân y tuyến đầu của Cận vệ.",
+    "public_lore_en": "Scarlet Halcyone serves as a frontline medic.",
+    "lore_vi": "Cô gái người thường từng bị đưa ra thử nghiệm Vestigium tại trại cổ vật biên giới phía Bắc, được Isabella cứu khỏi tro tàn trong tình trạng thân thể đầy khớp gãy và đường khâu. Từ kẻ chỉ biết dùng giải phẫu để hạ sát, nàng trở thành nữ quân y tuyến đầu sau khi chăm sóc Timothy và giữ trạm cứu thương tại Santiago.",
+    "lore_en": "Scarlet was subjected to Vestigium experiments at a northern frontier camp. Isabella rescued her from its ashes with broken joints and stitches across her body. She went from using anatomy to kill to serving as a frontline medic, treating Timothy and holding the aid station at Santiago.",
+    "traits_vi": [
+      "Sức bền của búp bê sứ",
+      "Giải phẫu chính xác",
+      "Tận tụy chăm sóc"
+    ],
+    "traits_en": [
+      "Porcelain Resilience",
+      "Anatomical Precision",
+      "Fierce Caretaker"
+    ],
+    "skills_vi": [
+      "Phẫu thuật dã chiến và nắn xương",
+      "Chiến đấu bằng khớp rời",
+      "Cầm máu bằng tơ"
+    ],
+    "skills_en": [
+      "Field Surgery & Bone Setting",
+      "Joint Detachment Combat",
+      "Suture Hemostasis"
+    ],
+    "specialBonds": [
+      {
+        "id": "england_ruins_representative",
+        "kind": "special"
+      },
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "complex-dos-sutura"
+    ]
+  },
+  "fredo": {
+    "name": "Fredo Alvarez",
+    "number": 3,
+    "public_lore_vi": "Fredo lớn lên giữa phố xá đông đúc, thạo việc chạy tin và tìm đường qua ngõ hẹp.",
+    "public_lore_en": "Fredo grew up among crowded streets, learning to carry messages and find his way through narrow alleys.",
+    "lore_vi": "Lớn lên giữa phố xá đông đúc, sớm thành thạo việc chạy tin, đọc ngõ cụt và phân biệt lời đồn với sự thật trước khi vào hàng ngũ tình báo và Cận vệ Hoàng gia. Sát cánh cùng Martinez tại các chiến tuyến Castilian, đặc biệt ở Valencia để giữ đường rút cho dân thường.",
+    "lore_en": "Fredo grew up in crowded streets, learning to carry messages, read a blind alley and distinguish a rumour from the truth before entering intelligence and the Royal Guard. He fought alongside Martinez at Valencia, holding an escape route for civilians.",
+    "traits_vi": [
+      "Bản năng đường phố",
+      "Ứng biến có tính toán",
+      "Trinh sát bảo vệ đồng đội"
+    ],
+    "traits_en": [
+      "Streetwise Instinct",
+      "Calculated Improviser",
+      "Protective Scout"
+    ],
+    "skills_vi": [
+      "Trinh sát đô thị",
+      "Chỉ huy phân đội",
+      "Khống chế bằng kiếm dây"
+    ],
+    "skills_en": [
+      "Urban Reconnaissance",
+      "Small-Unit Command",
+      "Blade-Cable Entanglement"
+    ],
+    "specialBonds": [
+      {
+        "id": "martinez",
+        "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-tres-vinculum"
+    ]
+  },
+  "evelyne_vesper": {
+    "name": "Evelyne Vesper",
+    "number": 4,
+    "public_lore_vi": "Evelyne từng học tại Frankfurt, rồi nhận số hiệu Cuatro tại Madrid.",
+    "public_lore_en": "Evelyne studied in Frankfurt and later took the number Cuatro in Madrid.",
+    "lore_vi": "Học tại Frankfurt năm 1701 (13 tuổi) và quen Leonardo Razen; ra chiến trường năm 1702 cùng nhà Wardenholf rồi được Razen giải cứu khỏi Habsburg đưa về Madrid nhận số hiệu Cuatro. Sau những năm tháng dưới trật tự Zodiacum cưỡng ép và biến cố Sahara năm 1717, nàng tự viết lại hệ quy chiếu các chòm sao và chế tạo vành tán âm khắc chế Tàn Khúc.",
+    "lore_en": "Evelyne met Leonardo Razen in Frankfurt in 1701, aged thirteen. She went to war with House Wardenholf in 1702, and Razen rescued her from Habsburg captivity and brought her to Madrid, where she took the number Cuatro. After years under a coercive Zodiacum and the events of the Sahara in 1717, she rewrote its celestial frame and made a noise-dispersing collar to counter the Requiem.",
+    "traits_vi": [
+      "Chiến lược gia tinh tú",
+      "Bình tĩnh trước biến cố",
+      "Dám phá quy tắc"
+    ],
+    "traits_en": [
+      "Celestial Strategist",
+      "Unflinching Composure",
+      "Rule Breaker"
+    ],
+    "skills_vi": [
+      "Viết lại hệ quy chiếu tinh tú",
+      "Kỹ nghệ Vestigium",
+      "Suy luận chiến thuật"
+    ],
+    "skills_en": [
+      "Astronomical Rewriting",
+      "Vestigium Engineering",
+      "Tactical Deduction"
+    ],
+    "specialBonds": [
+      {
+        "id": "leonardo_razen",
+        "kind": "special"
+      },
+      {
+        "id": "victoria_valdes",
+        "kind": "special"
+      },
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-cuatro-zodiacum"
+    ]
+  },
+  "raine": {
+    "name": "Rainé",
+    "number": 5,
+    "public_lore_vi": "Rainé là nữ trinh sát từng say mê hiện tượng khúc xạ ánh sáng từ thuở nhỏ.",
+    "public_lore_en": "Rainé is a scout who has been fascinated by refraction since childhood.",
+    "lore_vi": "Nữ trinh sát bị mê hoặc bởi sự khúc xạ ánh sáng từ thuở nhỏ, từng yểm trợ Cassandra với 5 cơ thể và 25 thấu kính chung một sinh mệnh. Sau bi kịch Barcelona bị Tháp Tàn Khúc chiếm giữ thành Revenant, nàng được Monodica phục nguyên về một thân thể duy nhất để tự chọn con đường phía trước.",
+    "lore_en": "Rainé was fascinated by refraction from childhood. She once supported Cassandra through five bodies and twenty-five lenses sharing one life. After a Requiem Tower turned her into a Revenant at Barcelona, Monodica restored her to a single body and returned the choice of where to go next to her.",
+    "traits_vi": [
+      "Quan sát đa góc",
+      "Cảnh giác thầm lặng",
+      "Quyết tâm sống lần nữa"
+    ],
+    "traits_en": [
+      "Multi-Angle Awareness",
+      "Silent Vigilance",
+      "Second-Chance Resolve"
+    ],
+    "skills_vi": [
+      "Trinh sát bằng khúc xạ",
+      "Đánh chặn từ điểm mù",
+      "Yểm trợ cánh quân"
+    ],
+    "skills_en": [
+      "Optical Refraction Scouting",
+      "Blind-Spot Interception",
+      "Flank Support"
+    ],
+    "specialBonds": [
+      {
+        "id": "cassandra",
+        "kind": "special"
+      },
+      {
+        "id": "jesper",
+        "kind": "special"
+      },
+      {
+        "id": "nahla_al_fassi",
+        "kind": "special"
+      },
+      {
+        "id": "samira_al_fassi",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-035"
+    ]
+  },
+  "meredith_machiavelli": {
+    "name": "Meredith Machiavelli",
+    "number": 6,
+    "public_lore_vi": "Meredith Machiavelli phụ trách vận tải và nổi tiếng với tài bắn tỉa tầm xa.",
+    "public_lore_en": "Meredith Machiavelli handles transport logistics and is known for her long-range marksmanship.",
+    "lore_vi": "Em gái ruột của Sonia Machiavelli; xuất hiện tại Madrid trong đợt tập kết viễn chinh khi phát hiện hai đoàn tàu trùng đường ray và lập tức sửa lịch trình. Nổi bật với tác phong thực tế, châm biếm sắc bén và khả năng bắn tỉa tầm xa chết chóc.",
+    "lore_en": "Meredith, Sonia Machiavelli's younger sister, distinguished herself at the Madrid muster when she found two trains booked onto the same track and immediately corrected the schedule. She combines dry wit, a practical eye and deadly long-range marksmanship.",
+    "traits_vi": [
+      "Tinh mắt trong hậu cần",
+      "Châm biếm khô khan",
+      "Dứt khoát khi ngắm bắn"
+    ],
+    "traits_en": [
+      "Sharp Logistics Eye",
+      "Dry Wit",
+      "Zero-Hesitation Marksman"
+    ],
+    "skills_vi": [
+      "Bắn tỉa tầm xa",
+      "Điều phối đường sắt và tiếp tế",
+      "Kiểm soát loạt bắn"
+    ],
+    "skills_en": [
+      "Long-Range Sniping",
+      "Rail & Supply Scheduling",
+      "Burst Fire Control"
+    ],
+    "specialBonds": [
+      {
+        "id": "sonia",
+        "kind": "special"
+      },
+      {
+        "id": "marco_stones",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-036"
+    ]
+  },
+  "victoria_valdes": {
+    "name": "Victoria Valdes",
+    "number": 7,
+    "preserve": true,
+    "public_lore_vi": "Victoria lớn lên gần các doanh trại, nơi nàng sớm học cưỡi ngựa và cầm kiếm.",
+    "public_lore_en": "Victoria grew up near the barracks, where she learned to ride and use a sword.",
+    "lore_vi": "Victoria lớn lên gần các doanh trại, nơi nàng sớm học cưỡi ngựa và cầm kiếm.",
+    "lore_en": "Victoria grew up near barracks and learned the duties behind the uniform. Her first priority in battle is keeping those she commands alive.",
+    "traits_vi": [
+      "Bình tĩnh",
+      "Tinh thần trách nhiệm"
+    ],
+    "traits_en": [
+      "Composure",
+      "Duty"
+    ],
+    "skills_vi": [
+      "Kiếm thuật",
+      "Chỉ huy và tổ chức phòng tuyến"
+    ],
+    "skills_en": [
+      "Swordsmanship",
+      "Defensive Command"
+    ],
+    "specialBonds": [
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "evelyne_vesper",
+        "kind": "special"
+      },
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "testarossa_uno",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-siete-victoria-fidelis"
+    ]
+  },
+  "marco_stones": {
+    "name": "Marco Stones",
+    "number": 8,
+    "preserve": true,
+    "public_lore_vi": "Marco trưởng thành từ niềm đam mê tháo lắp bánh răng đồng hồ đến thiết kế cầu và công sự.",
+    "public_lore_en": "Marco's fascination with clockwork grew into a talent for designing bridges and fortifications.",
+    "lore_vi": "Trưởng thành từ niềm đam mê tháo lắp bánh răng đồng hồ đến thiết kế cầu và công sự chiến trường; đồng khóa Học viện Hoàng gia Anh năm 1700 cùng Edward, Romeo và Victoria. Kiến trúc sư của siêu pháo *Proyecto Fulminante* và mũi kỹ thuật của quân đoàn Castilian.",
+    "lore_en": "Marco's fascination with clockwork grew into a talent for designing bridges and field fortifications. He trained at the English Royal Academy in 1700 alongside Edward, Romeo and Victoria. He designed Proyecto Fulminante and leads the Castilian army's engineers.",
+    "traits_vi": [
+      "Óc kỹ sư",
+      "Tư duy kết cấu"
+    ],
+    "traits_en": [
+      "Engineer's Eye",
+      "Structural Thinking"
+    ],
+    "skills_vi": [
+      "Thiết kế công sự",
+      "Chỉ huy công binh"
+    ],
+    "skills_en": [
+      "Fortification Design",
+      "Military Engineering"
+    ],
+    "specialBonds": [
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "victoria_valdes",
+        "kind": "special"
+      },
+      {
+        "id": "lythienne_draevenne",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-marco-octava-forja"
+    ]
+  },
+  "england_ruins_representative": {
+    "name": "Timothy Beaumont",
+    "number": 9,
+    "preserve": true,
+    "public_lore_vi": "Timothy lớn lên bên bến cảng rồi trở thành chỉ huy hỏa lực hải quân.",
+    "public_lore_en": "Timothy grew up by the docks and rose to command naval fire.",
+    "lore_vi": "Lớn lên bên bến cảng từ vị trí pháo thủ lên chỉ huy hỏa lực hải quân Castilian. Ghi dấu ấn tại Gibraltar và trận Palma đẫm máu, nơi sức giật và nhiệt lượng từ hỏa lực *Heaven Roar* in sâu lên chính cơ thể anh.",
+    "lore_en": "Timothy rose from a dockside gun crew to command Castilian naval fire. He made his name at Gibraltar and Palma, where the heat and recoil of Heaven Roar marked his own body.",
+    "traits_vi": [
+      "Bản năng pháo thủ",
+      "Điềm tĩnh trên boong"
+    ],
+    "traits_en": [
+      "Gunner's Instinct",
+      "Steadiness on Deck"
+    ],
+    "skills_vi": [
+      "Xạ thuật và pháo thuật",
+      "Chỉ huy hỏa lực hải quân"
+    ],
+    "skills_en": [
+      "Marksmanship & Gunnery",
+      "Naval Fire Control"
+    ],
+    "specialBonds": [
+      {
+        "id": "scarlet",
+        "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "barbossa",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-guard-009-bastion"
+    ]
+  },
+  "cassandra": {
+    "name": "Cassandra Azurena",
+    "number": 10,
+    "public_lore_vi": "Cassandra là nữ tướng mang vết sẹo dài trên má. Nàng tin lá cờ là điểm tựa cho người đang hoảng loạn.",
+    "public_lore_en": "A long scar crosses Cassandra's cheek. She trusts a standard to give frightened soldiers something to rally around.",
+    "lore_vi": "Nữ tướng kiên định mang vết sẹo dài trên má, trưởng thành trong kỷ luật quân ngũ với niềm tin lá cờ là điểm tựa cho kẻ đang hoảng loạn. Giữ vững phòng tuyến Barcelona trước Tháp Tàn Khúc và được chính Napoleon ghi nhận năng lực kháng áp chế tinh thần.",
+    "lore_en": "A long scar crosses Cassandra's cheek. She trusts a standard to give frightened soldiers something to rally around. She held the Barcelona line against the Requiem Towers, and Napoleon himself took note of her resistance to mental coercion.",
+    "traits_vi": [
+      "Lá cờ bất khuất",
+      "Kỷ luật tiền tuyến",
+      "Ý chí chống ảo giác"
+    ],
+    "traits_en": [
+      "Unbroken Banner",
+      "Frontline Discipline",
+      "Anti-Illusion Will"
+    ],
+    "skills_vi": [
+      "Tinh thông kích và kiếm",
+      "Giữ đội hình",
+      "Ứng phó Tàn Khúc"
+    ],
+    "skills_en": [
+      "Halberd & Sword Mastery",
+      "Formation Anchoring",
+      "Anti-Requiem Protocol"
+    ],
+    "specialBonds": [
+      {
+        "id": "raine",
+        "kind": "special"
+      },
+      {
+        "id": "napoleon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-guard-010-concordia"
+    ]
+  },
+  "lythienne_draevenne": {
+    "name": "Lythienne Draevenne",
+    "number": 11,
+    "public_lore_vi": "Lythienne Draevenne kế thừa số hiệu XI và am hiểu cả song kiếm lẫn quân y.",
+    "public_lore_en": "Lythienne Draevenne inherited XI and is skilled with paired blades and field medicine.",
+    "lore_vi": "Người kế thừa số hiệu XI từ một Cận vệ tiền nhiệm đã tử trận. Tại Madrid, nàng kiên quyết chặn lệnh đưa thương binh còn sốt từ Palma lên tàu chiến và buộc người ký lệnh phải chịu trách nhiệm trực tiếp với từng mạng sống.",
+    "lore_en": "Lythienne inherited XI from a male Guard who died in service. At Madrid she stopped feverish survivors of Palma from being put aboard a warship and held the signatory responsible for each life committed to the order.",
+    "traits_vi": [
+      "Lương tâm trách nhiệm",
+      "Nghiêm nghị điềm tĩnh",
+      "Đà tiến không ngừng"
+    ],
+    "traits_en": [
+      "Accountable Conscience",
+      "Quiet Sternness",
+      "Relentless Momentum"
+    ],
+    "skills_vi": [
+      "Song kiếm",
+      "Quân y dã chiến",
+      "Bộ pháp gia tốc"
+    ],
+    "skills_en": [
+      "Dual-Blade Swordplay",
+      "Battlefield Medicine",
+      "Acceleration Footwork"
+    ],
+    "specialBonds": [
+      {
+        "id": "marco_stones",
+        "kind": "special"
+      },
+      {
+        "id": "scarlet",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-037"
+    ]
+  },
+  "romeo_harkon": {
+    "name": "Romeo Harkon",
+    "number": 12,
+    "public_lore_vi": "Romeo Harkon là trưởng nam gốc Danes, người bảo hộ bốn cô em gái.",
+    "public_lore_en": "Romeo, the eldest Harkon, is a warrior of Danish descent who looks after his four sisters.",
+    "lore_vi": "Chiến binh gốc Danes cao lớn, trưởng nam bảo hộ bốn cô em gái nhà Harkon và là đồng khóa Học viện Hoàng gia Anh năm 1700. Điểm tựa đột kích tại Fes, Sahara và các mặt trận Tây Ban Nha, luôn đếm đủ đồng đội trước khi rút quân.",
+    "lore_en": "A towering warrior of Danish descent, Romeo is the eldest Harkon and protector of his four sisters. He studied at the English Royal Academy in 1700 and led assaults at Fes, in the Sahara and across Spain, counting every comrade before he withdrew.",
+    "traits_vi": [
+      "Lời thề anh cả",
+      "Mũi tiên phong giữa giông bão",
+      "Ý chí vững vàng"
+    ],
+    "traits_en": [
+      "Eldest Brother's Oath",
+      "Stormfront Vanguard",
+      "Unbreakable Morale"
+    ],
+    "skills_vi": [
+      "Rìu chiến",
+      "Dẫn truyền lôi lực",
+      "Chỉ huy đột kích và rút quân"
+    ],
+    "skills_en": [
+      "Battle-Axe Cleaving",
+      "Lightning Network Conduction",
+      "Assault & Extraction Lead"
+    ],
+    "specialBonds": [
+      {
+        "id": "sigrid",
+        "kind": "special"
+      },
+      {
+        "id": "astrid",
+        "kind": "special"
+      },
+      {
+        "id": "freya",
+        "kind": "special"
+      },
+      {
+        "id": "liv",
+        "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "marco_stones",
+        "kind": "special"
+      },
+      {
+        "id": "victoria_valdes",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-romeo-oathbreaker"
+    ]
+  },
+  "mirana_mendoza": {
+    "name": "Mirana de Mendoza y Velasco",
+    "number": 13,
+    "public_lore_vi": "Mirana, trưởng nữ nhà Mendoza y Velasco ở Guadalajara, mang danh xưng Công chúa Mặt Trăng.",
+    "public_lore_en": "Mirana, eldest daughter of the Mendoza y Velasco family of Guadalajara, is known as the Moon Princess.",
+    "lore_vi": "Trưởng nữ 35 tuổi của nhánh Mendoza y Velasco ở Guadalajara, danh xưng *Công chúa Mặt Trăng*. Góp quân, lương và năng lực chỉ huy từ những ngày đầu phục quốc Castilian; quen gánh mọi quyết định thay các em và đón nhận Teressa sống chung trong dinh thự gia tộc.",
+    "lore_en": "Mirana, the thirty-five-year-old eldest daughter of the Mendoza y Velasco branch at Guadalajara, is known as the Moon Princess. She contributed soldiers, provisions and command from the first days of the Castilian restoration. Used to carrying decisions for her sisters, she welcomed Teressa into their household.",
+    "traits_vi": [
+      "Gánh vác gia tộc",
+      "Kiên nhẫn dưới trăng",
+      "Kẻ săn đêm"
+    ],
+    "traits_en": [
+      "Matriarchal Burden",
+      "Lunar Patience",
+      "Night Predator"
+    ],
+    "skills_vi": [
+      "Chỉ huy phục kích đêm",
+      "Đọc góc chiếu sáng",
+      "Ẩn mình thoát vây"
+    ],
+    "skills_en": [
+      "Nocturnal Ambush Command",
+      "Light-Angle Deduction",
+      "Stealth Evasion"
+    ],
+    "specialBonds": [
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-038"
+    ]
+  },
+  "carrera_mendoza": {
+    "name": "Carrera de Mendoza y Velasco",
+    "number": 18,
+    "public_lore_vi": "Carrera là chị thứ hai nhà Mendoza, nổi danh nhờ những cú xung phong mở đường.",
+    "public_lore_en": "Carrera, second of the Mendoza sisters, made her name by charging through the smallest opening.",
+    "lore_vi": "Chị thứ hai nhà Mendoza, danh xưng *Bò Húc Castilian*. Nổi tiếng vì những cú xung phong mở đường qua kẽ hở nhỏ nhất và sẵn sàng đứng chắn trước các em dù thường tranh cãi thủ tục với Mirana.",
+    "lore_en": "The second Mendoza sister is known as the Castilian Bull. Carrera will charge through the smallest opening and stand between danger and her younger sisters, however often she quarrels with Mirana over procedure.",
+    "traits_vi": [
+      "Nóng lòng xung phong",
+      "Bản năng công thành",
+      "Chị gái quyết liệt"
+    ],
+    "traits_en": [
+      "Impatient Charger",
+      "Siege Instinct",
+      "Fierce Older Sister"
+    ],
+    "skills_vi": [
+      "Tích đà xung phong",
+      "Công thành bằng búa tạ",
+      "Cảm nhận địa hình qua chân"
+    ],
+    "skills_en": [
+      "Sprint-Charge Momentum",
+      "Two-Handed Maul Siegecraft",
+      "Terrain Foot-Sensing"
+    ],
+    "specialBonds": [
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-041"
+    ]
+  },
+  "astrid": {
+    "name": "Astrid Harkon",
+    "number": 22,
+    "public_lore_vi": "Astrid là chị thứ hai nhà Harkon. Nàng dùng song khiên để giữ lối rút cho đồng đội.",
+    "public_lore_en": "Astrid, the second Harkon daughter, wields twin shields to cover her comrades' retreat.",
+    "lore_vi": "Con gái thứ hai nhà Harkon (sau Sigrid, trước Freya và Liv). Chọn song khiên thay vì đòn đánh hào nhoáng để trở thành người cuối cùng rời khỏi lối hẹp, phối hợp cùng dòng sét của Romeo dựng tường phản chấn.",
+    "lore_en": "Astrid is the second Harkon daughter, after Sigrid and before Freya and Liv. She chose twin shields and the duty of being last through the gate. Romeo's lightning gives her shield wall a shock of its own.",
+    "traits_vi": [
+      "Thành lũy kiên định",
+      "Người cuối cùng qua cổng",
+      "Điềm tĩnh ấm áp"
+    ],
+    "traits_en": [
+      "Steadfast Bulwark",
+      "Last Out the Gate",
+      "Warm Composure"
+    ],
+    "skills_vi": [
+      "Phòng thủ song khiên",
+      "Phản chấn tiền tuyến",
+      "Yểm hộ đội hình rút lui"
+    ],
+    "skills_en": [
+      "Twin-Shield Defense",
+      "Frontline Counter-Shock",
+      "Formation Extraction"
+    ],
+    "specialBonds": [
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "sigrid",
+        "kind": "special"
+      },
+      {
+        "id": "freya",
+        "kind": "special"
+      },
+      {
+        "id": "liv",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-northwall"
+    ]
+  },
+  "martinez": {
+    "name": "Martinez Testarossa de Aragón",
+    "number": 25,
+    "public_lore_vi": "Martinez là chị họ của Isabella. Nàng dùng đại kiếm để phá công sự và giữ tuyến.",
+    "public_lore_en": "Martinez is Isabella's elder cousin. She uses a greatsword to break fortifications and hold ground.",
+    "lore_vi": "Chị họ của Nữ hoàng Isabella thuộc nhánh de Aragón. Chọn đại kiếm nặng vượt sức tay từ nhỏ để chuyên phá công sự và giữ tuyến, lập công phá Tháp Tàn Khúc Valencia khi phối hợp cùng Fredo.",
+    "lore_en": "Isabella's elder cousin belongs to the de Aragón line. She took up a greatsword that strained her strength as a child and learned to break fortifications and hold ground. She and Fredo brought down a Requiem Tower at Valencia.",
+    "traits_vi": [
+      "Thế đứng vững chãi",
+      "Sức mạnh có kiểm soát",
+      "Tiên phong hoàng gia"
+    ],
+    "traits_en": [
+      "Unmovable Stance",
+      "Controlled Ferocity",
+      "Royal Vanguard"
+    ],
+    "skills_vi": [
+      "Phá công sự bằng đại kiếm",
+      "Hấp thụ chấn động",
+      "Giữ tuyến đầu"
+    ],
+    "skills_en": [
+      "Greatsword Siege-Breaking",
+      "Shock Absorption",
+      "Frontline Anchoring"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      },
+      {
+        "id": "fredo",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-veinticinco-gravitas"
+    ]
+  },
+  "vilezia_mendoza": {
+    "name": "Vilezia de Mendoza y Velasco",
+    "number": 26,
+    "public_lore_vi": "Vilezia, chị thứ ba nhà Mendoza, mang danh xưng Thợ săn Ma cà rồng Cuối cùng.",
+    "public_lore_en": "Vilezia, third of the Mendoza sisters, is known as the Last Vampire Hunter.",
+    "lore_vi": "Chị thứ ba nhà Mendoza, danh xưng *Thợ săn Ma cà rồng Cuối cùng*. Mang huyết lực truyền từ Vlad Dracula nhưng cơ thể thích nghi hoàn toàn với ánh nắng mặt trời; săn lùng chính các sinh vật mang dòng máu tương tự mà không chối bỏ bản năng khát máu của mình.",
+    "lore_en": "The third Mendoza daughter is called the Last Vampire Hunter. Vilezia carries Vlad Dracula's blood power and can walk in full sunlight. She hunts creatures of the same bloodline and makes peace with her own thirst.",
+    "traits_vi": [
+      "Thợ săn dưới nắng",
+      "Hài hước dè dặt",
+      "Kỷ luật huyết lực"
+    ],
+    "traits_en": [
+      "Daylight Hunter",
+      "Guarded Wit",
+      "Bloodline Discipline"
+    ],
+    "skills_vi": [
+      "Song nỏ liên thanh",
+      "Lần theo nhịp tim và dấu máu",
+      "Tiếp cận cự ly gần"
+    ],
+    "skills_en": [
+      "Dual Repeating Crossbow",
+      "Heartbeat & Blood Tracking",
+      "Close-Quarters Stalking"
+    ],
+    "specialBonds": [
+      {
+        "id": "ilumina_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-collection-5-04"
+    ]
+  },
+  "serene_saavedra": {
+    "name": "Serene Saavedra",
+    "number": 28,
+    "public_lore_vi": "Serene phụ trách mật mã và tín hiệu liên quân giữa Castilian và Pháp.",
+    "public_lore_en": "Serene handles Castilian and French codes and signals.",
+    "lore_vi": "Sĩ quan mật mã và tín hiệu liên quân Castilian với Pháp. Tại Madrid, nàng phát hiện sai lệch một dấu ngắt trên hai phiếu nhận tin trùng số hiệu để ngăn thảm họa hiểu nhầm quyền qua cầu.",
+    "lore_en": "Serene handles codes and signals between Castilian and France. In Madrid she caught a misplaced break on duplicate message slips, averting a dispute over clearance to cross a bridge.",
+    "traits_vi": [
+      "Kiểm chứng từng giả thiết",
+      "Bản năng tìm lối thoát",
+      "Chính xác thầm lặng"
+    ],
+    "traits_en": [
+      "Zero-Assumption Verifier",
+      "Exit-Scanning Instinct",
+      "Quiet Precision"
+    ],
+    "skills_vi": [
+      "Ám sát bằng song liêm",
+      "Kiểm chứng mật mã và tín hiệu",
+      "Nối chuỗi dịch chuyển"
+    ],
+    "skills_en": [
+      "Twin-Scythe Assassination",
+      "Cipher & Signal Verification",
+      "Blink-Target Chaining"
+    ],
+    "specialBonds": [
+      {
+        "id": "marco_stones",
+        "kind": "special"
+      },
+      {
+        "id": "meredith_machiavelli",
+        "kind": "special"
+      },
+      {
+        "id": "sonia",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-collection-5-06"
+    ]
+  },
+  "sigrid": {
+    "name": "Sigrid Harkon",
+    "number": 32,
+    "public_lore_vi": "Sigrid, chị cả trong bốn chị em gái Harkon, chiến đấu bằng liễu kiếm băng.",
+    "public_lore_en": "Sigrid, the eldest of the four Harkon sisters, fights with an ice rapier.",
+    "lore_vi": "Chị cả trong bốn chị em gái nhà Harkon. Ưa sự tĩnh lặng giữa cơn bão, dùng liễu kiếm băng tạo điểm tựa trên địa hình trơn trượt và mở đường dẫn cho tia sét của Romeo.",
+    "lore_en": "The oldest of the four Harkon sisters finds stillness in a storm. Sigrid's ice rapier lends her footing on treacherous ground and lays a path for Romeo's lightning.",
+    "traits_vi": [
+      "Tĩnh lặng phương Bắc",
+      "Mũi đâm chuẩn xác",
+      "Chiến thuật băng giá"
+    ],
+    "traits_en": [
+      "Northern Stillness",
+      "Surgical Thrust",
+      "Frost Tactician"
+    ],
+    "skills_vi": [
+      "Đấu liễu kiếm",
+      "Dẫn truyền qua băng",
+      "Tận dụng sơ hở"
+    ],
+    "skills_en": [
+      "Rapier Fencing",
+      "Ice-Path Conduction",
+      "Gap Exploitation"
+    ],
+    "specialBonds": [
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "astrid",
+        "kind": "special"
+      },
+      {
+        "id": "freya",
+        "kind": "special"
+      },
+      {
+        "id": "liv",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-winterthorn"
+    ]
+  },
+  "evana_mendoza": {
+    "name": "Evana de Mendoza y Velasco",
+    "number": 34,
+    "public_lore_vi": "Evana là chị thứ tư nhà Mendoza. Nàng từng chăm sóc thương binh và người tị nạn thời phục quốc.",
+    "public_lore_en": "Evana, fourth of the Mendoza sisters, cared for the wounded and displaced during the restoration.",
+    "lore_vi": "Chị thứ tư nhà Mendoza, danh xưng *Hoa Hồng Gai*. Từng chăm sóc thương binh và người tị nạn thời phục quốc trước khi bước lên tuyến đầu đối đầu kẻ săn người yếu thế, kết hợp vẻ dịu dàng của người trồng hồng với lối đánh ký sinh lạnh người.",
+    "lore_en": "The fourth Mendoza sister is called the Thorned Rose. Evana cared for the wounded and the displaced during the restoration before taking the field against those who preyed on them. She tends roses with the same patience she brings to her unnerving parasitic swordplay.",
+    "traits_vi": [
+      "Người trồng hoa dịu dàng",
+      "Quyết liệt trước kẻ săn người",
+      "Kiên nhẫn khi đấu kiếm"
+    ],
+    "traits_en": [
+      "Gentle Gardener",
+      "Merciless Against Predators",
+      "Patient Duelist"
+    ],
+    "skills_vi": [
+      "Bộ pháp song kiếm",
+      "Sơ cứu và giải phẫu",
+      "Gieo dấu ấn tích lũy"
+    ],
+    "skills_en": [
+      "Dual Rapier Footwork",
+      "Basic Anatomy & Triage",
+      "Cumulative Mark Seeding"
+    ],
+    "specialBonds": [
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-collection-6-03"
+    ]
+  },
+  "barbossa": {
+    "name": "Gaspar Barbossa",
+    "number": 37,
+    "public_lore_vi": "Gaspar Barbossa là thuyền trưởng hải quân dày dạn kinh nghiệm.",
+    "public_lore_en": "Gaspar Barbossa is a veteran naval captain.",
+    "lore_vi": "Thuyền trưởng hải quân 48 tuổi dày dạn kinh nghiệm, trưởng thành từ bến tàu qua nhiều trận giông bão và hải chiến Gibraltar, Palma. Biến cả vùng biển chiến trường thành trận địa của những hạm đội đã khuất.",
+    "lore_en": "The forty-eight-year-old naval captain came up through the docks, storms and the battles of Gibraltar and Palma. Gaspar can make a contested sea the ground of fleets long lost.",
+    "traits_vi": [
+      "Dày dạn sóng gió",
+      "Vững vàng trên boong",
+      "Thuyền trưởng gánh nợ"
+    ],
+    "traits_en": [
+      "Salt-Hardened Veteran",
+      "Steady Deck Instinct",
+      "Debt-Bearing Captain"
+    ],
+    "skills_vi": [
+      "Hải hành và chiến thuật hạm đội",
+      "Điều phối pháo mạn",
+      "Đấu chiến trên biển"
+    ],
+    "skills_en": [
+      "Fleet Navigation & Tactics",
+      "Broadside Coordination",
+      "Maritime Duelist"
+    ],
+    "specialBonds": [
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "england_ruins_representative",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-collection-7-01"
+    ]
+  },
+  "freya": {
+    "name": "Freya Harkon",
+    "number": 42,
+    "public_lore_vi": "Freya là xạ thủ hai tay của nhà Harkon, thường yểm trợ đường tiến lẫn đường rút.",
+    "public_lore_en": "Freya Harkon is a two-handed marksman who covers both advances and retreats.",
+    "lore_vi": "Cô em thứ ba nhà Harkon, xạ thủ hai tay tinh nghịch luôn canh khoảnh khắc đồng đội mở khoảng trống để yểm trợ đường tiến và đường rút. Giữ nụ cười rạng rỡ ngay cả trong giai đoạn hồi phục thương tích nặng ở hai chân.",
+    "lore_en": "Third of the Harkon sisters, Freya is a mischievous two-handed marksman who watches for a gap to cover an advance or retreat. She kept her bright smile even while recovering from grave injuries to both legs.",
+    "traits_vi": [
+      "Hiếu thắng tinh nghịch",
+      "Canh thời cơ trong chớp mắt",
+      "Tinh thần bền bỉ"
+    ],
+    "traits_en": [
+      "Playful Competitor",
+      "Split-Second Timing",
+      "Resilient Spirit"
+    ],
+    "skills_vi": [
+      "Xạ thuật song súng",
+      "Nhịp bắn yểm trợ",
+      "Dẫn đạn qua lôi lực"
+    ],
+    "skills_en": [
+      "Dual-Pistol Marksmanship",
+      "Covering Fire Rhythm",
+      "Lightning-Round Synergy"
+    ],
+    "specialBonds": [
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "sigrid",
+        "kind": "special"
+      },
+      {
+        "id": "astrid",
+        "kind": "special"
+      },
+      {
+        "id": "liv",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-skoll-hati"
+    ]
+  },
+  "anatasia_mendoza": {
+    "name": "Anatasia de Mendoza y Velasco",
+    "number": 43,
+    "public_lore_vi": "Anatasia, chị thứ năm nhà Mendoza, từng kiểm định cầu, xưởng đúc và tuyến vận tải.",
+    "public_lore_en": "Anatasia, fifth of the Mendoza sisters, once inspected bridges, foundries and supply lines.",
+    "lore_vi": "Chị thứ năm nhà Mendoza, danh xưng *Người Phá Vỡ Vạn Vật*. Từng kiểm định cầu, xưởng đúc và tuyến vận tải thời tái lập quân đội Castilian; cẩn trọng chuẩn bị nhiều phương án dự phòng và nghe ra tiếng nứt đầu tiên trong mọi kết cấu cơ học.",
+    "lore_en": "The fifth Mendoza sister is known as the Breaker of All Things. Anatasia inspected bridges, foundries and supply lines during the Castilian restoration. She keeps several contingencies in reserve and hears the first fracture in any structure.",
+    "traits_vi": [
+      "Kiểm định có phương pháp",
+      "Luôn có phương án dự phòng",
+      "Tai nghe kết cấu"
+    ],
+    "traits_en": [
+      "Methodical Inspector",
+      "Contingency Planner",
+      "Structural Ear"
+    ],
+    "skills_vi": [
+      "Phân tích dao động và tải trọng",
+      "Phá vỡ bằng cộng hưởng",
+      "Triệt xung chấn"
+    ],
+    "skills_en": [
+      "Vibration & Load Analysis",
+      "Resonance Shattering",
+      "Shockwave Damping"
+    ],
+    "specialBonds": [
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-guard-043-pelagor"
+    ]
+  },
+  "nahla_al_fassi": {
+    "name": "Nahla al-Fassi",
+    "number": 44,
+    "public_lore_vi": "Nahla là chị gái của Samira. Hai người lớn lên trong một nhánh Reliquiario ở Maroc.",
+    "public_lore_en": "Nahla is Samira's elder sister. They grew up in a Moroccan Reliquiario line.",
+    "lore_vi": "Chị gái của Samira, lớn lên ở Maroc trong nhánh Reliquiario truyền thống. Sau bi kịch Tazrout bị biến thành Revenant, nàng được Monodica cứu sống và cải biến giới hạn lệch pha để giành lại quyền tự quyết.",
+    "lore_en": "Nahla, Samira's elder sister, grew up in a traditional Moroccan Reliquiario line. After Tazrout turned her into a Revenant, Monodica saved her and altered the limits of her phase shift, returning her choices to her.",
+    "traits_vi": [
+      "Chị gái che chở",
+      "Di sản Reliquiario",
+      "Bình tĩnh trong năm giây"
+    ],
+    "traits_en": [
+      "Protective Elder Sister",
+      "Reliquiario Heritage",
+      "Five-Second Poise"
+    ],
+    "skills_vi": [
+      "Tinh thông shotel",
+      "Lách đòn lệch pha",
+      "Phối hợp cùng em gái"
+    ],
+    "skills_en": [
+      "Curved Shotel Mastery",
+      "Phase-Slip Evasion",
+      "Synchronized Twin Combat"
+    ],
+    "specialBonds": [
+      {
+        "id": "samira_al_fassi",
+        "kind": "special"
+      },
+      {
+        "id": "raine",
+        "kind": "special"
+      },
+      {
+        "id": "jesper",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-cuarenta-cuatro-sarab"
+    ]
+  },
+  "liv": {
+    "name": "Liv Harkon",
+    "number": 52,
+    "public_lore_vi": "Liv là em út nhà Harkon. Nàng chuyên trinh sát, tháo bẫy và chuẩn bị lối rút.",
+    "public_lore_en": "Liv, the youngest Harkon, scouts, disarms traps and prepares escape routes.",
+    "lore_vi": "Em út 18 tuổi lanh lợi của nhà Harkon, luôn tìm thấy chìa khóa và khe tường trước khi đội hình nhận ra cánh cửa bị khóa. Chuyên trinh sát, tháo bẫy và chuẩn bị lối rút trong các đợt đột kích.",
+    "lore_en": "At eighteen, the youngest Harkon can spot a key or a gap in a wall before the rest of the party sees the locked door. Liv scouts, disarms traps and prepares escape routes for raids.",
+    "traits_vi": [
+      "Xâm nhập linh hoạt",
+      "Tò mò trước mọi ổ khóa",
+      "Tìm đường lặng lẽ"
+    ],
+    "traits_en": [
+      "Nimble Infiltrator",
+      "Curious Lockpicker",
+      "Silent Pathfinder"
+    ],
+    "skills_vi": [
+      "Tháo bẫy",
+      "Ẩn mình theo địa hình",
+      "Móc dây và mở đường rút"
+    ],
+    "skills_en": [
+      "Trap Disarming",
+      "Terrain Stealth",
+      "Grapple & Extraction Rigging"
+    ],
+    "specialBonds": [
+      {
+        "id": "romeo_harkon",
+        "kind": "special"
+      },
+      {
+        "id": "sigrid",
+        "kind": "special"
+      },
+      {
+        "id": "astrid",
+        "kind": "special"
+      },
+      {
+        "id": "freya",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-gleipnir"
+    ]
+  },
+  "samira_al_fassi": {
+    "name": "Samira al-Fassi",
+    "number": 55,
+    "public_lore_vi": "Samira là em gái của Nahla. Nàng dùng đại chakram Qamar.",
+    "public_lore_en": "Samira is Nahla's younger sister and wields the great chakram Qamar.",
+    "lore_vi": "Em gái của Nahla thuộc nhánh Reliquiario Maroc, chọn đại chakram *Qamar* để tạo cặp phối hợp không khoảng hở cùng shotel của chị. Được Monodica giải thoát khỏi trạng thái Revenant và mở rộng giới hạn quyền năng.",
+    "lore_en": "Nahla's younger sister belongs to a Moroccan Reliquiario line. Samira chose the great chakram Qamar to work in close concert with her sister's shotel. Monodica freed her from her Revenant state and widened the bounds of her power.",
+    "traits_vi": [
+      "Năng động",
+      "Đọc quỹ đạo",
+      "Bền lòng với chị gái"
+    ],
+    "traits_en": [
+      "Kinetic Energy",
+      "Trajectory Savant",
+      "Unwavering Sisterhood"
+    ],
+    "skills_vi": [
+      "Tính quỹ đạo chakram",
+      "Phòng vệ lệch pha",
+      "Dồn ép liên tục"
+    ],
+    "skills_en": [
+      "Chakram Arc Calculation",
+      "Phase-Shift Defense",
+      "Relentless Pressuring"
+    ],
+    "specialBonds": [
+      {
+        "id": "nahla_al_fassi",
+        "kind": "special"
+      },
+      {
+        "id": "raine",
+        "kind": "special"
+      },
+      {
+        "id": "jesper",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-cincuenta-cinco-qamar"
+    ]
+  },
+  "ilumina_mendoza": {
+    "name": "Ilumina de Mendoza y Velasco",
+    "number": 56,
+    "public_lore_vi": "Ilumina, chị thứ sáu nhà Mendoza, mang danh xưng Mặt Trời Của Ngày Phán Xét.",
+    "public_lore_en": "Ilumina, sixth of the Mendoza sisters, is known as the Sun of Judgement.",
+    "lore_vi": "Chị thứ sáu nhà Mendoza, danh xưng *Mặt Trời Của Ngày Phán Xét*. Giàu đức tin nhưng căm ghét việc mượn danh thần linh biện hộ cho sự tàn nhẫn; ghi nhớ tên những người đã khuất và giữ trận địa trước các sinh vật ô uế.",
+    "lore_en": "The sixth Mendoza daughter is called the Sun of Judgement. Ilumina is devout and detests cruelty excused in the name of heaven. She remembers the dead by name and holds her ground against unclean beings.",
+    "traits_vi": [
+      "Đức tin vững vàng",
+      "Ghi nhớ tên người đã khuất",
+      "Bình thản giữa đổ nát"
+    ],
+    "traits_en": [
+      "Unshakeable Faith",
+      "Keeper of Names",
+      "Calm Amid Ruin"
+    ],
+    "skills_vi": [
+      "Chiếu ánh sáng thanh tẩy",
+      "Kết giới chống tử linh",
+      "Giữ nơi trú ẩn"
+    ],
+    "skills_en": [
+      "Purification Light Projection",
+      "Anti-Undead Warding",
+      "Refuge Defense"
+    ],
+    "specialBonds": [
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-056"
+    ]
+  },
+  "luna_mendoza": {
+    "name": "Luna de Mendoza y Velasco",
+    "number": 62,
+    "public_lore_vi": "Luna là em út nhà Mendoza. Trước khi vào Cận vệ, nàng từng đưa tin và theo dõi vận tải gia tộc.",
+    "public_lore_en": "Luna is the youngest Mendoza. She carried messages and watched her family's supply routes before joining the Guard.",
+    "lore_vi": "Em út 29 tuổi nhà Mendoza, danh xưng *Nữ Chúa Bầu Trời Rỗng*. Khởi đầu bằng việc đưa tin và theo dõi vận tải gia tộc trước khi vào Cận vệ; ưa tự do, thích trèo ban công và đặc biệt nhạy với tín hiệu cầu cứu của đồng đội.",
+    "lore_en": "The youngest Mendoza, aged twenty-nine, is called the Lady of the Hollow Sky. Luna carried messages and watched her family's supply routes before joining the Guard. She values freedom, likes climbing balconies and notices her comrades' calls for help.",
+    "traits_vi": [
+      "Thích leo trèo",
+      "Tinh nghịch",
+      "Nhạy với luồng khí"
+    ],
+    "traits_en": [
+      "Free-Spirited Climber",
+      "Mischievous Spark",
+      "Air-Current Instinct"
+    ],
+    "skills_vi": [
+      "Cơ động trên không",
+      "Điều khiển vùng áp suất",
+      "Bẻ chệch đường đạn"
+    ],
+    "skills_en": [
+      "3D Aerial Mobility",
+      "Pressure-Zone Manipulation",
+      "Ballistic Deflection"
+    ],
+    "specialBonds": [
+      {
+        "id": "teressa",
+        "kind": "special"
+      },
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-062"
+    ]
+  },
+  "jesper": {
+    "name": "Jesper Calderón",
+    "number": 68,
+    "public_lore_vi": "Jesper là sĩ quan tình báo Castilian, quen hoạt động dưới nhiều danh tính.",
+    "public_lore_en": "Jesper is a Castilian intelligence officer accustomed to working under several names.",
+    "lore_vi": "Sĩ quan tình báo bậc thầy sống sau nhiều danh tính, nhìn nhận mọi hệ thống như mạng lưới mệnh lệnh con người. Tại Palma, anh đẩy quyền năng tới cực hạn ép hơn 20 Tháp Tàn Khúc tự hủy bằng cái giá là chính thân thể mình; sau khi hóa Revenant và được Monodica cứu, anh thiết kế sơ đồ tháo gỡ 3 vòng cưỡng chế tại Sahara.",
+    "lore_en": "An intelligence officer behind many names, Jesper sees systems as networks of human commands. At Palma he pushed his power far enough to destroy more than twenty Requiem Towers at the cost of his own body. Restored by Monodica after becoming a Revenant, he designed the removal of three rings of coercion in the Sahara.",
+    "traits_vi": [
+      "Bậc thầy cải trang",
+      "Đọc được hệ thống",
+      "Chấp nhận trả giá"
+    ],
+    "traits_en": [
+      "Master of Masks",
+      "Systemic Manipulator",
+      "Price-Paying Tactician"
+    ],
+    "skills_vi": [
+      "Tình báo và xâm nhập",
+      "Chiếm quyền điều lệnh",
+      "Tháo gỡ mạng cưỡng chế"
+    ],
+    "skills_en": [
+      "Espionage & Infiltration",
+      "Command Override",
+      "Requiem Network Deconstruction"
+    ],
+    "specialBonds": [
+      {
+        "id": "fredo",
+        "kind": "special"
+      },
+      {
+        "id": "martinez",
+        "kind": "special"
+      },
+      {
+        "id": "raine",
+        "kind": "special"
+      },
+      {
+        "id": "nahla_al_fassi",
+        "kind": "special"
+      },
+      {
+        "id": "samira_al_fassi",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "complex-guard-068-linteum"
+    ]
+  },
+  "sonia": {
+    "name": "Sonia Machiavelli",
+    "number": 70,
+    "public_lore_vi": "Sonia Machiavelli, chị ruột của Meredith, là sĩ quan pháo binh Castilian.",
+    "public_lore_en": "Sonia Machiavelli, Meredith's elder sister, is a Castilian artillery officer.",
+    "lore_vi": "Chị ruột 30 tuổi của Meredith Machiavelli, sĩ quan pháo binh ít lời nhưng có sức bền chạy đường dài đáng nể. Phụ trách rà tuyến đường sắt chiến dịch Pháp và luôn cân nhắc trách nhiệm bảy ngày sau mỗi lần khai hỏa đầu đạn Vestigium.",
+    "lore_en": "Meredith's thirty-year-old elder sister is a taciturn artillery officer with remarkable endurance. Sonia checks railway routes for the French campaign and weighs the cost of every shot from a Vestigium shell that takes seven days to recover.",
+    "traits_vi": [
+      "Bền bỉ thầm lặng",
+      "Pháo thuật chính xác",
+      "Gánh nặng chỉ huy"
+    ],
+    "traits_en": [
+      "Silent Endurance",
+      "Ballistic Precision",
+      "Weight of Command"
+    ],
+    "skills_vi": [
+      "Chỉ huy pháo đội",
+      "Rà đường sắt và bản đồ",
+      "Võ cận chiến"
+    ],
+    "skills_en": [
+      "Artillery Battery Command",
+      "Rail & Map Auditing",
+      "Close-Quarters Martial Arts"
+    ],
+    "specialBonds": [
+      {
+        "id": "meredith_machiavelli",
+        "kind": "special"
+      },
+      {
+        "id": "serene_saavedra",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-059"
+    ]
+  },
+  "teressa": {
+    "name": "Teressa de Mendoza y Testarossa",
+    "number": 81,
+    "public_lore_vi": "Teressa sống cùng nhà Mendoza ở Guadalajara và mang danh xưng Nữ vương Xiềng Xích.",
+    "public_lore_en": "Teressa lives with the Mendoza household in Guadalajara and is known as the Queen of Chains.",
+    "lore_vi": "Danh xưng *Nữ vương Xiềng Xích*; sinh thể độc lập ra đời khi Testarossa tách năng lượng dư trong Speculum thành cấu trúc tự ổn định. Được nhà Mendoza đón về sống tại Guadalajara như người con gái thứ tám, sở hữu ý chí tự do và quyền năng Xiềng Giới tách biệt hoàn toàn khỏi Kính Giới của mẹ.",
+    "lore_en": "Called the Queen of Chains, Teressa came into being when Testarossa separated energy from Speculum and gave it a stable form of its own. The Mendoza household welcomed her to Guadalajara as its eighth daughter. Her will and her realm of chains are her own.",
+    "traits_vi": [
+      "Cá tính độc lập",
+      "Tò mò không ngơi",
+      "Trực giác với xích sống"
+    ],
+    "traits_en": [
+      "Defiant Independence",
+      "Restless Curiosity",
+      "Living-Chain Intuition"
+    ],
+    "skills_vi": [
+      "Điều phối xích tự hành",
+      "Thu hồi năng lượng",
+      "Ứng biến tác chiến"
+    ],
+    "skills_en": [
+      "Autonomous Chain Swarm",
+      "Energy-Return Harvest",
+      "Adaptive Combat"
+    ],
+    "specialBonds": [
+      {
+        "id": "testarossa_uno",
+        "kind": "special",
+        "chapter": "chapter_229"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "mirana_mendoza",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "phenomenon-guard-081-vernalis"
+    ]
+  },
+  "mirelle_montreuil": {
+    "name": "Mirelle Montreuil",
+    "number": 88,
+    "public_lore_vi": "Mirelle Montreuil từng nổi danh trong các salon thời trang trước khi gia nhập Cận vệ.",
+    "public_lore_en": "Mirelle Montreuil made her name in fashion salons before entering the Guard.",
+    "lore_vi": "Người mẫu thời trang Castilian gốc Pháp nổi danh tại các salon trước khi bước vào hàng ngũ Cận vệ bằng nền tảng nhu thuật và võ cận chiến. Hay tự ý sửa trang phục người khác trong Hoàng cung đến mức cả Isabella cũng phải dè chừng.",
+    "lore_en": "A Castilian fashion model of French descent, Mirelle made her name in the salons before entering the Guard with a background in jujutsu and close combat. She alters clothes at the palace on her own initiative, enough to put even Isabella on guard.",
+    "traits_vi": [
+      "Táo bạo ở salon",
+      "Mắt thẩm mỹ",
+      "Duyên dáng khó lường"
+    ],
+    "traits_en": [
+      "Runway Audacity",
+      "Sartorial Eye",
+      "Deceptive Grace"
+    ],
+    "skills_vi": [
+      "Nhu thuật và khóa khớp",
+      "Tái tạo trang phục và giáp",
+      "Đánh lạc hướng bằng trình diễn"
+    ],
+    "skills_en": [
+      "Jujutsu & Joint Locks",
+      "Armor-Stripping Tailoring",
+      "Performative Distraction"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "complex-guard-088-nauta"
+    ]
+  },
+  "alvaro_morales": {
+    "name": "Álvaro Morales",
+    "number": 89,
+    "public_lore_vi": "Álvaro Morales là vị Đô đốc gắn cả đời với hải đồ và soái hạm Castilian.",
+    "public_lore_en": "Álvaro Morales is an admiral who spent his life among charts and Castilian flagships.",
+    "lore_vi": "Vị Đô đốc 50 tuổi gắn cả đời với hải đồ và soái hạm Castilian. Tại Đại Hải Chiến Tagus, ông dùng toàn bộ kinh nghiệm chỉ huy hạm đội đến khoảnh khắc cuối cùng và tử trận; mặt dây số 89 nứt vỡ được lưu giữ như chứng tích cuộc chiến.",
+    "lore_en": "The fifty-year-old admiral spent his life among charts and Castilian flagships. He fought to the end at the Battle of the Tagus. His cracked number eighty-nine pendant was kept in memory of the battle.",
+    "traits_vi": [
+      "Đô đốc dày dạn",
+      "Trọn bổn phận",
+      "Tầm nhìn toàn hạm đội"
+    ],
+    "traits_en": [
+      "Seasoned Admiral",
+      "Unflinching Duty",
+      "Fleet-Scale Vision"
+    ],
+    "skills_vi": [
+      "Chỉ huy soái hạm",
+      "Chỉ điểm yếu chiến hạm",
+      "Tổ chức tín hiệu"
+    ],
+    "skills_en": [
+      "Flagship Command",
+      "Weak-Point Naval Targeting",
+      "Signal Organization"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "device-ochenta-nueve-orbis"
+    ]
+  },
+  "lokoh": {
+    "name": "Lokoh",
+    "number": 90,
+    "public_lore_vi": "Lokoh là linh thú chó cáo và là chiến hữu của Leonardo Razen.",
+    "public_lore_en": "Lokoh is a foxlike creature and Leonardo Razen's companion.",
+    "lore_vi": "Linh thú chó cáo hiện hữu khoảng 29 năm, sở hữu đôi hàm nghiền thép và Huyền Hỏa có thể chữa thương riêng cho Razen. Người đồng đội trung thành, tinh quái và tỉnh táo nhất luôn sẵn sàng cản Razen trước các quyết định liều lĩnh.",
+    "lore_en": "Lokoh is a foxlike creature some twenty-nine years old, with jaws that can crush steel and a mystic flame that heals Razen alone. Loyal, cunning and clear-eyed, Lokoh is always prepared to curb Razen's more reckless decisions.",
+    "traits_vi": [
+      "Trung thành quyết liệt",
+      "Bản năng tinh quái",
+      "Biết ngăn liều lĩnh"
+    ],
+    "traits_en": [
+      "Fierce Loyalty",
+      "Cunning Instinct",
+      "Voice of Restraint"
+    ],
+    "skills_vi": [
+      "Hàm nghiền thép",
+      "Huyền hỏa chữa thương cho Razen",
+      "Cửu hồ phong khóa"
+    ],
+    "skills_en": [
+      "Steel-Crushing Jaws",
+      "Mystic-Flame Healing (Razen Only)",
+      "Nine-Fox Sealing"
+    ],
+    "specialBonds": [
+      {
+        "id": "leonardo_razen",
+        "kind": "companion"
+      },
+      {
+        "id": "evelyne_vesper",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "entity-guard-090-somnus"
+    ]
+  },
+  "trucia": {
+    "name": "Trucía Fáñez",
+    "number": 97,
+    "public_lore_vi": "Trucía Fáñez là học giả về giả kim và khoa học vật liệu.",
+    "public_lore_en": "Trucía Fáñez is a scholar of alchemy and the properties of matter.",
+    "lore_vi": "Học giả hóa học, giả kim và khoa học vật liệu thiên tài với lịch sử tội ác nghiêm trọng (thí nghiệm Vestigium trên người, giết năm Cận vệ trong chiến dịch truy bắt đầu tiên). Yêu thương hai vệ thú đột biến *Baro* và *Susa* như gia đình và tự chế tạo ba bộ khung ngoại cốt *Armazón Relámpago*.",
+    "lore_en": "Trucía is a gifted scholar of chemistry, alchemy and the properties of matter. She experimented on people with Vestigium and killed five Guards during the first attempt to take her. She cares for her altered guardians Baro and Susa as family and built three Armazón Relámpago frames herself.",
+    "traits_vi": [
+      "Thiên tài bất chấp đạo lý",
+      "Tận tụy với Baro và Susa",
+      "Ngắm bắn thần tốc"
+    ],
+    "traits_en": [
+      "Amoral Genius",
+      "Devoted Caretaker (Baro & Susa)",
+      "High-Speed Sharpshooter"
+    ],
+    "skills_vi": [
+      "Tổng hợp giả kim",
+      "Chế tạo ngoại cốt",
+      "Xạ thuật bằng đạn giả kim"
+    ],
+    "skills_en": [
+      "Alchemical Synthesis",
+      "Exoskeleton Engineering",
+      "Chemical-Round Marksmanship"
+    ],
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      },
+      {
+        "id": "testarossa_uno",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "complex-noventa-siete-palingenia"
+    ]
+  },
+  "robert_salcedo": {
+    "name": "Robert Salcedo",
+    "number": 99,
+    "public_lore_vi": "Robert Salcedo là trinh sát Castilian, quen tìm lối đi ngoài những tuyến đường trên bản đồ.",
+    "public_lore_en": "Robert Salcedo is a Castilian scout who takes routes that never appear on maps.",
+    "lore_vi": "Trinh sát trầm lặng hoạt động dưới mật danh *Robert Falk*, chuyên xâm nhập những tuyến đường không có trên bản đồ. Trong chiến dịch tại Đức và lãnh địa Wardenholf cùng Zofia Wysocka, anh phanh phui khu *Kén Tàn Khúc* trước khi ngã xuống và yên nghỉ dưới hàng tùng không tên.",
+    "lore_en": "The quiet scout known in the field as Robert Falk took the routes that never appeared on a map. In the German lands and at Wardenholf, he and Zofia Wysocka uncovered the Requiem cocoons. Robert fell and was buried beneath unmarked firs.",
+    "traits_vi": [
+      "Trinh sát kín đáo",
+      "Quan sát có phương pháp",
+      "Kiên định thầm lặng"
+    ],
+    "traits_en": [
+      "Invisible Scout",
+      "Methodical Witness",
+      "Quiet Resolve"
+    ],
+    "skills_vi": [
+      "Đọc địa hình",
+      "Nối chuỗi điểm neo tốc độ cao",
+      "Chiến thuật chống Colossi"
+    ],
+    "skills_en": [
+      "Terrain Reading",
+      "High-Speed Anchor Chaining",
+      "Anti-Colossi Tactics"
+    ],
+    "specialBonds": [
+      {
+        "id": "zofia_rzewuska",
+        "kind": "special"
+      },
+      {
+        "id": "evelyne_vesper",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "armament-robert-vestigia-nulla"
+    ]
+  },
+  "leonardo_razen": {
+    "name": "Leonardo Razen",
+    "number": 100,
+    "public_lore_vi": "Leonardo Razen từng học tại Frankfurt và nhận số hiệu Cien tại Madrid.",
+    "public_lore_en": "Leonardo Razen studied in Frankfurt and took the number Cien in Madrid.",
+    "lore_vi": "Học tại Frankfurt năm 1701 (14 tuổi), giải cứu Evelyne khỏi Habsburg năm 1702 và nhận số hiệu Cien trước khi rời kinh thành 15 năm. Tái ngộ Evelyne tại Sahara năm 1717 và trả lại dây chuyền Cien ở Wardenholf.",
+    "lore_en": "Razen met Evelyne in Frankfurt in 1701, aged fourteen. He rescued her from Habsburg captivity in 1702 and received the number Cien before leaving Madrid for fifteen years. They met again in the Sahara in 1717. He later left Wardenholf after returning the Cien pendant.",
+    "traits_vi": [
+      "Chiến thuật gia tính toán",
+      "Sẵn lòng tự gánh tổn thất",
+      "Xạ thủ chuẩn xác"
+    ],
+    "traits_en": [
+      "Calculating Tactician",
+      "Self-Sacrificing Pragmatist",
+      "Precision Marksman"
+    ],
+    "skills_vi": [
+      "Tinh thông nỏ thần thoại",
+      "Phong giới và dịch chuyển",
+      "Phản chế theo điều kiện"
+    ],
+    "skills_en": [
+      "Mythic Crossbow Mastery",
+      "Boundary Sealing & Teleportation",
+      "Condition-Based Counterplay"
+    ],
+    "specialBonds": [
+      {
+        "id": "lokoh",
+        "kind": "companion"
+      },
+      {
+        "id": "evelyne_vesper",
+        "kind": "special"
+      }
+    ],
+    "vestigiumIds": [
+      "phenomenon-guard-100-terminus",
+      "arm_exilium"
+    ]
+  }
+}
