@@ -1,3 +1,4 @@
+import {castilianCanonRating} from './character-rating';
 import {newCastilianGuard} from './castilian-dossier-art';
 
 type Character = Record<string, any>;
@@ -5,19 +6,19 @@ type Character = Record<string, any>;
 // Debuted identities from TFAM - POWER. This index grants no access to story fields.
 export const castilianGuardRegister = new Map<string, {number: number; name?: string}>([
   ['testarossa_uno', {number: 1}],
-  ['scarlet', {number: 2}],
-  ['fredo', {number: 3}],
+  ['scarlet', {number: 2, name: castilianCanonRating('scarlet')?.name}],
+  ['fredo', {number: 3, name: castilianCanonRating('fredo')?.name}],
   ['evelyne_vesper', {number: 4}],
   ['raine', {number: 5}],
   ['meredith_machiavelli', {number: 6, name: 'Meredith Machiavelli'}],
   ['victoria_valdes', {number: 7}],
-  ['marco_stones', {number: 8, name: 'Marcon Stones'}],
+  ['marco_stones', {number: 8, name: castilianCanonRating('marco_stones')?.name}],
   ['england_ruins_representative', {number: 9}],
   ['cassandra', {number: 10, name: 'Cassandra Azurena'}],
   ['lythienne_draevenne', {number: 11, name: 'Lythienne Draevenne'}],
   ['romeo_harkon', {number: 12}],
   ['astrid', {number: 22}],
-  ['martinez', {number: 25, name: 'Martinez Testarossa'}],
+  ['martinez', {number: 25, name: castilianCanonRating('martinez')?.name}],
   ['serene_saavedra', {number: 28, name: 'Serene Saavedra'}],
   ['sigrid', {number: 32}],
   ['barbossa', {number: 37, name: 'Gaspar Barbossa'}],
@@ -30,7 +31,7 @@ export const castilianGuardRegister = new Map<string, {number: number; name?: st
   ['alvaro_morales', {number: 89, name: 'Álvaro Morales'}],
   ['mirelle_montreuil', {number: 88, name: 'Mirelle Montreuil'}],
   ['lokoh', {number: 90}],
-  ['trucia', {number: 97, name: 'Trucia Fanez'}],
+  ['trucia', {number: 97, name: castilianCanonRating('trucia')?.name}],
   ['robert_salcedo', {number: 99, name: 'Robert Salcedo'}],
   ['leonardo_razen', {number: 100}],
   ...newCastilianGuard.map(({id, number, name}): [string, {number: number; name: string}] => [id, {number, name}]),
@@ -52,6 +53,6 @@ export function restoreMissingGuardEntries(characters: Character[]): Character[]
     if (!['sonia','trucia'].includes(character.id)) return character;
     const {name,number}=castilianGuardRegister.get(character.id)!;
     const title=number===70?'Setenta':'Noventa y Siete';
-    return {...character,name_en:name,name_vi:name,guard_number:number,castilian_branch:'guard',role_en:'Royal Guard · '+title,role_vi:'Cận vệ Hoàng gia · '+title};
+    return {...character,name_en:name,name_vi:name,guard_number:number,castilian_branch:'guard',role_en:character.role_en || 'Royal Guard · '+title,role_vi:'Cận vệ Hoàng gia · '+title};
   });
 }
