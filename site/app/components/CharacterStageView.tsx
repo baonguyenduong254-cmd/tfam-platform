@@ -229,7 +229,7 @@ export default function CharacterStageView({character,roster,index,total,isOverl
        </button>)}
       </div>}
       <div className="char-outfit-grid">
-       {STAGE_SKINS.map(s=>{
+       {STAGE_SKINS.filter(s=>!s.adult||availableSkins.includes(s)).map(s=>{
         const sLooks=getLooks(safeCharacter.id,s.id);
         const first=sLooks[0];
         const fallback=s.id==='uniform'&&!first?canonicalCharacterArtwork(safeCharacter):undefined;
