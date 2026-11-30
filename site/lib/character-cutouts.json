@@ -1,4 +1,10 @@
 {
+  "lokoh": {
+    "source": "/portraits/castilian-dossiers-v1/lokoh-portrait.webp",
+    "full": "/portraits/castilian-dossiers-v1/lokoh-full-v1.webp",
+    "thumbnail": "/portraits/castilian-dossiers-v1/lokoh-portrait.webp",
+    "stageOnly": true
+  },
   "isabella_testarossa_de_aragon": {
     "source": "/portraits/castilian/isabella_testarossa_de_aragon.webp",
     "full": "/artwork211/isabella-cutout-v1.webp",
