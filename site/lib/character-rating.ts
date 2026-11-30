@@ -1,8 +1,9 @@
 import {characterAttributes,courtGroup} from './character-attributes';
+import canonRatings from './castilian-canon-ratings.json';
 import connections from './character-connections.json';
 
 export type RatingAxisKey='martial'|'vestigium'|'tactics'|'statecraft'|'presence'|'resolve';
-export type RatingGrade='EX'|'S+'|'S'|'A+'|'A'|'B+'|'B'|'C';
+export type RatingGrade='EX'|'S+'|'S'|'A+'|'A'|'B+'|'B'|'C'|'D';
 
 export type RatingAxisDef={
  key:RatingAxisKey;
@@ -31,17 +32,18 @@ export type RatingBreakdown={
  topAxes:[RatingAxisKey,RatingAxisKey];
 };
 
-const clamp=(n:number)=>Math.max(40,Math.min(99,Math.round(n)));
+const clamp=(n:number)=>Math.max(35,Math.min(99,Math.round(n)));
 
 export function gradeForScore(score:number):RatingGrade{
- if(score>=96)return 'EX';
+ if(score>=95)return 'EX';
  if(score>=92)return 'S+';
  if(score>=88)return 'S';
  if(score>=83)return 'A+';
  if(score>=78)return 'A';
  if(score>=72)return 'B+';
- if(score>=64)return 'B';
- return 'C';
+ if(score>=65)return 'B';
+ if(score>=50)return 'C';
+ return 'D';
 }
 
 export function gradeColor(grade:RatingGrade):string{
@@ -83,13 +85,21 @@ function countMatches(text:string,re:RegExp){
  return m?m.length:0;
 }
 
+type CanonRating = {overallScore:number;archetype:string;scores:Record<RatingAxisKey,number>;name?:string};
+const canonById = new Map<string,CanonRating>(Object.entries(canonRatings));
+
+export function castilianCanonRating(id:string):CanonRating|undefined{return canonById.get(id);}
+
 /**
  * Computes the 6-Pillar Imperial Rating for any character dossier.
  * Preserves full compatibility with the 3 canonical scores in character-attributes.json
  * while supporting explicit author overrides via `character.rating_axes`.
  */
 export function characterRating(character:Record<string,any>):RatingBreakdown|null{
+ const canon=castilianCanonRating(character.id);
  const base=characterAttributes(character);
+ const vestItems=((connections.items as Record<string,unknown[]>)[character.id]||[]).length;
+ if(canon)return ratingBreakdown(canon.scores,canon.overallScore,canon.archetype,vestItems,base?.rationale_en,courtGroup(character));
  if(!base)return null;
 
  const b=Number(base.battlecraft??70);
@@ -105,7 +115,6 @@ export function characterRating(character:Record<string,any>):RatingBreakdown|nu
   ...(Array.isArray(character.skills_en)?character.skills_en:[]),
  ].filter(Boolean).join(' ').toLowerCase();
 
- const vestItems=((connections.items as Record<string,unknown[]>)[character.id]||[]).length;
  const hasVestCue=countMatches(corpus,/vestigium|relic|artifact|lightning|arcane|alchemy|frost|ice|crystal|conduit|resonance|device/g);
  const hasMartialCue=countMatches(corpus,/sword|blade|rapier|duel|rifle|musket|cavalry|guard|combat|strike|spear|assassin|melee|weapon/g);
  const hasTacticsCue=countMatches(corpus,/tactic|strateg|command|formation|siege|campaign|battlefield|logistics|recon|intel/g);
@@ -142,19 +151,23 @@ export function characterRating(character:Record<string,any>):RatingBreakdown|nu
   resolve:typeof authored?.resolve==='number'?clamp(authored.resolve):derived.resolve,
  };
 
+ return ratingBreakdown(scores,undefined,undefined,vestItems,base.rationale_en,group);
+}
+
+function ratingBreakdown(scores:Record<RatingAxisKey,number>,canonScore:number|undefined,archetype:string|undefined,vestItems:number,rationale:unknown,group:string):RatingBreakdown{
  const grades={} as Record<RatingAxisKey,RatingGrade>;
  for(const axis of RATING_AXES)grades[axis.key]=gradeForScore(scores[axis.key]);
 
  const sorted=[...RATING_AXES].sort((a,bAxis)=>scores[bAxis.key]-scores[a.key]);
  const topAxes:[RatingAxisKey,RatingAxisKey]=[sorted[0].key,sorted[1].key];
 
- // Specialist-friendly overall rating: 55% top-2 peak average + 45% 6-axis mean
+ // Specialist-friendly overall rating: 58% top-2 peak average + 42% 6-axis mean
  const mean=(scores.martial+scores.vestigium+scores.tactics+scores.statecraft+scores.presence+scores.resolve)/6;
  const peak=(scores[topAxes[0]]+scores[topAxes[1]])/2;
- const overallScore=clamp(peak*0.58+mean*0.42);
+ const overallScore=canonScore??clamp(peak*0.58+mean*0.42);
  const overallGrade=gradeForScore(overallScore);
 
- const rEn=Array.isArray(base.rationale_en)?base.rationale_en:[];
+ const rEn=Array.isArray(rationale)?rationale:[];
  const notes:Record<RatingAxisKey,string>={
   martial:rEn[0]||RATING_AXES[0].description,
   vestigium:vestItems>0?`Verified resonance across ${vestItems} recorded Vestigium ${vestItems===1?'exhibit':'exhibits'}.`:RATING_AXES[1].description,
@@ -170,7 +183,7 @@ export function characterRating(character:Record<string,any>):RatingBreakdown|nu
   notes,
   overallScore,
   overallGrade,
-  archetype:archetypeFor(topAxes[0],topAxes[1],group),
+  archetype:archetype??archetypeFor(topAxes[0],topAxes[1],group),
   topAxes,
  };
 }
