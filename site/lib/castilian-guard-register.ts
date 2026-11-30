@@ -1,3 +1,5 @@
+import {newCastilianGuard} from './castilian-dossier-art';
+
 type Character = Record<string, any>;
 
 // Debuted identities from TFAM - POWER. This index grants no access to story fields.
@@ -31,6 +33,7 @@ export const castilianGuardRegister = new Map<string, {number: number; name?: st
   ['trucia', {number: 97, name: 'Trucia Fanez'}],
   ['robert_salcedo', {number: 99, name: 'Robert Salcedo'}],
   ['leonardo_razen', {number: 100}],
+  ...newCastilianGuard.map(({id, number, name}): [string, {number: number; name: string}] => [id, {number, name}]),
 ]);
 
 export function restoreMissingGuardEntries(characters: Character[]): Character[] {

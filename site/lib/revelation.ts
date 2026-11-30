@@ -2,10 +2,8 @@ import preludeRecords from './prelude-records.json';
 import fingerprints from './prelude-field-fingerprints.json';
 import exhibitRequirements from './exhibit-revelations.json';
 import {castilianGuardRegister} from './castilian-guard-register';
-import {newCastilianGuard} from './castilian-dossier-art';
 import type {VestigiumRecord} from './vestigium';
 type Row=Record<string,any>;
-const visibleCastilianGuard = new Set(newCastilianGuard.map(character => character.id));
 const preludes=new Map(Object.entries(preludeRecords) as [string,Row][]);
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const signatures=fingerprints as Record<string,Record<string,string>>;
@@ -25,7 +23,6 @@ export function presentCharacter(row:Row,earned:ReadonlySet<string>){
   next.castilian_branch='guard';
   if(guard.name){next.name_en=guard.name;next.name_vi=guard.name;}
  }
- if(visibleCastilianGuard.has(row.id))next.presentation_visible=true;
  if(revealed)return next;
  for(const key of ['lore','lore_en','lore_vi','traits','traits_en','traits_vi','skills','skills_en','skills_vi'])if(!isPrelude(row,key))next[key]=prelude?.[key]??(key.startsWith('lore')?'This part of the dossier awaits your reading discoveries.':[]);
  if(prelude)next.presentation_prelude=true;

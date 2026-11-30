@@ -1,3 +1,4 @@
+import {newCastilianGuard} from './castilian-dossier-art';
 import wardrobe from './wardrobe-manifest.json';
 import {characterArtwork} from './character-artwork';
 import {orderCharacters} from './character-order';
@@ -13,6 +14,7 @@ const guardNames: Record<number, string> = {
   52: 'Cincuenta y dos', 55: 'Cincuenta y cinco', 68: 'Sesenta y ocho',
   70: 'Setenta', 88: 'Ochenta y ocho', 89: 'Ochenta y nueve', 90: 'Noventa',
   97: 'Noventa y siete', 99: 'Noventa y nueve', 100: 'Cien',
+  ...Object.fromEntries(newCastilianGuard.map(({number, title}) => [number, title])),
 };
 
 function normalizeAsset(src?: string): string {
