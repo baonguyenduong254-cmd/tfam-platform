@@ -1,13 +1,17 @@
 import {castilianPortraitPath, newCastilianGuard} from './castilian-dossier-art';
 
+import {withCastilianPresentation} from './castilian-presentation';
+import {restoreMissingGuardEntries} from './castilian-guard-register';
+
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 1;
+export const CASTILIAN_DOSSIER_REVISION = 2;
 
 export function upgradeCastilianDossiers<T extends {characters?: Character[]; castilianDossierRevision?: number}>(data: T): T {
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;
 
-  const characters = (data.characters || []).map(character => {
+  const presented = withCastilianPresentation(data);
+  const characters = restoreMissingGuardEntries(presented.characters || []).map(character => {
     const portrait = castilianPortraitPath(character.id);
     return portrait ? {...character, portrait_asset: portrait, portrait_thumbnail: portrait} : character;
   });
@@ -22,5 +26,5 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
       portrait_asset: portrait, portrait_thumbnail: portrait,
     });
   }
-  return {...data, characters, castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  return {...presented, characters, castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
 }
