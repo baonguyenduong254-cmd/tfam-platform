@@ -30,6 +30,7 @@ const AXIS_AURA:Record<RatingAxisKey,string>={
 
 export const STAGE_SKINS=[
  {id:'uniform',name:'Ceremonial Uniform',scene:'The Imperial Observatory',note:'Official regalia and courtly bearing',adult:false},
+ {id:'battle',name:'Battle Outfit',scene:'The Imperial Observatory',note:'Castilian winter field uniform',adult:false},
  {id:'office',name:'Private Study',scene:'The Candlelit Chancellery',note:'Tailored attire for state correspondence',adult:false},
  {id:'naughty_office',name:'After Hours',scene:'The Locked Study · Candlelit Boudoir',note:'Intimate velvet study edition',adult:true},
  {id:'afterwork',name:'Evening Salon',scene:'The Velvet Drawing Room · Past Dusk',note:'Unbound evening couture',adult:true},
@@ -81,7 +82,7 @@ export default function CharacterStageView({character,roster,index,total,isOverl
  const activeLook=looks.find(l=>l.id===variant)||looks[0];
  const stageCutout=activeSkin.id==='uniform'&&!activeLook?characterCutout(safeCharacter,false,true):undefined;
  const portrait=activeLook?.src||(activeSkin.id==='uniform'?(stageCutout||canonicalCharacterArtwork(safeCharacter)):undefined);
- const environment=activeLook?.background||'/evelyne-stage/background-'+(activeSkin.id==='naughty_office'?'office':activeSkin.id)+'.webp';
+ const environment=activeLook?.background||'/evelyne-stage/background-'+(activeSkin.id==='battle'?'uniform':activeSkin.id==='naughty_office'?'office':activeSkin.id)+'.webp';
  const hasError=!!portrait&&failedSrc===portrait;
 
  const localText=(key:string)=>{
@@ -229,7 +230,7 @@ export default function CharacterStageView({character,roster,index,total,isOverl
        </button>)}
       </div>}
       <div className="char-outfit-grid">
-       {STAGE_SKINS.filter(s=>!s.adult||availableSkins.includes(s)).map(s=>{
+       {STAGE_SKINS.filter(s=>availableSkins.includes(s)||(!s.adult&&s.id!=='battle')).map(s=>{
         const sLooks=getLooks(safeCharacter.id,s.id);
         const first=sLooks[0];
         const fallback=s.id==='uniform'&&!first?canonicalCharacterArtwork(safeCharacter):undefined;

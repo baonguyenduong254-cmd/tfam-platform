@@ -129,6 +129,16 @@
         "warmth": 0.015,
         "sourceName": "Evelyne_beach.png"
       }
+    ],
+    "battle": [
+      {
+        "id": "evelyne_vesper_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/evelyne_vesper.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "freya": {
@@ -229,6 +239,16 @@
         "bottom": 8,
         "warmth": 0.015,
         "sourceName": "Isabella_beach.png"
+      }
+    ],
+    "battle": [
+      {
+        "id": "isabella_testarossa_de_aragon_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/isabella_testarossa_de_aragon.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
       }
     ]
   },
@@ -943,6 +963,16 @@
         "bottom": 8,
         "warmth": 0.015
       }
+    ],
+    "battle": [
+      {
+        "id": "teressa_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/teressa.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "carrera_mendoza": {
@@ -952,6 +982,16 @@
         "label": "Collection 2026",
         "src": "/wardrobe/mendoza-v2/carrera_mendoza-afterwork.webp",
         "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "battle": [
+      {
+        "id": "carrera_mendoza_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/carrera_mendoza.webp",
+        "size": 95,
         "bottom": 4,
         "warmth": 0
       }
@@ -979,6 +1019,16 @@
         "bottom": 4,
         "warmth": 0
       }
+    ],
+    "battle": [
+      {
+        "id": "luna_mendoza_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/luna_mendoza.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "mirana_mendoza": {
@@ -988,6 +1038,16 @@
         "label": "Collection 2026",
         "src": "/wardrobe/mendoza-v2/mirana_mendoza-afterwork.webp",
         "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "battle": [
+      {
+        "id": "mirana_mendoza_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/mirana_mendoza.webp",
+        "size": 95,
         "bottom": 4,
         "warmth": 0
       }
@@ -1024,6 +1084,54 @@
         "label": "Collection 2026",
         "src": "/wardrobe/mendoza-v2/ilumina_mendoza-afterwork.webp",
         "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "england_ruins_representative": {
+    "battle": [
+      {
+        "id": "england_ruins_representative_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/england_ruins_representative.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "edward_spencer": {
+    "battle": [
+      {
+        "id": "edward_spencer_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/edward_spencer.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "juliet_spencer": {
+    "battle": [
+      {
+        "id": "juliet_spencer_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/juliet_spencer.webp",
+        "size": 95,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "jesper": {
+    "battle": [
+      {
+        "id": "jesper_battle",
+        "label": "Castilian Winter Campaign",
+        "src": "/wardrobe/castilian-battle-v1/jesper.webp",
+        "size": 95,
         "bottom": 4,
         "warmth": 0
       }

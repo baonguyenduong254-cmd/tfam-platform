@@ -12,6 +12,7 @@ const prefixes = [
   'wardrobe/mendoza-v1',
   'wardrobe/mendoza-v2',
   'wardrobe/teressa-v1',
+  'wardrobe/castilian-battle-v1',
 ];
 const config = JSON.parse(readFileSync('lib/media/config.json', 'utf8'));
 const manifest = 'lib/media/external-paths.json';
