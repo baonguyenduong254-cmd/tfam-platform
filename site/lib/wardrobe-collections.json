@@ -1016,5 +1016,17 @@
         "warmth": 0
       }
     ]
+  },
+  "ilumina_mendoza": {
+    "afterwork": [
+      {
+        "id": "ilumina_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/ilumina_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
   }
 }
