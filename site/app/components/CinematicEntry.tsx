@@ -346,35 +346,37 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
   </AnimatePresence>
 
   <AnimatePresence>
-   {!choose&&threeReady&&inspect3D&&<motion.aside
-    key="hero-3d-deck"
-    className="hero-3d-deck"
-    aria-label="3D Camera Controls"
-    initial={{opacity:0,y:16}}
-    animate={{opacity:1,y:0}}
-    exit={{opacity:0,y:12}}
-    transition={{duration:.28,ease:[0.2,0,0,1]}}
-   >
-    <div className="hero-3d-presets" role="group" aria-label="Camera views">
-     {HERO_CAMERA_PRESET_ORDER.map(id=>{
-      const p=HERO_CAMERA_PRESETS[id];
-      const active=cameraPreset===id;
-      return <button
-       type="button"
-       key={id}
-       className={'hero-3d-preset-btn '+(active?'is-active':'')}
-       aria-pressed={active}
-       onClick={()=>selectCameraPreset(id)}
-      >
-       <span className="hero-3d-preset-label">{p.label}</span>
-      </button>;
-     })}
-    </div>
-    <div className="hero-3d-meta">
-     <span className="hero-3d-hint">Drag to orbit · Scroll to zoom</span>
-     <button type="button" className="hero-3d-back-btn" onClick={toggleInspect3D}>Back to Title</button>
-    </div>
-   </motion.aside>}
+   {!choose&&threeReady&&inspect3D&&<div className="hero-3d-deck-wrap">
+    <motion.aside
+     key="hero-3d-deck"
+     className="hero-3d-deck"
+     aria-label="3D Camera Controls"
+     initial={{opacity:0,y:16}}
+     animate={{opacity:1,y:0}}
+     exit={{opacity:0,y:12}}
+     transition={{duration:.28,ease:[0.2,0,0,1]}}
+    >
+     <div className="hero-3d-presets" role="group" aria-label="Camera views">
+      {HERO_CAMERA_PRESET_ORDER.map(id=>{
+       const p=HERO_CAMERA_PRESETS[id];
+       const active=cameraPreset===id;
+       return <button
+        type="button"
+        key={id}
+        className={'hero-3d-preset-btn '+(active?'is-active':'')}
+        aria-pressed={active}
+        onClick={()=>selectCameraPreset(id)}
+       >
+        <span className="hero-3d-preset-label">{p.label}</span>
+       </button>;
+      })}
+     </div>
+     <div className="hero-3d-meta">
+      <span className="hero-3d-hint">Drag to orbit · Scroll to zoom</span>
+      <button type="button" className="hero-3d-back-btn" onClick={toggleInspect3D}>Back to Title</button>
+     </div>
+    </motion.aside>
+   </div>}
   </AnimatePresence>
  </div></MotionConfig>;
 }
