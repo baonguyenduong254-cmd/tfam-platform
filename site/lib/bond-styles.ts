@@ -20,6 +20,7 @@ const BLOODLINE_HOUSES: ReadonlyArray<{
     house: 'House Testarossa',
     members: new Set([
       'isabella_testarossa_de_aragon',
+      'martinez',
       'martinez_testarossa_de_aragon',
     ]),
   },
@@ -31,6 +32,10 @@ const BLOODLINE_HOUSES: ReadonlyArray<{
     house: 'House Harkon',
     members: new Set([
       'romeo_harkon',
+      'astrid',
+      'sigrid',
+      'freya',
+      'liv',
       'astrid_harkon',
       'sigrid_harkon',
       'freya_harkon',

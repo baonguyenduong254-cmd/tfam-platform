@@ -30,7 +30,7 @@ const {resolveBondStyle} = loadTs('lib/bond-styles.ts');
 test('Isabella Testarossa de Aragon bonds produce three distinct nameplate tiers', () => {
   const crown = resolveBondStyle('isabella_testarossa_de_aragon', 'testarossa_uno', 'special');
   const spouse = resolveBondStyle('isabella_testarossa_de_aragon', 'edward_spencer', 'spouse');
-  const kin = resolveBondStyle('isabella_testarossa_de_aragon', 'martinez_testarossa_de_aragon', 'special');
+  const kin = resolveBondStyle('isabella_testarossa_de_aragon', 'martinez', 'special');
 
   assert.equal(crown.tier, 'sovereign');
   assert.equal(crown.label, 'Sworn to the Crown');
@@ -39,6 +39,7 @@ test('Isabella Testarossa de Aragon bonds produce three distinct nameplate tiers
   assert.equal(kin.tier, 'bloodline');
   assert.equal(kin.label, 'Bloodline · House Testarossa');
   assert.equal(new Set([crown.tier, spouse.tier, kin.tier]).size, 3);
+  assert.equal(resolveBondStyle('romeo_harkon', 'astrid', 'special').label, 'Bloodline · House Harkon');
 });
 
 test('all six canonical bond archetypes resolve symmetrically', () => {
