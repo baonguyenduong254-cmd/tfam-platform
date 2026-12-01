@@ -6,7 +6,6 @@ import "./cursor.css";
 import "./typography.css";
 import "./experience-design.css";
 import "./national-standards.css";
-import "./castilian-court.css";
 import "./zoom-layout.css";
 import "./royal-theme.css";
 import "./interface-polish.css";

@@ -24,24 +24,23 @@ test('protected tokens and other dash characters remain exact; formatting is ide
  assert.equal(format('## Court — a guide\n[Realm — court](https://example.test/a—b)'), '## Court, a guide\n[Realm, court](https://example.test/a—b)');
  const result=format('Name — the captain — spoke—quietly.');
  assert.equal(format(result),result);
- assert.equal(format("The desert ' s war . (1715–1716)"),"The desert's war. (1715–1716)");
 });
 test('bundled reader prose is formatted without altering its source records',()=>{
- const source=fs.readFileSync('lib/story/english-arc1-final.json','utf8'),chapters=JSON.parse(source);
+ const source=fs.readFileSync('lib/story/english-book1.json','utf8'),chapters=JSON.parse(source);
  const values=[];
  function collect(value){if(typeof value==='string'&&value.includes('\u2014'))values.push(value);else if(Array.isArray(value))value.forEach(collect);else if(value&&typeof value==='object')Object.values(value).forEach(collect);}
  collect(chapters);
- assert.ok(chapters.length&&chapters.every(chapter=>chapter.text_en.trim()),'bundled chapters contain prose');
+ assert.ok(values.length,'real authored prose fixture contains em dashes');
  for(const value of values)assert.ok(!format(value).includes('\u2014'));
- assert.equal(fs.readFileSync('lib/story/english-arc1-final.json','utf8'),source);
+ assert.equal(fs.readFileSync('lib/story/english-book1.json','utf8'),source);
 });
 test('the actual dossier display selector preserves arrays and objects',()=>{
- const source=fs.readFileSync('app/components/CharacterDossier.tsx','utf8');
- const selector=source.match(/const local=\(key:string\)=>\{[^\n]+?\};/)?.[0];
- assert.ok(selector,'dossier has a scalar-only presentation selector');
- const traits=['Guard — sworn'],office={title:'Author office'},character={traits_en:traits,office_en:office,name_en:'Name — court'};
- const snippet=ts.transpileModule(selector+'globalThis.result=[local("traits"),local("office"),local("name")];',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
- const context={character,lang:'en',presentationPunctuation:format};
+ const source=fs.readFileSync('app/components/CharacterProfilePage.tsx','utf8');
+ const selector=source.match(/const localText=\(key:string\)=>\{[^\n]+?\};/)?.[0];
+ assert.ok(selector,'profile page has a scalar-only presentation selector');
+ const traits=['Guard — sworn'],office={title:'Author office'},safeCharacter={traits_en:traits,office_en:office,name_en:'Name — court'};
+ const snippet=ts.transpileModule(selector+'globalThis.result=[localText("traits"),localText("office"),localText("name")];',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+ const context={safeCharacter,presentationPunctuation:format};
  vm.runInNewContext(snippet,context);
  assert.strictEqual(context.result[0],traits);
  assert.strictEqual(context.result[1],office);

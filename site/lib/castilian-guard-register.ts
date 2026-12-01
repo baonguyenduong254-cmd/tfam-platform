@@ -44,7 +44,7 @@ export function restoreMissingGuardEntries(characters: Character[]): Character[]
       const {name, number} = castilianGuardRegister.get(id)!;
       return {
         id, faction_id: 'castilian_empire', castilian_branch: 'guard', guard_number: number,
-        name_en: name, name_vi: name, role_en: number===70?'Royal Guard · Setenta':number===97?'Royal Guard · Noventa y Siete':'Royal Guard', role_vi: number===70?'Cận vệ Hoàng gia · Setenta':number===97?'Cận vệ Hoàng gia · Noventa y Siete':'Cận vệ Hoàng gia',
+        name: name, name_en: name, role_en: number===70?'Royal Guard · Setenta':number===97?'Royal Guard · Noventa y Siete':'Royal Guard',
         portrait_asset: ['sonia','trucia'].includes(id)?null:['alvaro_morales','robert_salcedo'].includes(id)?`/portraits/castilian/${id}-v2.webp`:`/wardrobe/${id}-uniform.webp`,
         portrait_thumbnail: ['sonia','trucia'].includes(id)?null:['alvaro_morales','robert_salcedo'].includes(id)?`/portraits/castilian/${id}-v2-thumb.webp`:`/wardrobe/${id}-uniform.webp`,
       };
@@ -53,6 +53,6 @@ export function restoreMissingGuardEntries(characters: Character[]): Character[]
     if (!['sonia','trucia'].includes(character.id)) return character;
     const {name,number}=castilianGuardRegister.get(character.id)!;
     const title=number===70?'Setenta':'Noventa y Siete';
-    return {...character,name_en:name,name_vi:name,guard_number:number,castilian_branch:'guard',role_en:character.role_en || 'Royal Guard · '+title,role_vi:'Cận vệ Hoàng gia · '+title};
+    return {...character,name,name_en:name,guard_number:number,castilian_branch:'guard',role_en:character.role_en || 'Royal Guard · '+title};
   });
 }

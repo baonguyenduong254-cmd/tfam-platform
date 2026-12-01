@@ -24,17 +24,17 @@ export function presentCharacter(row:Row,earned:ReadonlySet<string>){
   next.presentation_visible=true;
   next.guard_number=guard.number;
   next.castilian_branch='guard';
-  if(guard.name){next.name_en=guard.name;next.name_vi=guard.name;}
+  if(guard.name){next.name=guard.name;next.name_en=guard.name;}
  }
  if(revealed)return next;
  const publicDossier:Row|undefined=publicCastilianDossier(row.id);
  if(publicDossier)next.presentation_visible=true;
- for(const key of ['lore','lore_en','lore_vi','traits','traits_en','traits_vi','skills','skills_en','skills_vi'])if(!isPrelude(row,key))next[key]=prelude?.[key]??publicDossier?.[key]??(key.startsWith('lore')?'This part of the dossier awaits your reading discoveries.':[]);
+ for(const key of ['lore','lore_en','traits','traits_en','skills','skills_en'])if(!isPrelude(row,key))next[key]=prelude?.[key]??publicDossier?.[key]??(key.startsWith('lore')?'This part of the dossier awaits your reading discoveries.':[]);
  if(prelude)next.presentation_prelude=true;
  // These two offices are explicitly dated to the Arc III investiture by migration v31.
- if(row.id==='juliet_spencer'&&!earned.has('arc-3')){next.office_en='';next.office_vi='';next.guard_number=null;next.role_en='';next.role_vi='';}
+ if(row.id==='juliet_spencer'&&!earned.has('arc-3')){next.office_en='';next.guard_number=null;next.role_en='';}
  if(identityOnly||(row.id==='england_ruins_representative'&&!earned.has('arc-3'))){
-  next.office_en='';next.office_vi='';next.role_en='Royal Guard';next.role_vi='Cận vệ Hoàng gia';
+  next.office_en='';next.role_en='Royal Guard';
  }
  return next;
 }
