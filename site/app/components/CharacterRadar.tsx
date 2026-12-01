@@ -1,7 +1,9 @@
 'use client';
 import {useId,useState,type CSSProperties} from 'react';
 import {Compass,Crown,ScrollText,Shield,Sparkles,Swords} from 'lucide-react';
+import {type ArchetypeCourtGroup} from '../../lib/character-archetype-theme';
 import {RATING_AXES,gradeColor,type RatingAxisKey,type RatingBreakdown,type RatingGrade} from '../../lib/character-rating';
+import ImperialArchetypePlate from './ImperialArchetypePlate';
 
 const AXIS_ICONS:Record<RatingAxisKey,typeof Swords>={
  martial:Swords,
@@ -48,7 +50,7 @@ function polygonPoints(ratios:number[]){
  }).join(' ');
 }
 
-export default function CharacterRadar({rating}:{rating:RatingBreakdown}){
+export default function CharacterRadar({rating,group='official'}:{rating:RatingBreakdown;group?:ArchetypeCourtGroup}){
  const uid=useId().replace(/:/g,'');
  const [focused,setFocused]=useState<RatingAxisKey>(rating.topAxes[0]);
  const focusedDef=RATING_AXES.find(a=>a.key===focused)||RATING_AXES[0];
@@ -59,8 +61,6 @@ export default function CharacterRadar({rating}:{rating:RatingBreakdown}){
  const heroGrade=gradeTheme(rating.overallGrade);
  const topAxis1=RATING_AXES.find(a=>a.key===rating.topAxes[0])||RATING_AXES[0];
  const topAxis2=RATING_AXES.find(a=>a.key===rating.topAxes[1])||RATING_AXES[1];
- const TopIcon1=AXIS_ICONS[topAxis1.key];
- const TopIcon2=AXIS_ICONS[topAxis2.key];
  const p1=AXIS_PALETTE[topAxis1.key];
  const p2=AXIS_PALETTE[topAxis2.key];
 
@@ -82,25 +82,7 @@ export default function CharacterRadar({rating}:{rating:RatingBreakdown}){
   aria-label="Six-pillar character rating"
  >
   {/* OVERALL LUMINOUS GRADE MEDALLION + ARCHETYPE */}
-  <div className="char-rating-hero">
-   <div className="char-grade-seal" aria-label={'Overall grade '+rating.overallGrade}>
-    <span className="char-grade-seal-ring" aria-hidden="true"/>
-    <strong>{rating.overallGrade}</strong>
-    <small>{rating.overallScore}</small>
-   </div>
-   <div className="char-rating-summary">
-    <span className="char-rating-kicker">Imperial Evaluation</span>
-    <span className="char-rating-archetype">{rating.archetype}</span>
-    <div className="char-rating-peak-pills">
-     <span style={{'--pill-from':p1.from,'--pill-to':p1.to,'--pill-glow':p1.glow,'--pill-tint':p1.tint} as CSSProperties}>
-      <TopIcon1 size={11} aria-hidden="true"/>{topAxis1.label}
-     </span>
-     <span style={{'--pill-from':p2.from,'--pill-to':p2.to,'--pill-glow':p2.glow,'--pill-tint':p2.tint} as CSSProperties}>
-      <TopIcon2 size={11} aria-hidden="true"/>{topAxis2.label}
-     </span>
-    </div>
-   </div>
-  </div>
+  <ImperialArchetypePlate rating={rating} group={group} variant="radar"/>
 
   {/* LUMINOUS GLOW-GRADIENT HEXAGON SVG RADAR */}
   <div className="char-radar-wrap">

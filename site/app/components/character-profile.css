@@ -352,57 +352,332 @@
 .char-page-office{
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  font-family:system-ui,-apple-system,sans-serif;
-  font-size:13px;
-  color:#ecd9b8;
-}
-.char-page-office svg{color:var(--cp-gold);flex-shrink:0}
-.char-page-hero-rating{
-  display:inline-flex;
-  align-items:center;
-  gap:16px;
+  gap:10px;
   justify-self:start;
-  padding:10px 16px;
+  max-width:100%;
+  padding:5px 14px 5px 6px;
+  border-radius:999px;
   border:1px solid rgba(223,194,143,.34);
-  background:rgba(22,16,31,.88);
+  background:
+    radial-gradient(circle at 16px 50%,rgba(246,223,177,.14),transparent 58%),
+    linear-gradient(100deg,rgba(22,16,32,.92) 0%,rgba(12,9,20,.84) 100%);
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,244,218,.12);
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:.03em;
+  color:#f0dec0;
 }
-.char-page-grade-badge{
+.char-page-office span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+/* Bespoke 3D Imperial Archetype Plate & Octagonal PBR Grade Medallion */
+.tfam-arch-plate{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  justify-self:start;
+  width:min(100%,468px);
+  min-height:106px;
+  padding:15px 18px;
+  border:1px solid color-mix(in srgb,var(--arch-grade-ring,#f4d28e) 46%,transparent);
+  border-radius:4px;
+  background:#0c0914;
+  color:#fff6e6;
+  text-align:left;
+  overflow:hidden;
+  isolation:isolate;
+  box-shadow:
+    0 18px 36px -18px rgba(3,2,10,.92),
+    0 0 28px -14px var(--arch-grade-glow,rgba(240,194,104,.45)),
+    inset 0 1px 0 rgba(255,245,220,.20),
+    inset 0 -1px 0 rgba(0,0,0,.55);
+}
+.tfam-arch-plate.is-radar{
+  width:100%;
+  min-height:98px;
+  padding:14px 16px;
+}
+.tfam-arch-plate.is-clickable{
+  cursor:pointer;
+  appearance:none;
+  font:inherit;
+}
+.tfam-arch-plate:focus-visible{
+  outline:2px solid var(--arch-grade-from,#fff2c4);
+  outline-offset:3px;
+}
+.arch-plate-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.arch-plate-backdrop{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:right center;
+  opacity:.78;
+  filter:saturate(1.08) contrast(1.06);
+  transform:scale(1.02);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .35s ease;
+}
+.arch-plate-wash{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(92deg,rgba(10,7,18,.95) 0%,rgba(12,8,22,.82) 52%,rgba(16,10,28,.38) 100%),
+    radial-gradient(ellipse 68% 120% at 14% 50%,var(--arch-p1-tint,rgba(240,194,104,.18)),transparent 72%),
+    radial-gradient(ellipse 60% 110% at 88% 55%,var(--arch-p2-tint,rgba(156,76,255,.16)),transparent 74%);
+}
+.arch-plate-sheen{
+  position:absolute;
+  inset:-30% -45%;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,244,214,.09) 49%,rgba(255,255,255,.15) 50%,transparent 60%);
+  transform:translateX(-65%);
+  transition:transform .85s cubic-bezier(.22,1,.36,1);
+}
+.arch-plate-sparks{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  opacity:.9;
+}
+.arch-plate-corners{
+  position:absolute;
+  inset:6px;
+  z-index:2;
+  pointer-events:none;
+}
+.arch-plate-corners i{
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-color:color-mix(in srgb,var(--arch-grade-ring,#f4d28e) 68%,transparent);
+  border-style:solid;
+}
+.arch-plate-corners i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}
+.arch-plate-corners i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.arch-plate-corners i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}
+.arch-plate-corners i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+
+/* Forged Octagonal Rank Medallion */
+.arch-medallion{
+  position:relative;
+  z-index:3;
+  flex:0 0 auto;
+  width:74px;
+  height:74px;
   display:grid;
   place-items:center;
-  width:52px;
-  height:52px;
-  border:1px solid rgba(246,223,177,.58);
-  background:radial-gradient(circle at 30% 25%,rgba(168,92,255,.32),rgba(13,9,20,.96));
+  transform:translateZ(18px);
 }
-.char-page-grade-badge strong{
-  font-family:Cinzel,Georgia,serif;
-  font-size:20px;
-  line-height:1;
-  color:var(--cp-gold-hi);
+.arch-medallion-halo{
+  position:absolute;
+  inset:-10px;
+  border-radius:999px;
+  background:conic-gradient(from 0deg,transparent 0deg,var(--arch-grade-glow,rgba(240,194,104,.55)) 65deg,transparent 145deg,var(--arch-p2-glow,rgba(124,208,255,.45)) 240deg,transparent 335deg);
+  opacity:.42;
+  filter:blur(6px);
+  animation:archHaloSpin 14s linear infinite;
+  pointer-events:none;
 }
-.char-page-grade-badge small{
-  font-family:system-ui,-apple-system,sans-serif;
-  font-size:10.5px;
-  color:var(--cp-subtle);
-  font-variant-numeric:tabular-nums;
-}
-.char-page-archetype-meta{
+.arch-medallion-core{
+  position:absolute;
+  inset:12px;
+  border-radius:999px;
   display:grid;
-  gap:2px;
+  place-items:center;
+  background:radial-gradient(circle at 38% 32%,var(--arch-grade-core,rgba(212,158,62,.3)),rgba(7,5,13,.96) 76%);
+  overflow:hidden;
+  pointer-events:none;
 }
-.char-page-archetype-meta span{
+.arch-medallion-core img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.24;
+  mix-blend-mode:screen;
+  filter:saturate(1.2);
+}
+.arch-medallion-frame{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:var(--arch-medallion-filter,drop-shadow(0 0 10px rgba(240,194,104,.38)));
+  pointer-events:none;
+}
+.arch-medallion-label{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  padding-bottom:8px;
+  pointer-events:none;
+}
+.arch-medallion-label strong{
+  font-family:Cinzel,Georgia,serif;
+  font-size:23px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.03em;
+  background:linear-gradient(180deg,#ffffff 8%,var(--arch-grade-from,#fff2c4) 48%,var(--arch-grade-mid,#ebbf68) 78%,var(--arch-grade-to,#c5892a) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.95)) drop-shadow(0 0 10px var(--arch-grade-glow,rgba(240,194,104,.48)));
+}
+.arch-medallion-score{
+  position:absolute;
+  bottom:1px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  padding:1.5px 8px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--arch-grade-ring,#f4d28e) 68%,transparent);
+  background:linear-gradient(180deg,rgba(20,14,32,.96),rgba(9,6,16,.98));
+  box-shadow:0 3px 8px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,244,218,.2);
   font-family:system-ui,-apple-system,sans-serif;
   font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--cp-muted);
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1.25;
+  color:#fff2d6;
+  font-variant-numeric:tabular-nums;
 }
-.char-page-archetype-meta b{
+
+.arch-plate-copy{
+  position:relative;
+  z-index:3;
+  flex:1;
+  min-width:0;
+  display:grid;
+  gap:5px;
+  transform:translateZ(12px);
+}
+.arch-plate-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--arch-grade-ring,#f4d28e) 82%,#d8cde2);
+}
+.arch-plate-eyebrow i{
+  width:5px;
+  height:5px;
+  transform:rotate(45deg);
+  background:var(--arch-p1-from,#ffcf7d);
+  box-shadow:0 0 8px var(--arch-p1-glow,rgba(246,200,108,.65));
+}
+.arch-plate-copy b{
   font-family:Cinzel,'Cormorant Garamond',Georgia,serif;
-  font-size:20px;
-  font-weight:500;
-  color:#fff3de;
+  font-size:clamp(18px,2.1vw,22px);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:.03em;
+  background:linear-gradient(180deg,#fffaf0 18%,#f6dfaf 85%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.88));
+}
+.arch-plate-pillars{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:2px;
+}
+.arch-pillar-gem{
+  --gem-from:var(--arch-p1-from,#ffd996);
+  --gem-glow:var(--arch-p1-glow,rgba(246,200,108,.5));
+  --gem-tint:var(--arch-p1-tint,rgba(226,168,68,.2));
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border-radius:3px;
+  border:1px solid color-mix(in srgb,var(--gem-from) 46%,transparent);
+  background:linear-gradient(135deg,var(--gem-tint),rgba(11,8,20,.9));
+  box-shadow:0 0 12px -4px var(--gem-glow),inset 0 1px 0 rgba(255,255,255,.1);
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#fff5e4;
+}
+.arch-pillar-gem.is-secondary{
+  --gem-from:var(--arch-p2-from,#9ed8ff);
+  --gem-glow:var(--arch-p2-glow,rgba(98,210,255,.45));
+  --gem-tint:var(--arch-p2-tint,rgba(56,168,240,.18));
+}
+.arch-pillar-gem svg{
+  color:var(--gem-from);
+  flex-shrink:0;
+}
+.arch-pillar-gem em{
+  font-style:normal;
+  color:var(--gem-from);
+  font-variant-numeric:tabular-nums;
+  padding-left:3px;
+  border-left:1px solid rgba(255,255,255,.16);
+}
+
+.arch-plate-arrow{
+  position:relative;
+  z-index:3;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid rgba(223,194,143,.28);
+  background:rgba(16,11,26,.72);
+  color:#efd49f;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .24s ease,color .24s ease;
+}
+
+@media(any-hover:hover) and (any-pointer:fine){
+  .tfam-arch-plate:hover{
+    border-color:color-mix(in srgb,var(--arch-grade-ring,#f4d28e) 78%,transparent);
+  }
+  .tfam-arch-plate:hover .arch-plate-backdrop{
+    opacity:.92;
+    transform:scale(1.06);
+  }
+  .tfam-arch-plate:hover .arch-plate-sheen{
+    transform:translateX(85%);
+  }
+  .tfam-arch-plate.is-clickable:hover .arch-plate-arrow{
+    transform:translateX(3px);
+    border-color:rgba(246,223,177,.62);
+    color:#fff5dc;
+  }
+}
+
+@keyframes archHaloSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
 .char-page-lead{
   max-width:62ch;
@@ -1244,12 +1519,24 @@
   .char-bond-aurora,
   .char-bond-motes,
   .char-relic-halo,
-  .char-relic-sheen{
+  .char-relic-sheen,
+  .arch-medallion-halo{
     animation:none !important;
+  }
+  .arch-plate-backdrop,
+  .arch-plate-sheen,
+  .arch-plate-arrow{
+    transition:none !important;
   }
 }
 
 @media(max-width:640px){
+  .tfam-arch-plate{padding:12px 13px;gap:12px;min-height:90px}
+  .arch-medallion{width:62px;height:62px}
+  .arch-medallion-label strong{font-size:19px}
+  .arch-medallion-score{font-size:9px;padding:1px 6px}
+  .arch-plate-copy b{font-size:17.5px}
+  .arch-pillar-gem{font-size:9.5px;padding:2.5px 6.5px}
   .char-bond-nameplate{padding:10px 12px;gap:12px;min-height:70px}
   .char-bond-avatar{width:46px;height:46px}
   .char-bond-copy strong{font-size:16px}
@@ -1257,4 +1544,9 @@
   .char-relic-card{padding:10px 12px 10px 10px;gap:12px}
   .char-relic-stage{width:72px;height:72px}
   .char-relic-body strong{font-size:16.5px}
+}
+
+@media(max-width:440px){
+  .tfam-arch-plate{width:100%;padding:11px 11px;gap:10px}
+  .arch-plate-arrow{display:none}
 }

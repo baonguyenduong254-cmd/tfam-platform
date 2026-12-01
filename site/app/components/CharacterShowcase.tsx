@@ -169,7 +169,11 @@ export default function CharacterShowcase({
      <span className="roster-spotlight-kicker"><ImperialMaterialIcon kind="crown" size={24} active />{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
      <strong>{featuredCrown.name_en||featuredCrown.name||''}</strong>
      {featuredRating&&<span className="roster-spotlight-stats">
-      <span className="roster-spotlight-grade"><em>{featuredRating.overallGrade}</em><small>{featuredRating.overallScore}</small></span>
+      <span className="roster-spotlight-grade">
+       <img className="roster-spotlight-grade-frame" src={assetUrl('/art/emblems/grade-crest-frame.webp')} alt="" aria-hidden="true"/>
+       <em>{featuredRating.overallGrade}</em>
+       <small>{featuredRating.overallScore}</small>
+      </span>
       <span className="roster-spotlight-arch">
        <b>{featuredRating.archetype}</b>
        <small>{RATING_AXES.find(a=>a.key===featuredRating.topAxes[0])?.label} · {RATING_AXES.find(a=>a.key===featuredRating.topAxes[1])?.label}</small>

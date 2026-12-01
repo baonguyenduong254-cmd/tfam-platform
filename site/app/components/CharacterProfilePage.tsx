@@ -11,7 +11,6 @@ import {
  Crown,
  Gem,
  Heart,
- Shield,
  Shirt,
  Sparkles,
  Star,
@@ -23,6 +22,8 @@ import {belongsToFaction} from '../../lib/castilian-presentation';
 import {resolveBondStyle,type BondTier} from '../../lib/bond-styles';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
+import {courtGroup} from '../../lib/character-attributes';
+import {resolveArchetypeTheme,type ArchetypeCourtGroup} from '../../lib/character-archetype-theme';
 import {characterArtwork,characterCutout} from '../../lib/character-artwork';
 import {isRemovedRosterCharacter,withCharacterPortraits} from '../../lib/character-portraits';
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
@@ -36,6 +37,8 @@ import {getLooks,hasWardrobe} from '../../lib/wardrobe-looks';
 import CharacterRadar from './CharacterRadar';
 import {rosterIconPath} from './CharacterRosterIcon';
 import {useDiscovery} from './DiscoveryProgress';
+import ImperialArchetypePlate from './ImperialArchetypePlate';
+import ImperialMaterialIcon from './ImperialMaterialIcon';
 import './character-gamelike.css';
 import './character-profile.css';
 
@@ -272,7 +275,10 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const guardNum=safeCharacter.guard_number?String(safeCharacter.guard_number).padStart(2,'0'):'';
  const displayRole=role||(guardNum?'Royal Guard · '+guardNum:'The Court');
  const office=String(localText('office')||'');
+ const rawGroup=courtGroup(safeCharacter);
+ const group:ArchetypeCourtGroup=rawGroup==='crown'?'crown':rawGroup==='guard'?'guard':'official';
  const rating=characterRating(safeCharacter);
+ const archEmblem=rating?resolveArchetypeTheme(rating,group).emblemKind:(group==='crown'?'crown':group==='guard'?'guard':'seal');
  const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:'rgba(226, 178, 108, 0.28)';
 
  const stageCutout=activeSkin.id==='uniform'&&!activeLook?characterCutout(safeCharacter,false,true):undefined;
@@ -425,23 +431,14 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     {/* RIGHT: DEDICATED IDENTITY BRIEF & ACTIONS */}
     <div className="char-page-intro-col">
      <div className="char-page-kicker-row">
-      <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<Crown size={14} aria-hidden="true"/>}{displayRole}</span>
+      <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<ImperialMaterialIcon kind="crown" size={20} active />}{displayRole}</span>
      </div>
 
      <h1>{name}</h1>
 
-     {office&&<p className="char-page-office"><Shield size={15} aria-hidden="true"/><span>{office}</span></p>}
+     {office&&<p className="char-page-office"><ImperialMaterialIcon kind={archEmblem} size={22} active /><span>{office}</span></p>}
 
-     {rating&&<div className="char-page-hero-rating">
-      <div className="char-page-grade-badge">
-       <strong>{rating.overallGrade}</strong>
-       <small>{rating.overallScore}</small>
-      </div>
-      <div className="char-page-archetype-meta">
-       <span>Imperial Archetype</span>
-       <b>{rating.archetype}</b>
-      </div>
-     </div>}
+     {rating&&<ImperialArchetypePlate rating={rating} group={group} variant="hero" onClick={()=>scrollToBlock('evaluation')}/>}
 
      {loreParagraphs[0]&&<p className="char-page-lead">{loreParagraphs[0]}</p>}
 
@@ -468,7 +465,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     <p>{activeSkin.scene} · Click any pillar to inspect editorial rationale.</p>
    </div>
    <div className="char-page-eval-deck">
-    <CharacterRadar key={safeCharacter.id} rating={rating}/>
+    <CharacterRadar key={safeCharacter.id} rating={rating} group={group}/>
    </div>
   </section>}
 
