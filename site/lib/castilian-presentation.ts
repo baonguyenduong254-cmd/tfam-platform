@@ -25,7 +25,5 @@ export function withCastilianPresentation<T extends {characters?:Row[];factions?
  });
  if(revision<32)for(const patch of expansion){const index=migrated.findIndex(c=>c.id===patch.id),current=migrated[index];const next={...current,...patch,affiliations:[...new Set([...(current?.affiliations||[]),...('affiliations' in patch?patch.affiliations||[]:[])])]};if(index<0)migrated.push(next);else migrated[index]=next;}
  if(revision<33&&!migrated.some(c=>c.id===lokoh.id))migrated.push({...lokoh});
- // Owner correction v34 changes current roster membership, not historic service or prose.
- const relocated=migrated.map(c=>['jose','dame_elizabeth'].includes(c.id)?{...c,faction_id:'habsburg_poland',affiliations:[...new Set([...(c.affiliations||[]).filter((id:string)=>id!=='castilian_empire'),'habsburg_poland'])]}:c);
- return {...data,presentationRevision:34,characters:relocated,factions:revision>=29?data.factions:data.factions?.map(f=>({...f,flag_asset:(standards.flags as Record<string,string>)[f.id]||f.flag_asset}))};
+ return {...data,presentationRevision:34,characters:migrated,factions:revision>=29?data.factions:data.factions?.map(f=>({...f,flag_asset:(standards.flags as Record<string,string>)[f.id]||f.flag_asset}))};
 }

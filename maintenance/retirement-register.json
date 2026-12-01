@@ -274,6 +274,14 @@
       "retiredAt": "2026-11-26",
       "recovery": "Git commit 2636111",
       "proof": "Replaced by 6 illustrated watercolor-multiply v6 WebP plates + 6 SVG hit layers across 3 Theatres (grand, europe, asia) x 3 Chronicle Acts (act1, act2, act3); verified zero remaining references in site/app, site/lib, site/scripts, and site/tests"
+    },
+    {
+      "path": "site/lib/annam-characters.ts, site/lib/annam-characters-v25.json, site/scripts/check-annam-characters.mjs, removed roster portraits/cutouts (franco, dante_stones, remi_spencer, jose, dame_elizabeth), and non-Castilian character entries in seed/patches/attributes/preludes",
+      "kind": "owner-directed-non-castilian-character-purge-and-abandoned-character-cleanup",
+      "count": 38,
+      "retiredAt": "2026-12-01",
+      "recovery": "Git commit 73acecb1ade26d4324dbeda3a50b17a78c4600b8",
+      "proof": "Owner confirmed Castilian-only roster on 2026-12-01 matching live CF D1 (41 castilian_empire characters). Retained avatar-catalog.json for saved reader avatars, all factions/territories/units, and timothy_beaumont assets; verified with tsc --noEmit, node --test tests/*.test.mjs, check-castilian-vestigium-sync.mjs, and production build"
     }
   ],
   "r2Audit": {

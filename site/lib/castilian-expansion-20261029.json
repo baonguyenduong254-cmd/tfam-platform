@@ -4,7 +4,7 @@
     "name": "Nahla al-Fassi",
     "name_vi": "Nahla al-Fassi",
     "name_en": "Nahla al-Fassi",
-    "faction_id": "sultanate_of_morocco",
+    "faction_id": "castilian_empire",
     "affiliations": [
       "castilian_empire"
     ],
@@ -41,7 +41,7 @@
     "name": "Samira al-Fassi",
     "name_vi": "Samira al-Fassi",
     "name_en": "Samira al-Fassi",
-    "faction_id": "sultanate_of_morocco",
+    "faction_id": "castilian_empire",
     "affiliations": [
       "castilian_empire"
     ],
@@ -189,7 +189,7 @@
     "name": "Millennia Stones",
     "name_vi": "Millennia Stones",
     "name_en": "Millennia Stones",
-    "faction_id": "england_ruins",
+    "faction_id": "castilian_empire",
     "affiliations": [
       "castilian_empire"
     ],
@@ -222,82 +222,9 @@
     "portrait_thumbnail": "/portraits/castilian/royal32/millennia_stones-thumb.webp"
   },
   {
-    "id": "remi_spencer",
-    "name": "Remi Spencer",
-    "name_vi": "Remi Spencer",
-    "name_en": "Remi Spencer",
-    "faction_id": "england_ruins",
-    "affiliations": [
-      "castilian_empire"
-    ],
-    "castilian_branch": "household",
-    "guard_number": null,
-    "role_vi": "Con trai Edward và Juliet",
-    "role_en": "Edward and Juliet’s son",
-    "office_vi": "Gia đình Spencer · Nhân vật trẻ em",
-    "office_en": "Spencer household · Child character",
-    "lore_vi": "Remi lớn lên giữa ký ức London của cha mẹ và căn nhà mới ở Castilian. Cậu đi học, làm bài địa lý và đặt những câu hỏi thẳng thắn khiến những người lớn từng quen chỉ huy chiến dịch phải dừng lại tìm câu trả lời.\n\nQuan hệ với Dante, những bữa ăn và việc chuẩn bị đón em giúp giữ cho đời sống gia đình hiện diện giữa các biến cố của triều đình. Chỉ số hồ sơ của Remi được đọc theo phạm vi đời sống và sự phát triển của một đứa trẻ.",
-    "lore_en": "Remi grows up between his parents’ memories of London and a new home in Castilian. School, geography homework and his direct questions repeatedly leave experienced commanders searching for an answer.\n\nHis friendship with Dante, family meals and preparations for a new sibling preserve ordinary life amid royal crises. His dossier attributes describe a child’s interests and development.",
-    "traits_vi": [
-      "Tò mò: Đặt câu hỏi và muốn hiểu chuyện người lớn.",
-      "Gắn bó: Quan tâm tới cha mẹ, Dante và em nhỏ."
-    ],
-    "traits_en": [
-      "Curiosity: Asks questions about the adult world.",
-      "Attachment: Cares for family, Dante and his new sibling."
-    ],
-    "skills_vi": [
-      "Học hỏi: Bài tập địa lý, bản đồ và ghi chép.",
-      "Quan sát: Nhận ra thay đổi trong gia đình."
-    ],
-    "skills_en": [
-      "Learning: Geography, maps and notes.",
-      "Observation: Notices changes at home."
-    ],
-    "canon_arcs": "III–IV",
-    "portrait_asset": "/portraits/castilian/royal32/remi_spencer.webp",
-    "portrait_thumbnail": "/portraits/castilian/royal32/remi_spencer-thumb.webp"
-  },
-  {
-    "id": "dante_stones",
-    "name": "Dante Stones",
-    "name_vi": "Dante Stones",
-    "name_en": "Dante Stones",
-    "faction_id": "england_ruins",
-    "affiliations": [
-      "castilian_empire"
-    ],
-    "castilian_branch": "household",
-    "guard_number": null,
-    "role_vi": "Con trai Marco và Millennia",
-    "role_en": "Marco and Millennia’s son",
-    "office_vi": "Gia đình Stones · Nhân vật trẻ em",
-    "office_en": "Stones household · Child character",
-    "lore_vi": "Dante là con trai Marco và Millennia, bạn của Remi. Những mô hình cầu gỗ, câu hỏi về thời gian cha trở về và những cuộc thương lượng rất nghiêm túc của một đứa trẻ làm hiện rõ cái giá đời thường phía sau lịch quân vụ.\n\nHồ sơ này đặt Dante trong gia đình và cộng đồng ở Castilian. Cậu có đời sống, cách học và quyền được lớn lên của riêng mình.",
-    "lore_en": "Dante is Marco and Millennia’s son and Remi’s friend. Wooden bridge models, questions about his father’s return and a child’s earnest negotiations reveal the everyday cost of military service.\n\nThis dossier places him within Castilian family and community life, with his own interests and right to grow up.",
-    "traits_vi": [
-      "Ham học: Quan tâm tới mô hình và cách vật thể vận hành.",
-      "Thẳng thắn: Nêu điều mình mong đợi ở người lớn."
-    ],
-    "traits_en": [
-      "Learning: Interested in models and how things work.",
-      "Directness: Tells adults what he expects from them."
-    ],
-    "skills_vi": [
-      "Mô hình thủ công: Tìm hiểu các kết cấu bằng vật liệu nhỏ.",
-      "Hợp tác: Chơi và học cùng Remi."
-    ],
-    "skills_en": [
-      "Craft models: Explores structures with small materials.",
-      "Cooperation: Plays and learns alongside Remi."
-    ],
-    "canon_arcs": "III–IV",
-    "portrait_asset": "/portraits/castilian/royal32/dante_stones.webp",
-    "portrait_thumbnail": "/portraits/castilian/royal32/dante_stones-thumb.webp"
-  },
-  {
     "id": "juliet_spencer",
     "portrait_asset": "/portraits/castilian/royal32/juliet_spencer.webp",
-    "portrait_thumbnail": "/portraits/castilian/royal32/juliet_spencer-thumb.webp"
+    "portrait_thumbnail": "/portraits/castilian/royal32/juliet_spencer-thumb.webp",
+    "faction_id": "castilian_empire"
   }
 ]

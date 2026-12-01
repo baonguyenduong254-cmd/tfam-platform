@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-01",
   "updatedBy": "baonguyenduong254",
   "production": {
     "hosting": "cloudflare-workers",
@@ -9,7 +9,7 @@
     "autoDeployFromMain": true,
     "deployWorkflow": ".github/workflows/deploy-cloudflare.yml",
     "githubMainAheadOfLive": false,
-    "pendingLiveSyncNotes": "Production is now fully independent on Cloudflare Workers (https://through-frost-and-myth.tfamatlas.workers.dev) backed by personal D1 (tfam-content) and R2 (tfam-assets). Every merge to GitHub main automatically runs typecheck, 74 tests, production build, and wrangler deploy. ChatGPT Sites is no longer required for production releases."
+    "pendingLiveSyncNotes": "Production is live on Cloudflare Workers (https://through-frost-and-myth.tfamatlas.workers.dev) with D1 revision 40, castilianDossierRevision 6, and 41 Castilian Empire characters. Non-Castilian character seeds/patches/clutter were purged from the repository to match live D1; PR #88 was abandoned & closed, and 30 stale remote branches were pruned (leaving main and CI-required assets/castilian-vestigium-r2)."
   },
   "toolchain": {
     "orchestrator": "Antigravity Remote (baonguyenduong254, Gemini Paid Pro)",

@@ -1,4 +1,3 @@
-import {replaceAnNamCharacters} from './annam-characters';
 import {upgradeCharacterDossiers} from './character-dossiers';
 import {addFourthDossierTraits} from './dossier-traits-v22';
 import {completeCharacterDossiers} from './character-upgrade-v23';
@@ -82,7 +81,6 @@ export function upgradeAtlas(current:Record<string,any>){
  if((current.atlasRevision||0)<22)addFourthDossierTraits(result);
  if((current.atlasRevision||0)<23)completeCharacterDossiers(result);
  if((current.atlasRevision||0)<24)upgradeCharacterDossiers(result);
- if((current.atlasRevision||0)<25)replaceAnNamCharacters(result);
  result.atlasRevision=25;
  return result;
 }

@@ -31,8 +31,8 @@ test('later custom portraits and missing portraits retain their authored behavio
  assert.equal(characterArtwork({id},true),undefined);
  assert.equal(characterArtwork({id,portrait_asset:null}),null);
 });
-test('all 30 mappings retain originals and have full/320px alpha WebP exports',()=>{
- assert.equal(Object.keys(cutouts).length,30);
+test('all 25 mappings retain originals and have full/320px alpha WebP exports',()=>{
+ assert.equal(Object.keys(cutouts).length,25);
  const outputs=new Set();
  for(const record of Object.values(cutouts)){
   assert.ok(fs.existsSync(path.join('public',record.source)),record.source);

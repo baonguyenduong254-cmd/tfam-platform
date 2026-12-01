@@ -114,42 +114,6 @@
     "portrait_thumbnail": "/portraits/castilian/evelyne_vesper-thumb.webp"
   },
   {
-    "id": "franco",
-    "name": "Franco Valdes",
-    "name_vi": "Franco Valdes",
-    "name_en": "Franco Valdes",
-    "faction_id": "castilian_empire",
-    "castilian_branch": "council",
-    "role_vi": "Lãnh chúa Valdes · Đại diện Castile",
-    "role_en": "Lord Valdes · Representative of Castile",
-    "guard_number": null,
-    "office_vi": "Hội đồng & Tham mưu",
-    "office_en": "Council & military staff",
-    "lore_vi": "Franco Valdes mang trách nhiệm của một lãnh chúa vào những quyết định quân sự và chính trị của Castilian. Ông đại diện gia tộc Castile, tham gia điều phối tác chiến và được giao hợp nhất Tercio, chuẩn hóa bộ tham mưu trong chương trình cải tổ sau chiến tranh.",
-    "lore_en": "Franco Valdes brings a territorial lord’s responsibilities into Castilian military and political decisions. Representing Castile, he helps coordinate operations and is tasked with consolidating the tercios and standardising military staff after the war.",
-    "skills_vi": [
-      "Tham mưu: Biến quyết định chung thành chỉ thị thực hiện.",
-      "Tổ chức: Hợp nhất đơn vị và chuẩn hóa bộ tham mưu.",
-      "Đại diện: Mang quyền lợi lãnh địa vào thương lượng với Vương miện."
-    ],
-    "skills_en": [
-      "Staff Work: Turns collective decisions into actionable instructions.",
-      "Organisation: Consolidates units and standardises military staff.",
-      "Representation: Brings territorial interests into negotiation with the Crown."
-    ],
-    "traits_vi": [
-      "Tham mưu: Được rèn qua công việc và kinh nghiệm thực tế.",
-      "Trách nhiệm: Theo sát hệ quả của việc mình làm."
-    ],
-    "traits_en": [
-      "Staff Work: Shaped by practical work and experience.",
-      "Responsibility: Follows the consequences of personal decisions."
-    ],
-    "canon_arcs": "I–IV",
-    "portrait_asset": "/portraits/castilian/franco.webp",
-    "portrait_thumbnail": "/portraits/castilian/franco-thumb.webp"
-  },
-  {
     "id": "victoria_valdes",
     "name": "Victoria Valdes",
     "name_vi": "Victoria Valdes",
@@ -656,77 +620,5 @@
     "canon_arcs": "I–IV",
     "portrait_asset": "/portraits/castilian/timothy_beaumont.webp",
     "portrait_thumbnail": "/portraits/castilian/timothy_beaumont-thumb.webp"
-  },
-  {
-    "id": "jose",
-    "name": "Don José",
-    "name_vi": "Don José",
-    "name_en": "Don José",
-    "faction_id": "castilian_empire",
-    "castilian_branch": "navy",
-    "role_vi": "Đô đốc kỳ cựu · Liên hệ Habsburg",
-    "role_en": "Veteran admiral · Habsburg ties",
-    "guard_number": null,
-    "office_vi": "Hải quân Lisbon & ngoại giao",
-    "office_en": "Lisbon navy & diplomacy",
-    "lore_vi": "Don José là một gương mặt kỳ cựu của hải quân Castilian tại Lisbon. Uy tín nghề biển và những ràng buộc chính trị cùng tồn tại trong hồ sơ của ông; về sau, ông xuất hiện tại Madrid với tư cách sứ thần của Rouge von Habsburg.",
-    "lore_en": "Don José is a veteran of Castilian naval warfare at Lisbon. Professional standing and political obligations coexist in his record; he later appears in Madrid as an envoy of Rouge von Habsburg.",
-    "skills_vi": [
-      "Nghề biển: Đọc khả năng chiến hạm qua thân tàu và người.",
-      "Thẩm định: Chất vấn kế hoạch vượt quá sức lực hiện có.",
-      "Ngoại giao: Mang những ràng buộc giữa các triều đình vào thương lượng."
-    ],
-    "skills_en": [
-      "Seamanship: Reads readiness through hulls and crews.",
-      "Appraisal: Questions plans beyond available means.",
-      "Diplomacy: Negotiates obligations between courts."
-    ],
-    "traits_vi": [
-      "Nghề biển: Được rèn qua công việc và kinh nghiệm thực tế.",
-      "Trách nhiệm: Theo sát hệ quả của việc mình làm."
-    ],
-    "traits_en": [
-      "Seamanship: Shaped by practical work and experience.",
-      "Responsibility: Follows the consequences of personal decisions."
-    ],
-    "canon_arcs": "I–III",
-    "portrait_asset": "/portraits/castilian/jose.webp",
-    "portrait_thumbnail": "/portraits/castilian/jose-thumb.webp"
-  },
-  {
-    "id": "dame_elizabeth",
-    "name": "Dame Elizabeth",
-    "name_vi": "Dame Elizabeth",
-    "name_en": "Dame Elizabeth",
-    "faction_id": "castilian_empire",
-    "castilian_branch": "navy",
-    "role_vi": "Chỉ huy hải quân kỳ cựu",
-    "role_en": "Veteran naval commander",
-    "guard_number": null,
-    "office_vi": "Hội đồng hải quân Lisbon",
-    "office_en": "Lisbon naval council",
-    "lore_vi": "Dame Elizabeth có uy tín được xây từ những hải chiến và những người sống sót cùng bà. Tại Lisbon, bà chất vấn kế hoạch của Edward từ kinh nghiệm tổn thất đã có, giữ người và tàu ở trung tâm cuộc tranh luận về quyền chỉ huy.",
-    "lore_en": "Dame Elizabeth’s authority grows from naval campaigns and the people who survived them with her. At Lisbon she questions Edward’s plan through experience of earlier losses, keeping ships and crews central to the dispute over command.",
-    "skills_vi": [
-      "Thẩm định hải quân: Đọc sức chịu đựng của hạm đội.",
-      "Chỉ huy: Duy trì tín nhiệm giữa sĩ quan và thủy thủ.",
-      "Phản biện: Buộc phương án tác chiến trả lời những tổn thất cụ thể."
-    ],
-    "skills_en": [
-      "Naval Appraisal: Assesses fleet endurance.",
-      "Command: Sustains trust among officers and sailors.",
-      "Scrutiny: Makes operational plans answer for concrete losses."
-    ],
-    "traits_vi": [
-      "Thẩm định hải quân: Được rèn qua công việc và kinh nghiệm thực tế.",
-      "Trách nhiệm: Theo sát hệ quả của việc mình làm."
-    ],
-    "traits_en": [
-      "Naval Appraisal: Shaped by practical work and experience.",
-      "Responsibility: Follows the consequences of personal decisions."
-    ],
-    "canon_arcs": "I",
-    "portrait_asset": "/portraits/castilian/dame_elizabeth.webp",
-    "portrait_thumbnail": "/portraits/castilian/dame_elizabeth-thumb.webp"
   }
 ]

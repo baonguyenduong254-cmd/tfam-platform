@@ -40,7 +40,7 @@ test('6-pillar character rating produces bounded scores, grades, and distinct si
 
 test('authored rating_axes overrides take precedence over derived axes',()=>{
  const data=withCastilianPresentation(seed);
- const character=data.characters.find(c=>c.id==='jose');
+ const character=data.characters.find(c=>c.id==='victoria_valdes');
  assert.ok(character);
  const custom=characterRating({...character,rating_axes:{martial:99,vestigium:60}});
  assert.ok(custom);
