@@ -23,10 +23,7 @@ import './cartography-desk.css';
 import './scroll-stability.css';
 const VestigiumCollection=dynamic(()=>import('./components/VestigiumCollection'),{ssr:false,loading:()=><div className="vest-loading" role="status"><p>Opening Maison Vestigium…</p></div>});
 import {flushSync} from 'react-dom';
-import CharacterDossier from './components/CharacterDossier';
-import CharacterStage from './components/CharacterStage';
 import CharacterShowcase from './components/CharacterShowcase';
-import CastilianCourt,{CastilianInstitutions} from './components/CastilianCourt';
 import {belongsToFaction} from '../lib/castilian-presentation';
 import {useEffect,useState,useRef,useMemo} from 'react';
 import {Trophy,BookOpen,Map,Users,Settings,X,Save,Shield,Lock,Compass,Crown,Swords,ScrollText,PanelRightClose,PanelRightOpen,Maximize2,Minimize2,LocateFixed,Snowflake,Flag,Eye,Landmark,Sun,Flame,Star,ChevronLeft,ChevronRight,Gem} from 'lucide-react';
@@ -203,7 +200,7 @@ return <>{entryOpen&&<CinematicEntry contentSettled={contentSettled} data={data}
 {archiveSection==='monuments'&&<MonumentShowcase factionId={f.id} faction={f} factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} onFaction={chooseArchiveFaction} lang="en" factionName={localized(f,'name')}/>}
 {archiveSection==='military'&&<MilitaryRoster embedded factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} factionId={f.id} lang="en" onFaction={chooseArchiveFaction}/>}
 {archiveSection==='characters'&&concealedCharacter&&<section className="dossier211-locked" role="status"><h2 id="archive-title">A person yet to be discovered</h2><p>This dossier becomes visible through the chronicles.</p><a href="/chronicles">Continue reading</a><button onClick={()=>{setRequestedCharacter('');history.replaceState(null,'','#archive/'+f.id+'/characters');}}>Return to the register</button></section>}
-{archiveSection==='characters'&&!concealedCharacter&&c&&<CharacterShowcase characters={representatives} faction={f} factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} onFaction={chooseArchiveFaction}/>}
+{archiveSection==='characters'&&!concealedCharacter&&c&&<CharacterShowcase characters={representatives} faction={f} factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} onFaction={chooseArchiveFaction} requestedCharacterId={requestedCharacter}/>}
 {archiveSection==='characters'&&!c&&<div className="archive-empty frost-shell"><Users size={32}/><h3 id="archive-title">{'Character dossiers are being prepared'}</h3><p>{'Choose another faction to continue exploring.'}</p></div>}</section>}
 {tab==='vestigium'&&<VestigiumCollection lang="en"/>}
 {tab==='reader'&&(storyEditor?<StoryLibrary lang={lang} font={font} setFont={setFont} editMode onEdit={()=>begin('story')} onCloseEdit={()=>setStoryEditor(false)} admin={admin}/>:<ChroniclesHub/>)}

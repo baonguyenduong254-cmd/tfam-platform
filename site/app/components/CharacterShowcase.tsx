@@ -1,6 +1,7 @@
 'use client';
 import {MotionConfig,motion} from 'motion/react';
-import {useEffect,useMemo,useState,type CSSProperties} from 'react';
+import {useCallback,useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
+import {createPortal} from 'react-dom';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
 import {characterArtwork} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
@@ -34,7 +35,7 @@ function matchesQuery(c:Row,rawQuery:string){
  return hay.includes(q);
 }
 
-function RosterCardArt({character,full=false}:{character:Row;full?:boolean}){
+function RosterCardArt({character,full=false,eager=false}:{character:Row;full?:boolean;eager?:boolean}){
  const [failed,setFailed]=useState(false);
  const icon=full?undefined:rosterIconPath(character.id);
  const canonical=canonicalCharacterArtwork(character);
@@ -43,7 +44,7 @@ function RosterCardArt({character,full=false}:{character:Row;full?:boolean}){
   :(icon||canonical||characterArtwork(character,true));
  if(!src||failed)return <div className="roster-card-fallback"><CharacterRosterIcon character={character} lang="en"/></div>;
  const cls=icon?'is-roster-icon':undefined;
- return <img src={assetUrl(src)} className={cls} alt="" loading="lazy" decoding="async" onError={()=>setFailed(true)}/>;
+ return <img src={assetUrl(src)} className={cls} alt="" loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>;
 }
 
 /**
@@ -56,16 +57,19 @@ export default function CharacterShowcase({
  faction,
  factions,
  onFaction,
+ requestedCharacterId,
 }:{
  characters:Row[];
  faction?:FactionOption;
  factions?:FactionOption[];
  onFaction?:(id:string)=>void;
+ requestedCharacterId?:string;
 }){
  const deduped=useMemo(()=>canonicalCharacters(characters),[characters]);
  const [query,setQuery]=useState('');
  const [group,setGroup]=useState<string>('all');
  const [stageId,setStageId]=useState<string|null>(null);
+ const scrollRestoreRef=useRef<number|null>(null);
 
  const visible=useMemo(()=>deduped.filter(c=>(group==='all'||courtGroup(c)===group)&&matchesQuery(c,query)),[deduped,group,query]);
  const stageIndex=stageId?deduped.findIndex(c=>c.id===stageId):-1;
@@ -75,18 +79,76 @@ export default function CharacterShowcase({
  const featuredCrown=useMemo(()=>showSpotlight?visible.find(c=>courtGroup(c)==='crown')||null:null,[showSpotlight,visible]);
  const gridCharacters=useMemo(()=>featuredCrown?visible.filter(c=>c.id!==featuredCrown.id):visible,[visible,featuredCrown]);
 
- // Open Stage 2 directly if a specific character ID is requested in the hash (#archive/<faction>/characters/<id>)
+ const buildCharacterHash=useCallback((charId?:string|null)=>{
+  const hashFaction=(typeof location!=='undefined'?location.hash.slice(1).split('/')[1]:'')||'';
+  const fId=faction?.id||(hashFaction?decodeURIComponent(hashFaction):'castilian_empire');
+  return '#archive/'+encodeURIComponent(fId)+'/characters'+(charId?'/'+encodeURIComponent(charId):'');
+ },[faction?.id]);
+
+ // Open or close Stage 2 from URL hash (#archive/<faction>/characters[/<id>]) and browser history
  useEffect(()=>{
-  const parts=location.hash.slice(1).split('/');
-  const requested=parts[2]==='characters'&&parts[3]?decodeURIComponent(parts[3]):'';
-  if(requested&&deduped.some(c=>c.id===requested))setStageId(requested);
+  const syncFromHash=()=>{
+   const parts=location.hash.slice(1).split('/');
+   if(parts[0]!=='archive'||parts[2]!=='characters')return;
+   const requested=parts[3]?decodeURIComponent(parts[3]):'';
+   if(requested){
+    if(deduped.some(c=>c.id===requested))setStageId(requested);
+   }else{
+    setStageId(null);
+    if(scrollRestoreRef.current!==null){
+     const y=scrollRestoreRef.current;
+     scrollRestoreRef.current=null;
+     requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
+    }
+   }
+  };
+  syncFromHash();
+  window.addEventListener('popstate',syncFromHash);
+  window.addEventListener('hashchange',syncFromHash);
+  return()=>{
+   window.removeEventListener('popstate',syncFromHash);
+   window.removeEventListener('hashchange',syncFromHash);
+  };
  },[deduped]);
+
+ useEffect(()=>{
+  if(requestedCharacterId&&deduped.some(c=>c.id===requestedCharacterId)){
+   setStageId(requestedCharacterId);
+  }
+ },[requestedCharacterId,deduped]);
 
  function openCharacter(id:string){
   playBrassClick();
+  scrollRestoreRef.current=window.scrollY;
   setStageId(id);
+  const targetHash=buildCharacterHash(id);
+  if(location.hash!==targetHash){
+   history.pushState({...history.state,tfamCharacterStage:id},'',targetHash);
+  }
   try{sessionStorage.setItem('tfam-champion-selection',id);}catch{}
  }
+
+ const closeCharacter=useCallback(()=>{
+  setStageId(null);
+  const baseHash=buildCharacterHash(null);
+  if(location.hash!==baseHash){
+   history.replaceState({...history.state,tfamCharacterStage:null},'',baseHash);
+  }
+  if(scrollRestoreRef.current!==null){
+   const y=scrollRestoreRef.current;
+   scrollRestoreRef.current=null;
+   requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
+  }
+ },[buildCharacterHash]);
+
+ const selectStageCharacter=useCallback((id:string)=>{
+  setStageId(id);
+  const targetHash=buildCharacterHash(id);
+  if(location.hash!==targetHash){
+   history.replaceState({...history.state,tfamCharacterStage:id},'',targetHash);
+  }
+  try{sessionStorage.setItem('tfam-champion-selection',id);}catch{}
+ },[buildCharacterHash]);
 
  const factionName=faction?.name_en||faction?.name_vi||'Imperial Roster';
  const featuredRating=useMemo(()=>featuredCrown?characterRating(featuredCrown):null,[featuredCrown]);
@@ -160,7 +222,7 @@ export default function CharacterShowcase({
    >
     <span className="roster-spotlight-bg" aria-hidden="true"/>
     <span className="roster-spotlight-art" aria-hidden="true">
-     <RosterCardArt character={featuredCrown} full/>
+     <RosterCardArt character={featuredCrown} full eager/>
     </span>
     <span className="roster-spotlight-body">
      <span className="roster-spotlight-kicker"><Crown size={14} aria-hidden="true"/>{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
@@ -177,7 +239,7 @@ export default function CharacterShowcase({
    </button>}
 
    {gridCharacters.length>0&&<div className="roster-hall-grid">
-    {gridCharacters.map(c=>{
+    {gridCharacters.map((c,idx)=>{
      const guardNum=c.guard_number?String(c.guard_number).padStart(2,'0'):'';
      const isCrown=courtGroup(c)==='crown';
      const role=canonicalCharacterRole(c);
@@ -203,7 +265,7 @@ export default function CharacterShowcase({
        {isCrown?<Crown size={17}/>:guardNum?guardNum:''}
       </span>
       <span className="roster-card-media" aria-hidden="true">
-       <RosterCardArt character={c}/>
+       <RosterCardArt character={c} eager={idx<8}/>
       </span>
       <span className="roster-card-scrim" aria-hidden="true"/>
       <span className="roster-card-copy">
@@ -219,15 +281,15 @@ export default function CharacterShowcase({
    <button type="button" onClick={()=>{playBrassClick();setQuery('');setGroup('all');}}>Reset filters</button>
   </div>}
 
-  {/* STAGE 2: FULL-VIEWPORT 100svh GAMELIKE CHARACTER STAGE */}
-  {stageCharacter&&<CharacterStageView
+  {/* STAGE 2: FULL-VIEWPORT DEDICATED GAMELIKE CHARACTER STAGE (PORTAL TO BODY) */}
+  {typeof document!=='undefined'&&stageCharacter?createPortal(<CharacterStageView
    character={stageCharacter}
    roster={deduped}
    index={stageIndex}
    total={deduped.length}
    isOverlay
-   onBack={()=>setStageId(null)}
-   onSelectCharacter={id=>setStageId(id)}
-  />}
+   onBack={closeCharacter}
+   onSelectCharacter={selectStageCharacter}
+  />,document.body):null}
  </section></MotionConfig>;
 }

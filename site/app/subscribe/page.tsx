@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import SubscribeClient from './SubscribeClient';
+import '../site-sections.css';
 import './subscribe.css';
 
 export const metadata:Metadata={

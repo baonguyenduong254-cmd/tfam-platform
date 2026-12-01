@@ -1,6 +1,6 @@
 'use client';
 import {MotionConfig,motion} from 'motion/react';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,BookOpen,ChevronLeft,ChevronRight,Shield,Shirt,Sparkles} from 'lucide-react';
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
 import {characterArtwork} from '../../lib/character-artwork';
@@ -63,6 +63,8 @@ export default function CharacterStageView({character,roster,index,total,isOverl
  const [selectedSkin,setSelectedSkin]=useState<string>(initialSkin);
  const [variant,setVariant]=useState<string>(initialVariant);
  const [failedSrc,setFailedSrc]=useState('');
+ const shellRef=useRef<HTMLDivElement>(null);
+ const panelScrollRef=useRef<HTMLDivElement>(null);
 
  const safeCharacter=useMemo(()=>presentCharacter(character,discovery.earned),[character,discovery.earned]);
  const safeRoster=useMemo(()=>roster.map(c=>presentCharacter(c,discovery.earned)),[roster,discovery.earned]);
@@ -103,16 +105,24 @@ export default function CharacterStageView({character,roster,index,total,isOverl
   const validSkin=availableSkins.some(s=>s.id===initialSkin)?initialSkin:(availableSkins[0]?.id||'uniform');
   setSelectedSkin(validSkin);
   setVariant(initialVariant);
+  if(shellRef.current)shellRef.current.scrollTop=0;
+  if(panelScrollRef.current)panelScrollRef.current.scrollTop=0;
  },[safeCharacter.id,initialSkin,initialVariant]);
 
  useEffect(()=>{
   if(!isOverlay)return;
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onBack();}};
-  const prev=document.body.style.overflow;
+  const root=document.documentElement;
+  const prevBody=document.body.style.overflow;
+  const prevRoot=root.style.overflow;
+  root.classList.add('char-stage-locked');
   document.body.style.overflow='hidden';
+  root.style.overflow='hidden';
   window.addEventListener('keydown',onKey);
   return()=>{
-   document.body.style.overflow=prev;
+   root.classList.remove('char-stage-locked');
+   document.body.style.overflow=prevBody;
+   root.style.overflow=prevRoot;
    window.removeEventListener('keydown',onKey);
   };
  },[isOverlay,onBack]);
@@ -137,6 +147,7 @@ export default function CharacterStageView({character,roster,index,total,isOverl
  }
 
  return <MotionConfig reducedMotion="never"><div
+  ref={shellRef}
   className={'char-stage-shell'+(isOverlay?' is-overlay':'')+(isMature?' is-mature':'')}
   style={{'--stage-aura':primaryAura} as React.CSSProperties}
   role={isOverlay?'dialog':undefined}
@@ -196,7 +207,7 @@ export default function CharacterStageView({character,roster,index,total,isOverl
      </button>)}
     </nav>
 
-    <div className="char-panel-scroll" role="tabpanel">
+    <div ref={panelScrollRef} className="char-panel-scroll" role="tabpanel">
      {tab==='overview'&&<div className="char-tab-overview">
       {rating&&<CharacterRadar key={safeCharacter.id} rating={rating}/>}
 
