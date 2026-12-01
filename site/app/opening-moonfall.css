@@ -42,6 +42,37 @@ body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing){
   object-fit:cover;
   object-position:68% 28%;
 }
+.tfam-opening-210 .opening-3d-stage{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:0;
+  transition:opacity .55s ease-out;
+  pointer-events:none;
+}
+.tfam-opening-210 .opening-3d-stage.is-ready{
+  opacity:1;
+}
+.tfam-opening-210 .opening-3d-canvas{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  outline:none;
+}
+.tfam-opening-210.is-inspecting-3d .opening-living-scene.is-3d-interactive,
+.tfam-opening-210.is-inspecting-3d .opening-3d-stage,
+.tfam-opening-210.is-inspecting-3d .opening-3d-canvas{
+  pointer-events:auto;
+  touch-action:none;
+}
+.tfam-opening-210.is-inspecting-3d .opening-3d-canvas{
+  cursor:grab;
+}
+.tfam-opening-210.is-inspecting-3d .opening-3d-canvas:active{
+  cursor:grabbing;
+}
 
 body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-mist{
   position:absolute;
@@ -52,6 +83,13 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-mist{
   background:
     linear-gradient(90deg,#080b16ee 0%,#090c18cc 34%,#0b0d1866 62%,transparent 92%),
     linear-gradient(0deg,#080b16dd 0%,transparent 38%);
+  transition:opacity .45s ease-out;
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210.is-inspecting-3d .opening-mist{
+  opacity:.12;
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210.is-inspecting-3d .opening-title{
+  pointer-events:none;
 }
 
 .tfam-astral-v250 .astral-nebula-veil{
@@ -114,6 +152,110 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-wordmark{
 .tfam-opening-210 .opening-return-btn:hover{
   background:#1f2338eb;
   border-color:#ebd09ecc;
+}
+.tfam-opening-210 .opening-3d-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:8px 16px;
+  border:1px solid #dfc28f66;
+  border-radius:1px;
+  background:linear-gradient(120deg,#12182ad9,#0d111fd9);
+  backdrop-filter:blur(10px);
+  color:#f5ebd8;
+  font:500 12px/1 'Cinzel',Georgia,serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:0 8px 24px #04060e88,inset 0 1px 0 #f6dfb124;
+  transition:background-color .16s ease-out,border-color .16s ease-out,transform .15s ease-out;
+}
+.tfam-opening-210 .opening-3d-toggle svg{
+  color:#e4c58f;
+  flex:0 0 auto;
+}
+.tfam-opening-210 .opening-3d-toggle:hover,
+.tfam-opening-210 .opening-3d-toggle.is-active{
+  border-color:#ebd09ed9;
+  background:linear-gradient(120deg,#1e2742eb,#141a2feb);
+}
+
+/* FLOATING 3D CAMERA DECK */
+.tfam-opening-210 .hero-3d-deck{
+  position:fixed;
+  left:50%;
+  bottom:max(20px,calc(14px + env(safe-area-inset-bottom)));
+  transform:translateX(-50%);
+  z-index:22;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  max-width:calc(100vw - 28px);
+  padding:10px 14px;
+  border:1px solid #dfc28f55;
+  border-radius:2px;
+  background:#090d1ad9;
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 48px #02040ac7,inset 0 1px 0 #f5ddb21f;
+}
+.tfam-opening-210 .hero-3d-presets{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.tfam-opening-210 .hero-3d-preset-btn{
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid #dfc28f33;
+  border-radius:1px;
+  background:#111728a6;
+  color:#d8d2c6;
+  font:500 11px/1.2 'Cinzel',Georgia,serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .16s ease-out,background-color .16s ease-out,color .16s ease-out;
+}
+.tfam-opening-210 .hero-3d-preset-btn:hover{
+  border-color:#dfc28f88;
+  color:#faf4e8;
+}
+.tfam-opening-210 .hero-3d-preset-btn.is-active{
+  border-color:#e5c690;
+  background:linear-gradient(110deg,#772742eb,#491b31eb);
+  color:#fdf6ea;
+}
+.tfam-opening-210 .hero-3d-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-left:12px;
+  border-left:1px solid #dfc28f2e;
+}
+.tfam-opening-210 .hero-3d-hint{
+  font:italic 13px/1.2 'Spectral',Georgia,serif;
+  color:#c8c2b7;
+  white-space:nowrap;
+}
+.tfam-opening-210 .hero-3d-back-btn{
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid #dfc28f55;
+  border-radius:1px;
+  background:#141b2ee6;
+  color:#f4ead8;
+  font:500 11px/1.2 'Cinzel',Georgia,serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.tfam-opening-210 .hero-3d-back-btn:hover{
+  border-color:#ebd09ecc;
+  background:#222c49f2;
 }
 
 /* LANDING HERO (UNCHANGED CLEAN EDITORIAL STAGE) */
@@ -873,11 +1015,52 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .revolt-group h2{color:#d9b9f3}
     min-height:300px;
     inset:0 0 auto;
   }
+  body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-living-scene.is-3d-active{
+    height:100svh;
+    inset:0;
+  }
   .tfam-opening-210:not(.choosing) .opening-living-scene img{
     object-position:66% 18%;
   }
   body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-mist{
     background:linear-gradient(180deg,#080b1644 0%,#090c1822 28%,#090b15d9 48%,#090b14 62%);
+  }
+  body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-living-scene.is-3d-active+.opening-mist{
+    background:linear-gradient(180deg,transparent 0%,#080b161f 34%,#090b15bf 56%,#090b14eb 82%);
+  }
+  .tfam-opening-210 .opening-3d-toggle{
+    padding:7px 11px;
+    font-size:11px;
+    letter-spacing:.07em;
+  }
+  .tfam-opening-210 .hero-3d-deck{
+    flex-direction:column;
+    align-items:stretch;
+    width:calc(100vw - 24px);
+    gap:8px;
+    padding:9px 10px;
+    bottom:max(12px,calc(8px + env(safe-area-inset-bottom)));
+  }
+  .tfam-opening-210 .hero-3d-presets{
+    overflow-x:auto;
+    scrollbar-width:none;
+    gap:6px;
+  }
+  .tfam-opening-210 .hero-3d-presets::-webkit-scrollbar{display:none}
+  .tfam-opening-210 .hero-3d-preset-btn{
+    flex:0 0 auto;
+    font-size:10.5px;
+    padding:7px 10px;
+  }
+  .tfam-opening-210 .hero-3d-meta{
+    justify-content:space-between;
+    padding-left:0;
+    padding-top:6px;
+    border-left:0;
+    border-top:1px solid #dfc28f26;
+  }
+  .tfam-opening-210 .hero-3d-hint{
+    font-size:12px;
   }
   body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-title{
     min-height:calc(100svh - 60px);
