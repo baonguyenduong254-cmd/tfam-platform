@@ -9,7 +9,7 @@
     "autoDeployFromMain": true,
     "deployWorkflow": ".github/workflows/deploy-cloudflare.yml",
     "githubMainAheadOfLive": false,
-    "pendingLiveSyncNotes": "Production is live on Cloudflare Workers (https://through-frost-and-myth.tfamatlas.workers.dev) with D1 revision 40, castilianDossierRevision 6, and 41 Castilian Empire characters. Non-Castilian character seeds/patches/clutter were purged from the repository to match live D1; PR #88 was abandoned & closed, and 30 stale remote branches were pruned (leaving main and CI-required assets/castilian-vestigium-r2)."
+    "pendingLiveSyncNotes": "Production is live on Cloudflare Workers (https://through-frost-and-myth.tfamatlas.workers.dev) with D1 revision 40, castilianDossierRevision 6, and 41 Castilian Empire characters. Visual & Physics Overhaul applied: CSS de-stacked from layout.tsx (12 global stylesheets down from 18), unified single-context GPU atmospheric shader + vertex particles (ImperialAmbientShader), 3D spring interaction cards (ImperialPhysicalCard), and 4 circular alpha PBR metallic-glass emblems (ImperialMaterialIcon)."
   },
   "toolchain": {
     "orchestrator": "Antigravity Remote (baonguyenduong254, Gemini Paid Pro)",

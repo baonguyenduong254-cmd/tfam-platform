@@ -2,6 +2,8 @@
 import {useState,type ReactNode} from 'react';
 import {ChevronLeft, ChevronRight, ScanLine} from 'lucide-react';
 import SceneStage from './SceneStage';
+import '../stages-211.css';
+import '../collections-refinement.css';
 import '../artifact-depth.css';
 
 function InspectionTable({children}:{children:ReactNode}){

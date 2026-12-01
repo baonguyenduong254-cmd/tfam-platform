@@ -282,6 +282,14 @@
       "retiredAt": "2026-12-01",
       "recovery": "Git commit 73acecb1ade26d4324dbeda3a50b17a78c4600b8",
       "proof": "Owner confirmed Castilian-only roster on 2026-12-01 matching live CF D1 (41 castilian_empire characters). Retained avatar-catalog.json for saved reader avatars, all factions/territories/units, and timothy_beaumont assets; verified with tsc --noEmit, node --test tests/*.test.mjs, check-castilian-vestigium-sync.mjs, and production build"
+    },
+    {
+      "path": "site/app/spatial-scenes.css",
+      "kind": "orphaned-unused-stylesheet",
+      "count": 1,
+      "retiredAt": "2026-12-01",
+      "recovery": "Git commit 45f8304",
+      "proof": "Verified zero imports across site/app and site/tests during CSS/HTML purge Phase 0"
     }
   ],
   "r2Audit": {

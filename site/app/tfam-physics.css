@@ -1,0 +1,211 @@
+/* TFAM Unified Physical Surfaces, Ambient WebGL Layer & Animated Material Emblems */
+
+/* 1. Unified Background Atmospheric + GPU Particle Canvas */
+.tfam-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tfam-section-ambient {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fallback velvet-frost atmospheric wash beneath WebGL canvas */
+.tfam-ambient-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 55% at 22% 18%, rgba(135, 38, 65, 0.14), transparent 72%),
+    radial-gradient(ellipse 65% 50% at 80% 78%, rgba(114, 185, 191, 0.10), transparent 74%);
+}
+
+/* 2. Physical 3D Spring Interaction Cards */
+.tfam-phys-card {
+  --phys-x: 50%;
+  --phys-y: 50%;
+  --phys-angle: 135deg;
+  --phys-glare: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: manipulation;
+  transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+
+.tfam-phys-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 12;
+  opacity: var(--phys-glare, 0);
+  transition: opacity 0.28s ease;
+  background:
+    radial-gradient(
+      360px circle at var(--phys-x, 50%) var(--phys-y, 50%),
+      rgba(246, 223, 177, 0.19) 0%,
+      rgba(155, 212, 232, 0.08) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      var(--phys-angle, 135deg),
+      rgba(246, 223, 177, 0.22) 0%,
+      transparent 34%,
+      rgba(155, 212, 232, 0.08) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  mix-blend-mode: screen;
+}
+
+.tfam-phys-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 11;
+  opacity: calc(var(--phys-glare, 0) * 0.72);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    260px circle at var(--phys-x, 50%) var(--phys-y, 50%),
+    rgba(255, 244, 218, 0.12),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tfam-phys-card:hover {
+    box-shadow:
+      0 22px 44px -18px rgba(4, 2, 10, 0.86),
+      0 0 28px -10px var(--card-glow, rgba(223, 194, 143, 0.22));
+  }
+}
+
+/* 3. Animated Material Icons & Medallions (Metallic + Glass PBR) */
+.tfam-material-icon {
+  --mat-glow: rgba(155, 212, 232, 0.36);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  isolation: isolate;
+  filter: drop-shadow(0 6px 14px rgba(5, 3, 12, 0.65));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+}
+
+.tfam-material-icon-aura {
+  position: absolute;
+  inset: -16%;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--mat-glow) 0%, transparent 68%);
+  opacity: 0.45;
+  z-index: -1;
+  animation: tfam-material-breathe 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tfam-material-icon-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.tfam-material-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 999px;
+}
+
+.tfam-material-icon-sheen {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 248, 226, 0.48) 49%,
+    rgba(165, 224, 245, 0.28) 54%,
+    transparent 68%
+  );
+  transform: translateX(-115%) rotate(12deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tfam-material-icon.is-interactive:hover {
+  transform: translateY(-1px) scale(1.06);
+  filter: drop-shadow(0 8px 18px var(--mat-glow));
+}
+
+.tfam-material-icon.is-interactive:hover .tfam-material-icon-sheen,
+.tfam-material-icon.is-active .tfam-material-icon-sheen {
+  transform: translateX(115%) rotate(12deg);
+}
+
+.tfam-material-icon.is-active .tfam-material-icon-aura {
+  opacity: 0.82;
+}
+
+.tfam-material-icon.kind-crown {
+  --mat-glow: rgba(212, 74, 98, 0.44);
+}
+.tfam-material-icon.kind-guard {
+  --mat-glow: rgba(114, 185, 191, 0.44);
+}
+.tfam-material-icon.kind-vestigium {
+  --mat-glow: rgba(176, 132, 223, 0.46);
+}
+.tfam-material-icon.kind-seal {
+  --mat-glow: rgba(155, 212, 232, 0.44);
+}
+
+@keyframes tfam-material-breathe {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+/* Preserve full crisp readability under reduced motion and coarse touch */
+@media (prefers-reduced-motion: reduce) {
+  .tfam-material-icon-aura {
+    animation: none;
+    opacity: 0.5;
+  }
+  .tfam-material-icon-sheen,
+  .tfam-phys-glare,
+  .tfam-phys-card::after {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tfam-phys-card::after,
+  .tfam-phys-glare {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,type ReactNode,type CSSProperties} from 'react';
+import '../stages-211.css';
 
 /** Bounded scene choreography. Content is visible before JavaScript; no input is delayed. */
 export default function SceneStage({children,className='',identity,kind='character',style}:{children:ReactNode;className?:string;identity:string;kind?:string;style?:CSSProperties}){

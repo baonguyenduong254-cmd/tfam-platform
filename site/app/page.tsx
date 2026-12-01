@@ -10,7 +10,8 @@ import {preloadImages} from '../lib/media/preload';
 import MediaImage from './components/MediaImage';
 
 import './premium-hud.css';
-import './editorial-theme.css';
+import './national-standards.css';
+import './archives-211.css';
 import dynamic from 'next/dynamic';
 import {useRouter} from 'next/navigation';
 import SiteSectionNav from './components/SiteSectionNav';

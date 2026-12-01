@@ -2,6 +2,7 @@
 import {createContext,useContext,useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {ArrowUpRight,BookOpen,ChevronDown,Cloud,CloudOff,Compass,Crown,HardDrive,Sparkles,Trophy} from 'lucide-react';
 import ImperialSectionHeader from './ImperialSectionHeader';
+import '../achievements-211.css';
 import {useReaderAccount} from './ReaderAccount';
 import {scopedReaderKey,mergeAccountHistory} from '../../lib/accounts';
 import {READING_HISTORY_KEY,parseReadingHistory} from '../../lib/reader-state';

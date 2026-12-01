@@ -1,5 +1,7 @@
 'use client';
-/** Pure CSS atmospheric wrapper — zero continuous JS/RAF canvas loops. */
+import ImperialAmbientShader from './ImperialAmbientShader';
+
+/** Unified GPU volumetric mist & particle shader for world, archive, and reader sections. */
 export default function ExperienceAtmosphere({variant='world'}:{variant?:'world'|'archive'|'reader'}){
- return <div className={'experience-atmosphere atmosphere-'+variant} aria-hidden="true"/>;
+ return <ImperialAmbientShader variant={variant} className={'experience-atmosphere atmosphere-'+variant} />;
 }

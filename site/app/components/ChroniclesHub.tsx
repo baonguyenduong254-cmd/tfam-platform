@@ -3,6 +3,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,BookOpen,Search,Sparkles,X} from 'lucide-react';
 import englishIndex from '../../lib/story/english-arc1-final-index.json';
 import ImperialSectionHeader from './ImperialSectionHeader';
+import ImperialAmbientShader from './ImperialAmbientShader';
+import ImperialPhysicalCard from './ImperialPhysicalCard';
 import '../chronicles-211.css';
 
 const fallbackArtwork = '/art/evelyne-monodica-moonfall-205-1920.webp';
@@ -70,7 +72,8 @@ export default function ChroniclesHub(){
   const firstPublishedHref = publishedChapters.length > 0 ? `/read/${publishedChapters[0].id}` : null;
 
   return (
-    <section className="chronicle211 chronicles-v250-shelf chronicles-v265" aria-labelledby="library250-title">
+    <section className="chronicle211 chronicles-v250-shelf chronicles-v265 tfam-section-ambient" aria-labelledby="library250-title">
+      <ImperialAmbientShader variant="chronicles" />
       <ImperialSectionHeader
         kicker="Through Frost and Myth · Six-Arc Canon"
         title="The Chronicles"
@@ -93,7 +96,9 @@ export default function ChroniclesHub(){
           const count = publishedChapters.filter(ch => ch.arc === arc.arc).length;
           const isPublished = count > 0;
           return (
-            <button
+            <ImperialPhysicalCard
+              as="button"
+              maxTilt={5.5}
               key={arc.cover}
               type="button"
               className={'v250-arc-volume ' + (isPublished ? 'is-published' : 'is-forthcoming')}
@@ -136,7 +141,7 @@ export default function ChroniclesHub(){
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </div>
-            </button>
+            </ImperialPhysicalCard>
           );
         })}
       </div>

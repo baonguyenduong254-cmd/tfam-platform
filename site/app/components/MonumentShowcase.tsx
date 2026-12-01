@@ -43,6 +43,8 @@ import {playBrassClick, playParchmentTurn} from '../../lib/tactile-sfx';
 import ImperialSectionHeader, {
   type ImperialFactionOption,
 } from './ImperialSectionHeader';
+import '../stages-211.css';
+import '../collections-refinement.css';
 
 type R = Record<string, any>;
 

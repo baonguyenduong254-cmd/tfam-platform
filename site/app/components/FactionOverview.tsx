@@ -1,6 +1,7 @@
 'use client';
 import {AnimatePresence,MotionConfig,motion} from 'motion/react';
 import {ImperialParallax,ImperialReveal,ImperialStagger,ImperialStaggerItem} from './ImperialMotion';
+import ImperialPhysicalCard from './ImperialPhysicalCard';
 import {useEffect,useId,useMemo,useRef,useState,type MouseEvent} from 'react';
 import {ArrowUpRight,ChevronRight} from 'lucide-react';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
@@ -16,6 +17,7 @@ import {unitIllustration} from '../../lib/unit-art';
 import {militaryCutout} from '../../lib/military-cutouts';
 import {rosterIconPath} from './CharacterRosterIcon';
 import MediaImage from './MediaImage';
+import '../national-standards.css';
 import '../overview-empire.css';
 
 type R=Record<string,any>;
@@ -132,7 +134,7 @@ export default function FactionOverview({faction:f,characters,units,onCharacter,
   event.currentTarget.style.setProperty('--my',((event.clientY-rect.top)/Math.max(1,rect.height)*100).toFixed(1)+'%');
  }
 
- return <MotionConfig reducedMotion="never"><div className="faction-overview empire-overview empire-v255-screens" data-faction={f.id}>
+ return <MotionConfig reducedMotion="user"><div className="faction-overview empire-overview empire-v255-screens" data-faction={f.id}>
   {/* QUIET RIGHT-EDGE PROGRESS PIPS (Desktop only, pure minimal diamonds) */}
   <nav className="screen-chapter-rail" aria-label="Overview chapters">
    {SCREEN_LABELS.map((label,idx)=><button type="button" key={label} className={'screen-rail-dot '+(activeScreen===idx?'is-active':'')} aria-current={activeScreen===idx?'step':undefined} aria-label={label} title={label} onClick={()=>scrollToScreen(idx)}>
@@ -186,13 +188,13 @@ export default function FactionOverview({faction:f,characters,units,onCharacter,
      </details>}
     </ImperialReveal>
     <ImperialStagger className="screen-traits" stagger={0.09}>
-     {(f.traits||[]).map((trait:R,index:number)=><ImperialStaggerItem key={trait.id||index}><article className="screen-trait-card" onMouseMove={trackSpotlight}>
+     {(f.traits||[]).map((trait:R,index:number)=><ImperialStaggerItem key={trait.id||index}><ImperialPhysicalCard as="article" maxTilt={4.5} className="screen-trait-card" onMouseMove={trackSpotlight}>
       <div className="screen-trait-icon"><MediaImage src={traitArtwork(trait,index)} alt="" width={100} height={120} loading="lazy"/></div>
       <div className="screen-trait-copy">
        <h3>{local(trait,'label')}</h3>
        <p>{local(trait,'effect')||presentationPunctuation(trait.effect_ui||'Record pending.')}</p>
       </div>
-     </article></ImperialStaggerItem>)}
+     </ImperialPhysicalCard></ImperialStaggerItem>)}
      {!f.traits?.length&&<p className="screen-empty">Faction traits are being prepared.</p>}
     </ImperialStagger>
    </div>

@@ -10,11 +10,12 @@ import {
 import {useRef, type ReactNode} from 'react';
 
 export const IMPERIAL_EASE = [0.22, 1, 0.36, 1] as const;
+export const IMPERIAL_SPRING = { type: 'spring', stiffness: 260, damping: 24, mass: 0.85 } as const;
 
 export function ImperialMotionProvider({children}: {children: ReactNode}) {
   return (
     <MotionConfig
-      reducedMotion="never"
+      reducedMotion="user"
       transition={{duration: 0.55, ease: IMPERIAL_EASE}}
     >
       {children}
