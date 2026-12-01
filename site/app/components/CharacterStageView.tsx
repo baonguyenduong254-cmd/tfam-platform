@@ -5,7 +5,7 @@ import {ArrowLeft,BookOpen,ChevronLeft,ChevronRight,Shield,Shirt,Sparkles} from 
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
 import {characterArtwork} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole} from '../../lib/canonical-characters';
-import connections from '../../lib/character-connections.json';
+import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
 import {assetUrl} from '../../lib/media/asset-url';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {canRevealBond,canRevealExhibit,presentCharacter} from '../../lib/revelation';
@@ -92,11 +92,11 @@ export default function CharacterStageView({character,roster,index,total,isOverl
  const loreParagraphs=useMemo(()=>lore.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean),[lore]);
  const traits:string[]=useMemo(()=>(localText('traits')||[]).filter((v:unknown)=>typeof v==='string'&&v.trim()),[safeCharacter]);
  const skills:string[]=useMemo(()=>(localText('skills')||[]).filter((v:unknown)=>typeof v==='string'&&v.trim()),[safeCharacter]);
- const bonds=useMemo(()=>((connections.bonds as Record<string,{id:string;kind:string}[]>)[safeCharacter.id]||[]).flatMap(link=>{
+ const bonds=useMemo(()=>dossierBonds(safeCharacter).flatMap(link=>{
   const person=safeRoster.find(c=>c.id===link.id);
-  return person&&canRevealBond(safeCharacter.id,link.id,discovery.covered)?[{...link,person}]:[];
- }),[safeCharacter.id,safeRoster,discovery.covered]);
- const items=useMemo(()=>((connections.items as Record<string,{id:string;name_vi:string;name_en:string;href:string;image?:string}[]>)[safeCharacter.id]||[]).filter(item=>canRevealExhibit(item.id,discovery.covered)),[safeCharacter.id,discovery.covered]);
+  return person&&(isPublicDossierBond(safeCharacter.id,link,discovery.covered)||canRevealBond(safeCharacter.id,link.id,discovery.covered))?[{...link,person}]:[];
+ }),[safeCharacter,safeRoster,discovery.covered]);
+ const items=useMemo(()=>dossierExhibits(safeCharacter).filter(item=>canRevealExhibit(item.id,discovery.covered)),[safeCharacter,discovery.covered]);
 
  useEffect(()=>{
   setFailedSrc('');

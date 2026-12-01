@@ -7,7 +7,7 @@ import {attributeDefinitions,characterAttributes,dominantAttributes,courtGroup} 
 import '../character-command.css';
 import {useDiscovery} from './DiscoveryProgress';
 import {canRevealBond,canRevealExhibit} from '../../lib/revelation';
-import connections from '../../lib/character-connections.json';
+import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
 type Row=Record<string,any>;
 const attributeIcons={battlecraft:Swords,insight:Compass,presence:Crown};
 function Lore({text}:{text:string}){return <div className="lore">{text.split(/\n\s*\n/).map((p,i)=><p key={i}>{p}</p>)}</div>;}
@@ -20,8 +20,8 @@ export default function CharacterDossier({character,lang,characters,onCharacter,
  const local=(key:string)=>{const value=character[key+'_'+lang]??character[key];return typeof value==='string'?presentationPunctuation(value):value;};
  const traits=(local('traits')||[]).filter((v:unknown)=>typeof v==='string'&&v.trim()),skills=(local('skills')||[]).filter((v:unknown)=>typeof v==='string'&&v.trim());
  const attributes=characterAttributes(character),dominant=attributes?dominantAttributes(attributes):[],prefix='dossier-'+character.id,group=courtGroup(character);
- const bonds=((connections.bonds as Record<string,{id:string;kind:string}[]>)[character.id]||[]).flatMap(link=>{const person=characters.find(c=>c.id===link.id);return person&&canRevealBond(character.id,link.id,discovery.covered)?[{...link,person}]:[];});
- const items=((connections.items as Record<string,{id:string;name_vi:string;name_en:string;href:string;image?:string}[]>)[character.id]||[]).filter(item=>canRevealExhibit(item.id,discovery.covered));
+ const bonds=dossierBonds(character).flatMap(link=>{const person=characters.find(c=>c.id===link.id);return person&&(isPublicDossierBond(character.id,link,discovery.covered)||canRevealBond(character.id,link.id,discovery.covered))?[{...link,person}]:[];});
+ const items=dossierExhibits(character).filter(item=>canRevealExhibit(item.id,discovery.covered));
  const tabNames=[t('Tiểu sử','Life & service'),t('Đặc tính','Traits'),t('Năng lực','Abilities')];
  return <div className="character-copy character-command-copy">
   <header className="command-identity"><h2>{local('name')}</h2>{character.guard_number&&<p className="command-guard"><Shield size={18}/>Guard {String(character.guard_number).padStart(2,'0')}</p>}<p>{local('role')}</p>{local('office')&&<span className="command-office">{group==='guard'?<Shield size={14}/>:<ScrollText size={14}/>} {local('office')}</span>}</header>

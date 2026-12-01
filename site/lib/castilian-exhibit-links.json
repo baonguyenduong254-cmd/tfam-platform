@@ -1,0 +1,334 @@
+{
+  "isabella_testarossa_de_aragon": [
+    {
+      "id": "arm_lanza_corona",
+      "name_vi": "Lanza de la Corona",
+      "name_en": "Lanza de la Corona",
+      "href": "/vestigium#vestigium/armament/arm_lanza_corona"
+    }
+  ],
+  "edward_spencer": [
+    {
+      "id": "armament-edward-academy-sabre",
+      "name_vi": "Tàn Tích Excalibur (Excalibur Remnant)",
+      "name_en": "Excalibur Remnant",
+      "href": "/vestigium#vestigium/armament/armament-edward-academy-sabre"
+    },
+    {
+      "id": "armament-gam-bao",
+      "name_vi": "Gầm Bão (Stormroar)",
+      "name_en": "Stormroar",
+      "href": "/vestigium#vestigium/armament/armament-gam-bao"
+    }
+  ],
+  "juliet_spencer": [
+    {
+      "id": "arm_lex_silentium",
+      "name_vi": "Lex Silentium",
+      "name_en": "Lex Silentium",
+      "href": "/vestigium#vestigium/armament/arm_lex_silentium"
+    }
+  ],
+  "testarossa_uno": [
+    {
+      "id": "complex-uno-speculum",
+      "name_vi": "Uno · Kính Giới (Speculum · Espejo del Umbral)",
+      "name_en": "Uno · Speculum · Espejo del Umbral",
+      "href": "/vestigium#vestigium/complex/complex-uno-speculum"
+    }
+  ],
+  "scarlet": [
+    {
+      "id": "complex-dos-sutura",
+      "name_vi": "Dos · Hồng Chỉ (Sutura · Hilo Carmesí)",
+      "name_en": "Dos · Sutura · Hilo Carmesí",
+      "href": "/vestigium#vestigium/complex/complex-dos-sutura"
+    }
+  ],
+  "fredo": [
+    {
+      "id": "armament-tres-vinculum",
+      "name_vi": "Tres · Liên Kiếm (Vinculum)",
+      "name_en": "Tres · Vinculum",
+      "href": "/vestigium#vestigium/armament/armament-tres-vinculum"
+    }
+  ],
+  "evelyne_vesper": [
+    {
+      "id": "device-cuatro-zodiacum",
+      "name_vi": "Cuatro · Thập Nhị Tinh Tú (Zodiacum · Astrolabe)",
+      "name_en": "Cuatro · Zodiacum · Astrolabe",
+      "href": "/vestigium#vestigium/device/device-cuatro-zodiacum"
+    }
+  ],
+  "raine": [
+    {
+      "id": "device-035",
+      "name_vi": "Cinco · Ngũ Lăng Thấu Kính (Pentaprisma)",
+      "name_en": "Cinco · Pentaprisma",
+      "href": "/vestigium#vestigium/device/device-035"
+    }
+  ],
+  "meredith_machiavelli": [
+    {
+      "id": "device-036",
+      "name_vi": "Seis · Vô Hồi (Penitencia · La Aguja)",
+      "name_en": "Seis · Penitencia · La Aguja",
+      "href": "/vestigium#vestigium/armament/device-036"
+    }
+  ],
+  "victoria_valdes": [
+    {
+      "id": "armament-siete-victoria-fidelis",
+      "name_vi": "Siete · Giải Ước Kiếm (Absolución)",
+      "name_en": "Siete · Absolución",
+      "href": "/vestigium#vestigium/armament/armament-siete-victoria-fidelis"
+    }
+  ],
+  "marco_stones": [
+    {
+      "id": "armament-marco-octava-forja",
+      "name_vi": "Ocho · Thất Phương Thiết Rèn (Octava Forja)",
+      "name_en": "Ocho · Octava Forja",
+      "href": "/vestigium#vestigium/armament/armament-marco-octava-forja"
+    }
+  ],
+  "england_ruins_representative": [
+    {
+      "id": "armament-guard-009-bastion",
+      "name_vi": "Nueve · Thiên Pháo (Heaven Roar & Heavenfall)",
+      "name_en": "Nueve · Heaven Roar & Heavenfall",
+      "href": "/vestigium#vestigium/complex/armament-guard-009-bastion"
+    }
+  ],
+  "cassandra": [
+    {
+      "id": "armament-guard-010-concordia",
+      "name_vi": "Diez · Bất Khuất Hoa Huệ (Lys Invicta)",
+      "name_en": "Diez · Lys Invicta",
+      "href": "/vestigium#vestigium/complex/armament-guard-010-concordia"
+    }
+  ],
+  "lythienne_draevenne": [
+    {
+      "id": "device-037",
+      "name_vi": "Once · Sát Bộ (Danse Macabre · Les Jumelles)",
+      "name_en": "Once · Danse Macabre · Les Jumelles",
+      "href": "/vestigium#vestigium/armament/device-037"
+    }
+  ],
+  "romeo_harkon": [
+    {
+      "id": "armament-romeo-oathbreaker",
+      "name_vi": "Doce · Song Thệ Lôi Đình (Oathbreaker & Oathbearer)",
+      "name_en": "Doce · Oathbreaker & Oathbearer",
+      "href": "/vestigium#vestigium/armament/armament-romeo-oathbreaker"
+    }
+  ],
+  "mirana_mendoza": [
+    {
+      "id": "device-038",
+      "name_vi": "Trece · Nguyệt Miện (Corona Lunae)",
+      "name_en": "Trece · Corona Lunae",
+      "href": "/vestigium#vestigium/armament/device-038"
+    }
+  ],
+  "carrera_mendoza": [
+    {
+      "id": "device-041",
+      "name_vi": "Dieciocho · Địa Chấn (Corrida)",
+      "name_en": "Dieciocho · Corrida",
+      "href": "/vestigium#vestigium/armament/device-041"
+    }
+  ],
+  "astrid": [
+    {
+      "id": "armament-northwall",
+      "name_vi": "Veintidós · Bắc Thành (Northwall)",
+      "name_en": "Veintidós · Northwall",
+      "href": "/vestigium#vestigium/armament/armament-northwall"
+    }
+  ],
+  "martinez": [
+    {
+      "id": "armament-veinticinco-gravitas",
+      "name_vi": "Veinticinco · Trọng Kiếm (Gravitas)",
+      "name_en": "Veinticinco · Gravitas",
+      "href": "/vestigium#vestigium/armament/armament-veinticinco-gravitas"
+    }
+  ],
+  "vilezia_mendoza": [
+    {
+      "id": "armament-collection-5-04",
+      "name_vi": "Veintiséis · Huyết Nhật (Sanguis Solis)",
+      "name_en": "Veintiséis · Sanguis Solis",
+      "href": "/vestigium#vestigium/armament/armament-collection-5-04"
+    }
+  ],
+  "serene_saavedra": [
+    {
+      "id": "armament-collection-5-06",
+      "name_vi": "Veintiocho · Ân Tử (Coup de Grâce · La Segadora Gemela)",
+      "name_en": "Veintiocho · Coup de Grâce · La Segadora Gemela",
+      "href": "/vestigium#vestigium/armament/armament-collection-5-06"
+    }
+  ],
+  "sigrid": [
+    {
+      "id": "armament-winterthorn",
+      "name_vi": "Treinta y Dos · Hàn Băng Kiếm (Winterthorn)",
+      "name_en": "Treinta y Dos · Winterthorn",
+      "href": "/vestigium#vestigium/armament/armament-winterthorn"
+    }
+  ],
+  "evana_mendoza": [
+    {
+      "id": "armament-collection-6-03",
+      "name_vi": "Treinta y Cuatro · Hồng Vũ (Rosarium Carnivorum)",
+      "name_en": "Treinta y Cuatro · Rosarium Carnivorum",
+      "href": "/vestigium#vestigium/armament/armament-collection-6-03"
+    }
+  ],
+  "barbossa": [
+    {
+      "id": "armament-collection-7-01",
+      "name_vi": "Treinta y Siete · Tam Khúc Hải Hồn (Trilogía de las Ánimas · Tridente de las Ánimas)",
+      "name_en": "Treinta y Siete · Trilogía de las Ánimas · Tridente de las Ánimas",
+      "href": "/vestigium#vestigium/armament/armament-collection-7-01"
+    }
+  ],
+  "freya": [
+    {
+      "id": "armament-skoll-hati",
+      "name_vi": "Cuarenta y Dos · Song Lang Hỏa Khí (Sköll & Hati)",
+      "name_en": "Cuarenta y Dos · Sköll & Hati",
+      "href": "/vestigium#vestigium/armament/armament-skoll-hati"
+    }
+  ],
+  "anatasia_mendoza": [
+    {
+      "id": "armament-guard-043-pelagor",
+      "name_vi": "Cuarenta y Tres · Bất Hòa (Dissonantia)",
+      "name_en": "Cuarenta y Tres · Dissonantia",
+      "href": "/vestigium#vestigium/armament/armament-guard-043-pelagor"
+    }
+  ],
+  "nahla_al_fassi": [
+    {
+      "id": "armament-cuarenta-cuatro-sarab",
+      "name_vi": "Cuarenta y Cuatro · Ảo Ảnh (Sarāb · Luna Velada)",
+      "name_en": "Cuarenta y Cuatro · Sarāb · Luna Velada",
+      "href": "/vestigium#vestigium/armament/armament-cuarenta-cuatro-sarab"
+    }
+  ],
+  "liv": [
+    {
+      "id": "armament-gleipnir",
+      "name_vi": "Cincuenta y Dos · Ám Tác (Gleipnir)",
+      "name_en": "Cincuenta y Dos · Gleipnir",
+      "href": "/vestigium#vestigium/armament/armament-gleipnir"
+    }
+  ],
+  "samira_al_fassi": [
+    {
+      "id": "armament-cincuenta-cinco-qamar",
+      "name_vi": "Cincuenta y Cinco · Nguyệt Luân (Qamar)",
+      "name_en": "Cincuenta y Cinco · Qamar",
+      "href": "/vestigium#vestigium/armament/armament-cincuenta-cinco-qamar"
+    }
+  ],
+  "ilumina_mendoza": [
+    {
+      "id": "device-056",
+      "name_vi": "Cincuenta y Seis · Thánh Nhật (Fiat Lux)",
+      "name_en": "Cincuenta y Seis · Fiat Lux",
+      "href": "/vestigium#vestigium/armament/device-056"
+    }
+  ],
+  "luna_mendoza": [
+    {
+      "id": "device-062",
+      "name_vi": "Sesenta y Dos · Không Vực (Vacío Celeste)",
+      "name_en": "Sesenta y Dos · Vacío Celeste",
+      "href": "/vestigium#vestigium/armament/device-062"
+    }
+  ],
+  "jesper": [
+    {
+      "id": "complex-guard-068-linteum",
+      "name_vi": "Sesenta y Ocho · Hí Kịch Con Rối (Teatro de Marionetas · La Batuta Negra)",
+      "name_en": "Sesenta y Ocho · Teatro de Marionetas · La Batuta Negra",
+      "href": "/vestigium#vestigium/complex/complex-guard-068-linteum"
+    }
+  ],
+  "sonia": [
+    {
+      "id": "device-059",
+      "name_vi": "Setenta · Thất Nhật Phán Quyết (Sentencia de Siete Días · El Último Trueno)",
+      "name_en": "Setenta · Sentencia de Siete Días · El Último Trueno",
+      "href": "/vestigium#vestigium/device/device-059"
+    }
+  ],
+  "teressa": [
+    {
+      "id": "phenomenon-guard-081-vernalis",
+      "name_vi": "Ochenta y Uno · Xiềng Giới (Vincula Animata)",
+      "name_en": "Ochenta y Uno · Vincula Animata",
+      "href": "/vestigium#vestigium/armament/phenomenon-guard-081-vernalis"
+    }
+  ],
+  "mirelle_montreuil": [
+    {
+      "id": "complex-guard-088-nauta",
+      "name_vi": "Ochenta y Ocho · Vạn Trang (Haute Couture · Les Ciseaux de Minuit)",
+      "name_en": "Ochenta y Ocho · Haute Couture · Les Ciseaux de Minuit",
+      "href": "/vestigium#vestigium/complex/complex-guard-088-nauta"
+    }
+  ],
+  "alvaro_morales": [
+    {
+      "id": "device-ochenta-nueve-orbis",
+      "name_vi": "Ochenta y Nueve · Hải Đồ Vạn Hướng (Orbis)",
+      "name_en": "Ochenta y Nueve · Orbis",
+      "href": "/vestigium#vestigium/device/device-ochenta-nueve-orbis"
+    }
+  ],
+  "lokoh": [
+    {
+      "id": "entity-guard-090-somnus",
+      "name_vi": "Noventa · Cửu Hồ Tuyệt Tích (Akano)",
+      "name_en": "Noventa · Akano",
+      "href": "/vestigium#vestigium/entity/entity-guard-090-somnus"
+    }
+  ],
+  "trucia": [
+    {
+      "id": "complex-noventa-siete-palingenia",
+      "name_vi": "Noventa y Siete · Đại Luyện Thành (Magnum Opus · El Crisol de la Materia)",
+      "name_en": "Noventa y Siete · Magnum Opus · El Crisol de la Materia",
+      "href": "/vestigium#vestigium/complex/complex-noventa-siete-palingenia"
+    }
+  ],
+  "robert_salcedo": [
+    {
+      "id": "armament-robert-vestigia-nulla",
+      "name_vi": "Noventa y Nueve · Vô Tích (Vestigia Nulla · Clavador)",
+      "name_en": "Noventa y Nueve · Vestigia Nulla · Clavador",
+      "href": "/vestigium#vestigium/armament/armament-robert-vestigia-nulla"
+    }
+  ],
+  "leonardo_razen": [
+    {
+      "id": "phenomenon-guard-100-terminus",
+      "name_vi": "Cien · Tứ Trụ Tuyệt Giới (Terminus)",
+      "name_en": "Cien · Terminus",
+      "href": "/vestigium#vestigium/phenomenon/phenomenon-guard-100-terminus"
+    },
+    {
+      "id": "arm_exilium",
+      "name_vi": "Exilium",
+      "name_en": "Exilium",
+      "href": "/vestigium#vestigium/armament/arm_exilium"
+    }
+  ]
+}
