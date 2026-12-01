@@ -69,11 +69,14 @@ test('resolveHeroQuality enforces qualitySettings caps, handles reduced motion, 
  assert.equal(mobileLow.particles,qualitySettings.low.particles);
 
  const reduced=resolveHeroQuality({viewportWidth:1440,devicePixelRatio:2,hardwareConcurrency:12,reducedMotion:true});
- assert.equal(reduced.enabled,false);
+ assert.equal(reduced.enabled,true);
+ assert.equal(reduced.motionScale,0);
+ assert.equal(reduced.tier,'medium');
 
  const reducedOverrideHigh=resolveHeroQuality({viewportWidth:1440,devicePixelRatio:2,hardwareConcurrency:12,reducedMotion:true,override:'high'});
  assert.equal(reducedOverrideHigh.enabled,true);
  assert.equal(reducedOverrideHigh.tier,'high');
+ assert.equal(reducedOverrideHigh.motionScale,1);
 
  for(const tier of ['low','medium','high']){
   const res=resolveHeroQuality({viewportWidth:1440,devicePixelRatio:3,override:tier});
