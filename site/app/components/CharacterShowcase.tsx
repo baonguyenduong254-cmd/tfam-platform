@@ -1,7 +1,6 @@
 'use client';
 import {MotionConfig,motion} from 'motion/react';
-import {useCallback,useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
-import {createPortal} from 'react-dom';
+import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
 import {characterArtwork} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
@@ -11,11 +10,10 @@ import {assetUrl} from '../../lib/media/asset-url';
 import {playBrassClick} from '../../lib/tactile-sfx';
 import {AXIS_PALETTE} from './CharacterRadar';
 import CharacterRosterIcon, {rosterIconPath} from './CharacterRosterIcon';
-import CharacterStageView from './CharacterStageView';
 import './character-gamelike.css';
 
 type Row=Record<string,any>;
-type FactionOption={id:string;name_en?:string;name_vi?:string;flag_asset?:string;tagline_en?:string};
+type FactionOption={id:string;name_en?:string;flag_asset?:string;tagline_en?:string};
 
 const GROUPS=[
  {id:'all',label:'All',Icon:Users},
@@ -31,7 +29,7 @@ function matchesQuery(c:Row,rawQuery:string){
  if(!q)return true;
  const guardRaw=c.guard_number?String(c.guard_number):'';
  const guardPadded=guardRaw?guardRaw.padStart(2,'0'):'';
- const hay=normalize([c.name_en,c.name_vi,c.role_en,guardRaw,guardPadded].filter(Boolean).join(' '));
+ const hay=normalize([c.name_en,c.name,c.role_en,guardRaw,guardPadded].filter(Boolean).join(' '));
  return hay.includes(q);
 }
 
@@ -48,9 +46,8 @@ function RosterCardArt({character,full=false,eager=false}:{character:Row;full?:b
 }
 
 /**
- * TFAM v258 Two-Stage Gamelike Character Showcase:
- * Stage 1 — Unified Imperial Roster Hero + Featured Sovereign Spotlight + Spacious 4-Column Collector Hall
- * Stage 2 — Full-Viewport 100svh Character Stage with Glow-Gradient Hexagon Radar
+ * TFAM v275 Castilian Character Register:
+ * Every card links directly to the dedicated full-page dossier at /characters/<id>.
  */
 export default function CharacterShowcase({
  characters,
@@ -68,89 +65,26 @@ export default function CharacterShowcase({
  const deduped=useMemo(()=>canonicalCharacters(characters),[characters]);
  const [query,setQuery]=useState('');
  const [group,setGroup]=useState<string>('all');
- const [stageId,setStageId]=useState<string|null>(null);
- const scrollRestoreRef=useRef<number|null>(null);
 
  const visible=useMemo(()=>deduped.filter(c=>(group==='all'||courtGroup(c)===group)&&matchesQuery(c,query)),[deduped,group,query]);
- const stageIndex=stageId?deduped.findIndex(c=>c.id===stageId):-1;
- const stageCharacter=stageIndex>=0?deduped[stageIndex]:null;
-
  const showSpotlight=group==='all'&&!query.trim();
  const featuredCrown=useMemo(()=>showSpotlight?visible.find(c=>courtGroup(c)==='crown')||null:null,[showSpotlight,visible]);
  const gridCharacters=useMemo(()=>featuredCrown?visible.filter(c=>c.id!==featuredCrown.id):visible,[visible,featuredCrown]);
 
- const buildCharacterHash=useCallback((charId?:string|null)=>{
-  const hashFaction=(typeof location!=='undefined'?location.hash.slice(1).split('/')[1]:'')||'';
-  const fId=faction?.id||(hashFaction?decodeURIComponent(hashFaction):'castilian_empire');
-  return '#archive/'+encodeURIComponent(fId)+'/characters'+(charId?'/'+encodeURIComponent(charId):'');
- },[faction?.id]);
-
- // Open or close Stage 2 from URL hash (#archive/<faction>/characters[/<id>]) and browser history
+ // Redirect legacy deep-link hashes (#archive/<faction>/characters/<id>) straight to /characters/<id>
  useEffect(()=>{
-  const syncFromHash=()=>{
-   const parts=location.hash.slice(1).split('/');
-   if(parts[0]!=='archive'||parts[2]!=='characters')return;
-   const requested=parts[3]?decodeURIComponent(parts[3]):'';
-   if(requested){
-    if(deduped.some(c=>c.id===requested))setStageId(requested);
-   }else{
-    setStageId(null);
-    if(scrollRestoreRef.current!==null){
-     const y=scrollRestoreRef.current;
-     scrollRestoreRef.current=null;
-     requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
-    }
-   }
-  };
-  syncFromHash();
-  window.addEventListener('popstate',syncFromHash);
-  window.addEventListener('hashchange',syncFromHash);
-  return()=>{
-   window.removeEventListener('popstate',syncFromHash);
-   window.removeEventListener('hashchange',syncFromHash);
-  };
- },[deduped]);
-
- useEffect(()=>{
-  if(requestedCharacterId&&deduped.some(c=>c.id===requestedCharacterId)){
-   setStageId(requestedCharacterId);
+  const parts=location.hash.slice(1).split('/');
+  const requested=requestedCharacterId||(parts[0]==='archive'&&parts[2]==='characters'&&parts[3]?decodeURIComponent(parts[3]):'');
+  if(requested&&deduped.some(c=>c.id===requested)){
+   window.location.replace('/characters/'+encodeURIComponent(requested));
   }
  },[requestedCharacterId,deduped]);
 
- function openCharacter(id:string){
+ function handleCardClick(){
   playBrassClick();
-  scrollRestoreRef.current=window.scrollY;
-  setStageId(id);
-  const targetHash=buildCharacterHash(id);
-  if(location.hash!==targetHash){
-   history.pushState({...history.state,tfamCharacterStage:id},'',targetHash);
-  }
-  try{sessionStorage.setItem('tfam-champion-selection',id);}catch{}
  }
 
- const closeCharacter=useCallback(()=>{
-  setStageId(null);
-  const baseHash=buildCharacterHash(null);
-  if(location.hash!==baseHash){
-   history.replaceState({...history.state,tfamCharacterStage:null},'',baseHash);
-  }
-  if(scrollRestoreRef.current!==null){
-   const y=scrollRestoreRef.current;
-   scrollRestoreRef.current=null;
-   requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
-  }
- },[buildCharacterHash]);
-
- const selectStageCharacter=useCallback((id:string)=>{
-  setStageId(id);
-  const targetHash=buildCharacterHash(id);
-  if(location.hash!==targetHash){
-   history.replaceState({...history.state,tfamCharacterStage:id},'',targetHash);
-  }
-  try{sessionStorage.setItem('tfam-champion-selection',id);}catch{}
- },[buildCharacterHash]);
-
- const factionName=faction?.name_en||faction?.name_vi||'Imperial Roster';
+ const factionName=faction?.name_en||'Imperial Roster';
  const featuredRating=useMemo(()=>featuredCrown?characterRating(featuredCrown):null,[featuredCrown]);
  const featuredTopAxis=featuredRating?featuredRating.topAxes[0]:'presence';
  const featuredPal=AXIS_PALETTE[featuredTopAxis];
@@ -172,7 +106,7 @@ export default function CharacterShowcase({
      {factions&&factions.length>1&&onFaction&&faction&&<label className="roster-faction-select">
       <span className="sr-only">Choose faction</span>
       <select value={faction.id} onChange={e=>onFaction(e.target.value)}>
-       {factions.map(a=><option key={a.id} value={a.id}>{a.name_en||a.name_vi}</option>)}
+       {factions.map(a=><option key={a.id} value={a.id}>{a.name_en||a.id}</option>)}
       </select>
       <ChevronDown size={14} aria-hidden="true"/>
      </label>}
@@ -197,7 +131,7 @@ export default function CharacterShowcase({
      <input
       type="text"
       aria-label="Search characters by name or guard number"
-      placeholder="Search name or Guard 01–97"
+      placeholder="Search name or Guard 01–100"
       value={query}
       onChange={e=>setQuery(e.target.value)}
      />
@@ -206,10 +140,10 @@ export default function CharacterShowcase({
    </div>
   </header>
 
-  {/* STAGE 1: FEATURED SOVEREIGN SPOTLIGHT + SPACIOUS 4-COLUMN COLLECTOR HALL */}
+  {/* FEATURED SOVEREIGN SPOTLIGHT + 4-COLUMN COLLECTOR HALL */}
   {visible.length>0?<>
-   {featuredCrown&&<button
-    type="button"
+   {featuredCrown&&<a
+    href={'/characters/'+encodeURIComponent(featuredCrown.id)}
     className="roster-spotlight"
     style={{
      '--card-from':featuredPal.from,
@@ -217,8 +151,8 @@ export default function CharacterShowcase({
      '--card-glow':featuredPal.glow,
      '--card-tint':featuredPal.tint,
     } as CSSProperties}
-    onClick={()=>openCharacter(featuredCrown.id)}
-    aria-label={'Inspect sovereign '+(featuredCrown.name_en||'')}
+    onClick={handleCardClick}
+    aria-label={'Inspect sovereign '+(featuredCrown.name_en||featuredCrown.name||'')}
    >
     <span className="roster-spotlight-bg" aria-hidden="true"/>
     <span className="roster-spotlight-art" aria-hidden="true">
@@ -226,7 +160,7 @@ export default function CharacterShowcase({
     </span>
     <span className="roster-spotlight-body">
      <span className="roster-spotlight-kicker"><Crown size={14} aria-hidden="true"/>{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
-     <strong>{featuredCrown.name_en||featuredCrown.name_vi||''}</strong>
+     <strong>{featuredCrown.name_en||featuredCrown.name||''}</strong>
      {featuredRating&&<span className="roster-spotlight-stats">
       <span className="roster-spotlight-grade"><em>{featuredRating.overallGrade}</em><small>{featuredRating.overallScore}</small></span>
       <span className="roster-spotlight-arch">
@@ -236,7 +170,7 @@ export default function CharacterShowcase({
      </span>}
      <span className="roster-spotlight-cta">Inspect Dossier <ArrowUpRight size={15} aria-hidden="true"/></span>
     </span>
-   </button>}
+   </a>}
 
    {gridCharacters.length>0&&<div className="roster-hall-grid">
     {gridCharacters.map((c,idx)=>{
@@ -246,9 +180,9 @@ export default function CharacterShowcase({
      const subtitle=role||(guardNum?'Royal Guard · '+guardNum:'Imperial Official');
      const rating=characterRating(c);
      const pal=AXIS_PALETTE[rating?rating.topAxes[0]:'statecraft'];
-     return <button
+     return <a
       key={c.id}
-      type="button"
+      href={'/characters/'+encodeURIComponent(c.id)}
       className={'roster-card'+(isCrown?' is-crown':'')}
       style={{
        '--card-from':pal.from,
@@ -256,8 +190,8 @@ export default function CharacterShowcase({
        '--card-glow':pal.glow,
        '--card-tint':pal.tint,
       } as CSSProperties}
-      onClick={()=>openCharacter(c.id)}
-      aria-label={'Inspect '+(c.name_en||'')+(guardNum?', Guard '+guardNum:'')}
+      onClick={handleCardClick}
+      aria-label={'Inspect '+(c.name_en||c.name||'')+(guardNum?', Guard '+guardNum:'')}
      >
       <span className="roster-card-bg" aria-hidden="true"/>
       {rating&&<span className="roster-card-grade" aria-hidden="true">{rating.overallGrade}</span>}
@@ -270,26 +204,15 @@ export default function CharacterShowcase({
       <span className="roster-card-scrim" aria-hidden="true"/>
       <span className="roster-card-copy">
        <small>{subtitle}</small>
-       <strong>{c.name_en||c.name_vi||''}</strong>
+       <strong>{c.name_en||c.name||''}</strong>
       </span>
       <span className="roster-card-beam" aria-hidden="true"/>
-     </button>;
+     </a>;
     })}
    </div>}
   </>:<div className="roster-hall-empty">
    <p>No matching characters found.</p>
    <button type="button" onClick={()=>{playBrassClick();setQuery('');setGroup('all');}}>Reset filters</button>
   </div>}
-
-  {/* STAGE 2: FULL-VIEWPORT DEDICATED GAMELIKE CHARACTER STAGE (PORTAL TO BODY) */}
-  {typeof document!=='undefined'&&stageCharacter?createPortal(<CharacterStageView
-   character={stageCharacter}
-   roster={deduped}
-   index={stageIndex}
-   total={deduped.length}
-   isOverlay
-   onBack={closeCharacter}
-   onSelectCharacter={selectStageCharacter}
-  />,document.body):null}
  </section></MotionConfig>;
 }

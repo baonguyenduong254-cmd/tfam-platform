@@ -9,7 +9,7 @@ const entries = dossier as Record<string, (typeof dossier)[keyof typeof dossier]
 const links = exhibits as Record<string, Item[]>;
 const legacyBonds = legacy.bonds as Record<string, Bond[]>;
 const legacyItems = legacy.items as Record<string, Item[]>;
-const dossierFields = ['lore_vi', 'lore_en', 'traits_vi', 'traits_en', 'skills_vi', 'skills_en'] as const;
+const dossierFields = ['lore_en', 'traits_en', 'skills_en'] as const;
 
 function hasContent(value: unknown) {
   return typeof value === 'string' ? Boolean(value.trim()) :
@@ -30,9 +30,9 @@ export function publicCastilianDossier(id: string) {
   const record = entries[id];
   if (!record) return undefined;
   return {
-    lore_vi: record.public_lore_vi, lore_en: record.public_lore_en,
-    traits_vi: record.traits_vi.slice(0, 1), traits_en: record.traits_en.slice(0, 1),
-    skills_vi: record.skills_vi.slice(0, 1), skills_en: record.skills_en.slice(0, 1),
+    lore_en: record.public_lore_en,
+    traits_en: record.traits_en.slice(0, 1),
+    skills_en: record.skills_en.slice(0, 1),
   };
 }
 
