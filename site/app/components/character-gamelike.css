@@ -673,10 +673,19 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
   color:var(--cs-ink);
   font-family:'Cormorant Garamond',Georgia,serif;
 }
+html.char-stage-locked,
+html.char-stage-locked body{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
 .char-stage-shell.is-overlay{
   position:fixed;
   inset:0;
-  z-index:120;
+  width:100vw;
+  height:100dvh;
+  min-height:0;
+  z-index:1200;
+  overscroll-behavior:contain;
 }
 .char-stage-shell *{box-sizing:border-box}
 .char-stage-shell :is(h1,h2,h3,p,ul){margin:0}
@@ -1480,7 +1489,8 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
    RESPONSIVE: TABLET & MOBILE (390px Strict Zero-Overlap Discipline)
    ===================================================================== */
 @media(max-width:960px){
-  .char-stage-shell{height:100dvh;overflow-y:auto}
+  .char-stage-shell{height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .char-stage-shell.is-overlay{overflow-y:auto;overflow-x:hidden}
   .char-stage-body{grid-template-columns:1fr;height:auto;overflow:visible}
   .char-stage-visual{
     height:clamp(420px,58svh,540px);
