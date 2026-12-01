@@ -78,6 +78,7 @@ export type ResolvedHeroQuality={
  particles:number;
  shadowMapSize:number;
  allowPostFog:boolean;
+ motionScale:number;
 };
 
 function clampFinite(value:number,min:number,max:number,fallback:number){
@@ -88,18 +89,6 @@ function clampFinite(value:number,min:number,max:number,fallback:number){
 export function resolveHeroQuality(opts:HeroQualityOptions):ResolvedHeroQuality{
  const override=opts.override??'auto';
  const reduced=opts.reducedMotion===true;
- if(reduced&&override!=='high'){
-  const low=qualitySettings.low;
-  return{
-   enabled:false,
-   tier:'low',
-   dpr:low.dpr,
-   particles:low.particles,
-   shadowMapSize:512,
-   allowPostFog:false,
-  };
- }
-
  const width=clampFinite(opts.viewportWidth,320,7680,1440);
  const cores=clampFinite(opts.hardwareConcurrency??8,1,128,8);
  const rawDpr=clampFinite(opts.devicePixelRatio,1,4,1);
@@ -109,7 +98,7 @@ export function resolveHeroQuality(opts:HeroQualityOptions):ResolvedHeroQuality{
   tier=override;
  }else if(width<=420&&cores<=4){
   tier='low';
- }else if(width<=760||cores<=4){
+ }else if(width<=760||cores<=4||reduced){
   tier='medium';
  }else{
   tier='high';
@@ -117,6 +106,7 @@ export function resolveHeroQuality(opts:HeroQualityOptions):ResolvedHeroQuality{
 
  const spec=qualitySettings[tier];
  const shadowMapSize=tier==='high'?2048:tier==='medium'?1024:512;
+ const motionScale=reduced&&override!=='high'?0:1;
  return{
   enabled:true,
   tier,
@@ -124,6 +114,7 @@ export function resolveHeroQuality(opts:HeroQualityOptions):ResolvedHeroQuality{
   particles:spec.particles,
   shadowMapSize,
   allowPostFog:tier!=='low',
+  motionScale,
  };
 }
 

@@ -485,11 +485,6 @@ export default function ImperialHero3D({
     override:qualityOverride,
    });
 
-   if(!resolved.enabled){
-    onFallbackRef.current?.();
-    return;
-   }
-
    const THREE=await import('three');
    if(cancelled)return;
 
@@ -501,8 +496,12 @@ export default function ImperialHero3D({
      powerPreference:'high-performance',
     });
    }catch{
-    onFallbackRef.current?.();
-    return;
+    try{
+     renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false});
+    }catch{
+     onFallbackRef.current?.();
+     return;
+    }
    }
 
    renderer.setPixelRatio(resolved.dpr);
@@ -1437,7 +1436,7 @@ export default function ImperialHero3D({
    // =========================================================================
    // ANIMATION LOOP (Paused cleanly when tab hidden, zero per-frame allocs)
    // =========================================================================
-   let elapsed=0;
+   let elapsed=1.6;
    let lastTime=performance.now();
    let signalledReady=false;
    let hidden=document.hidden;
@@ -1469,7 +1468,8 @@ export default function ImperialHero3D({
     if(cancelled||hidden||!renderer||!scene)return;
     const dt=Math.min(0.05,Math.max(0.001,(now-lastTime)/1000));
     lastTime=now;
-    elapsed+=dt;
+    const motionFactor=inspectRef.current?1:resolved.motionScale;
+    elapsed+=dt*motionFactor;
 
     // Update shaders & mechanical astrolabe animations
     skyMat.uniforms.uTime.value=elapsed;
@@ -1512,10 +1512,10 @@ export default function ImperialHero3D({
 
     const parallaxYaw=inspectRef.current
      ?userOrbitRef.current.yawOffset
-     :-pointerNX*0.105+Math.sin(elapsed*0.22)*0.025;
+     :(-pointerNX*0.105+Math.sin(elapsed*0.22)*0.025)*motionFactor;
     const parallaxPitch=inspectRef.current
      ?userOrbitRef.current.pitchOffset
-     :pointerNY*0.048+Math.cos(elapsed*0.18)*0.012;
+     :(pointerNY*0.048+Math.cos(elapsed*0.18)*0.012)*motionFactor;
     const radiusDelta=inspectRef.current?userOrbitRef.current.radiusOffset:0;
 
     const goalYaw=activePreset.yaw+parallaxYaw;
