@@ -4,7 +4,18 @@ import legacy from './character-connections.json';
 
 type Row = Record<string, any>;
 type Bond = {id: string; kind: string; chapter?: string};
-type Item = {id: string; name_vi: string; name_en: string; href: string; image?: string};
+export type DossierExhibitItem = {
+  id: string;
+  name_vi: string;
+  name_en: string;
+  href: string;
+  image?: string;
+  artwork?: string;
+  rarity?: number;
+  category?: string;
+  form_en?: string;
+};
+type Item = DossierExhibitItem;
 const entries = dossier as Record<string, (typeof dossier)[keyof typeof dossier]>;
 const links = exhibits as Record<string, Item[]>;
 const legacyBonds = legacy.bonds as Record<string, Bond[]>;

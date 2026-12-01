@@ -1,8 +1,8 @@
 {
-  "version": "6033976a846b28c1",
-  "count": 453,
-  "illustrated": 453,
-  "canon": 39,
+  "version": "4cb7bd46d725da53",
+  "count": 456,
+  "illustrated": 434,
+  "canon": 63,
   "categories": [
     {
       "id": "mineral",
@@ -73,8 +73,8 @@
         4,
         6,
         5,
-        10,
-        16,
+        8,
+        18,
         10,
         2
       ]
@@ -82,15 +82,15 @@
     {
       "id": "armament",
       "url": "/vestigium/armament.json",
-      "count": 87,
+      "count": 90,
       "tiers": [
         6,
         6,
         6,
         6,
-        25,
-        19,
         11,
+        32,
+        15,
         8
       ]
     },
@@ -142,15 +142,15 @@
     {
       "id": "royal-guard",
       "url": "/vestigium/royal-guard.json",
-      "count": 107,
+      "count": 106,
       "tiers": [
         0,
         0,
         0,
         0,
-        37,
-        44,
         20,
+        57,
+        23,
         6
       ]
     }
