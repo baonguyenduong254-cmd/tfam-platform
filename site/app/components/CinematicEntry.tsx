@@ -207,19 +207,19 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
      <ImperialPhysicalCard as="a" maxTilt={4} className="opening-enter opening-plate opening-plate-realms" href="/#horizons" onClick={horizons}>
       <span className="opening-plate-bg" aria-hidden="true"/>
       <ImperialMaterialIcon kind="crown" size={32} active interactive />
-      <span className="opening-plate-copy"><strong>Enter the Realms</strong><small>Atlas · Castilian Court · 1715–1716</small></span>
+      <span className="opening-plate-copy"><strong>Enter the Realms</strong></span>
       <ArrowUpRight size={17} aria-hidden="true"/>
      </ImperialPhysicalCard>
      <div className="opening-secondary-actions">
       <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-chronicles" href="/chronicles" onClick={e=>openDestination(e,'reader')}>
        <span className="opening-plate-bg" aria-hidden="true"/>
        <ImperialMaterialIcon kind="seal" size={28} interactive />
-       <span className="opening-plate-copy"><strong>The Chronicles</strong><small>40 Chapters · Arc I</small></span>
+       <span className="opening-plate-copy"><strong>The Chronicles</strong></span>
       </ImperialPhysicalCard>
       <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-vestigium" href="/vestigium" onClick={e=>openDestination(e,'vestigium')}>
        <span className="opening-plate-bg" aria-hidden="true"/>
        <ImperialMaterialIcon kind="vestigium" size={28} interactive />
-       <span className="opening-plate-copy"><strong>Maison Vestigium</strong><small>Sealed Relics · Vault</small></span>
+       <span className="opening-plate-copy"><strong>Maison Vestigium</strong></span>
       </ImperialPhysicalCard>
      </div>
     </div>
