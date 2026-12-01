@@ -9,12 +9,18 @@ import {
  ChevronRight,
  Compass,
  Crown,
+ Gem,
+ Heart,
  Shield,
  Shirt,
+ Sparkles,
+ Star,
+ Swords,
  Users,
 } from 'lucide-react';
 import seed from '../../lib/seed.json';
 import {belongsToFaction} from '../../lib/castilian-presentation';
+import {resolveBondStyle,type BondTier} from '../../lib/bond-styles';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
 import {characterArtwork,characterCutout} from '../../lib/character-artwork';
@@ -25,6 +31,7 @@ import {assetUrl} from '../../lib/media/asset-url';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {canRevealBond,canRevealExhibit,presentCharacter} from '../../lib/revelation';
 import {playBrassClick,playVelvetChime} from '../../lib/tactile-sfx';
+import {vestigiumRarities} from '../../lib/vestigium';
 import {getLooks,hasWardrobe} from '../../lib/wardrobe-looks';
 import CharacterRadar from './CharacterRadar';
 import {rosterIconPath} from './CharacterRosterIcon';
@@ -50,6 +57,70 @@ const AXIS_AURA:Record<RatingAxisKey,string>={
  presence:'rgba(232, 96, 152, 0.34)',
  resolve:'rgba(68, 206, 162, 0.28)',
 };
+
+const BOND_TIER_ICON:Record<BondTier,typeof Crown>={
+ spouse:Heart,
+ bloodline:Gem,
+ sovereign:Crown,
+ companion:Sparkles,
+ vanguard:Swords,
+ special:Star,
+};
+
+const RELIC_CAT_LABEL:Record<string,string>={
+ armament:'Armament',
+ device:'Device',
+ complex:'Complex',
+ entity:'Entity',
+ phenomenon:'Phenomenon',
+ 'royal-guard':'Royal Guard',
+};
+
+function BondMotif({tier}:{tier:BondTier}){
+ switch(tier){
+  case 'spouse':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <circle cx="118" cy="38" r="21" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <circle cx="140" cy="38" r="21" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M90 18 Q106 38 90 58" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3"/>
+    <circle cx="164" cy="18" r="2" fill="currentColor"/>
+    <circle cx="102" cy="58" r="1.6" fill="currentColor"/>
+   </svg>;
+  case 'bloodline':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <polygon points="134,11 158,38 134,65 110,38" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <polygon points="134,21 148,38 134,55 120,38" fill="none" stroke="currentColor" strokeWidth="0.9"/>
+    <path d="M88 38 H168 M134 6 V70" stroke="currentColor" strokeWidth="0.7" opacity="0.55"/>
+   </svg>;
+  case 'sovereign':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <path d="M108 52 L114 24 L126 39 L136 16 L146 39 L158 24 L164 52 Z" fill="none" stroke="currentColor" strokeWidth="1.25"/>
+    <line x1="106" y1="58" x2="166" y2="58" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M92 38 L104 38 M136 4 L136 12 M170 38 L178 38" stroke="currentColor" strokeWidth="1"/>
+   </svg>;
+  case 'companion':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <path d="M148 16 A22 22 0 1 0 156 56 A17 17 0 1 1 148 16 Z" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M98 24 L118 42 L134 26" fill="none" stroke="currentColor" strokeWidth="0.85" strokeDasharray="2 3"/>
+    <circle cx="98" cy="24" r="2.2" fill="currentColor"/>
+    <circle cx="118" cy="42" r="2.4" fill="currentColor"/>
+    <circle cx="164" cy="22" r="1.8" fill="currentColor"/>
+   </svg>;
+  case 'vanguard':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <path d="M110 62 L156 14 M156 62 L110 14" stroke="currentColor" strokeWidth="1.25"/>
+    <path d="M105 53 L119 57 M161 53 L147 57" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M123 12 L133 22 L143 12" fill="none" stroke="currentColor" strokeWidth="0.9"/>
+   </svg>;
+  default:
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <path d="M136 12 L141 33 L162 38 L141 43 L136 64 L131 43 L110 38 L131 33 Z" fill="none" stroke="currentColor" strokeWidth="1.15"/>
+    <circle cx="136" cy="38" r="26" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 4"/>
+    <circle cx="102" cy="20" r="1.8" fill="currentColor"/>
+    <circle cx="166" cy="54" r="1.8" fill="currentColor"/>
+   </svg>;
+ }
+}
 
 const INITIAL_DATA=withCharacterPortraits(seed);
 
@@ -502,27 +573,67 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     <div className="char-skill-group">
      <h3 id="bonds-heading">Special Bonds</h3>
      {bonds.length?<div className="char-bond-list">
-      {bonds.map(link=><a
-       key={link.id}
-       className="char-bond-item"
-       href={'/characters/'+encodeURIComponent(link.person.id)}
-       onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(link.person.id);}}}
-      >
-       {(rosterIconPath(link.person.id)||link.person.portrait_asset)&&<img src={assetUrl(rosterIconPath(link.person.id)||characterArtwork(link.person,true))} alt=""/>}
-       <span><strong>{presentationPunctuation(link.person.name_en||link.person.name||'')}</strong><small>{link.kind==='spouse'?'Spouse':link.kind==='companion'?'Companion':'Special bond'}</small></span>
-       <ChevronRight size={16}/>
-      </a>)}
+      {bonds.map(link=>{
+       const style=resolveBondStyle(safeCharacter.id,link.person.id,link.kind);
+       const TierIcon=BOND_TIER_ICON[style.tier];
+       const thumb=rosterIconPath(link.person.id)||characterArtwork(link.person,true);
+       return <a
+        key={link.id}
+        className={`char-bond-nameplate is-bond-${style.tier}`}
+        href={'/characters/'+encodeURIComponent(link.person.id)}
+        onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(link.person.id);}}}
+       >
+        <span className="char-bond-aurora" aria-hidden="true"/>
+        <span className="char-bond-motes" aria-hidden="true"/>
+        <BondMotif tier={style.tier}/>
+        <span className="char-bond-avatar">
+         {thumb&&<img src={assetUrl(thumb)} alt=""/>}
+         <span className="char-bond-emblem" aria-hidden="true"><TierIcon size={11}/></span>
+        </span>
+        <span className="char-bond-copy">
+         <span className="char-bond-tier">{style.label}</span>
+         <strong>{presentationPunctuation(link.person.name_en||link.person.name||'')}</strong>
+        </span>
+        <ChevronRight className="char-bond-chevron" size={17} aria-hidden="true"/>
+       </a>;
+      })}
      </div>:<p className="char-empty-note">{safeCharacter.presentation_limited?'Continue the chronicles to reveal verified connections.':'No verified bonds recorded yet.'}</p>}
     </div>
 
     <div className="char-skill-group">
      <h3>Arms &amp; Vestigium</h3>
      {items.length?<div className="char-bond-list">
-      {items.map(item=><a key={item.id} className="char-bond-item" href={item.href}>
-       {item.image&&<img src={assetUrl(item.image)} alt=""/>}
-       <span><strong>{presentationPunctuation(item.name_en)}</strong><small>Vestigium Exhibit</small></span>
-       <ChevronRight size={16}/>
-      </a>)}
+      {items.map(item=>{
+       const rarity=typeof item.rarity==='number'&&item.rarity>=0&&item.rarity<=7?item.rarity:4;
+       const rarityLabel=vestigiumRarities[rarity]?.en||'Vestigium';
+       const catLabel=item.category?RELIC_CAT_LABEL[item.category]||item.category:'Vestigium';
+       const itemSrc=item.image||item.artwork||'';
+       return <a key={item.id} className={`char-relic-card is-rarity-${rarity}`} href={item.href}>
+        <span className="char-relic-sheen" aria-hidden="true"/>
+        <span className="char-relic-stage">
+         <span className="char-relic-halo" aria-hidden="true"/>
+         {itemSrc&&<img
+          src={assetUrl(itemSrc)}
+          alt={presentationPunctuation(item.name_en)}
+          loading="lazy"
+          decoding="async"
+          onError={e=>{
+           const fb=item.artwork?assetUrl(item.artwork):'';
+           if(fb&&e.currentTarget.src!==fb)e.currentTarget.src=fb;
+          }}
+         />}
+        </span>
+        <span className="char-relic-body">
+         <span className="char-relic-meta">
+          <span className="char-relic-rarity">{rarityLabel}</span>
+          <span className="char-relic-cat">{catLabel}</span>
+         </span>
+         <strong>{presentationPunctuation(item.name_en)}</strong>
+         {item.form_en&&<p>{presentationPunctuation(item.form_en)}</p>}
+        </span>
+        <ChevronRight className="char-relic-chevron" size={17} aria-hidden="true"/>
+       </a>;
+      })}
      </div>:<p className="char-empty-note">No linked Vestigium exhibits recorded for this dossier.</p>}
     </div>
    </div>

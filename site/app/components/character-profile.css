@@ -803,3 +803,458 @@
   .char-page-related-grid{grid-template-columns:1fr}
   .char-page-actions .char-page-cta{width:100%}
 }
+
+/* =====================================================================
+   DISCORD-STYLE NAMEPLATE BONDS & RARITY RELIC SHOWCASE CARDS
+   ===================================================================== */
+
+.char-page-connections .char-bond-list{
+  display:grid;
+  gap:13px;
+}
+
+/* ---------- 1. DISCORD NAMEPLATE SPECIAL BONDS ---------- */
+.char-bond-nameplate{
+  --bn-bg:linear-gradient(112deg,rgba(24,18,36,.96) 0%,rgba(34,24,52,.92) 55%,rgba(28,20,44,.94) 100%);
+  --bn-aurora:radial-gradient(ellipse 65% 110% at 88% 50%,rgba(223,194,143,.28),transparent 72%);
+  --bn-motes:radial-gradient(1.5px 1.5px at 72% 28%,rgba(255,240,210,.72),transparent 70%),
+             radial-gradient(2px 2px at 84% 66%,rgba(255,220,170,.65),transparent 70%),
+             radial-gradient(1.4px 1.4px at 62% 72%,rgba(255,235,200,.55),transparent 70%);
+  --bn-border:rgba(223,194,143,.32);
+  --bn-accent:#efd4a4;
+  --bn-ring:rgba(239,212,164,.72);
+  --bn-glow:rgba(223,194,143,.22);
+  --bn-emblem-bg:#241935;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:76px;
+  padding:11px 16px 11px 13px;
+  border:1px solid var(--bn-border);
+  border-radius:6px;
+  background:var(--bn-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,244,224,.10),
+    0 8px 24px rgba(5,3,12,.45);
+  transition:transform .24s cubic-bezier(.16,1,.3,1),border-color .24s ease,box-shadow .24s ease;
+}
+
+.char-bond-nameplate::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(13,9,20,.78) 0%,rgba(13,9,20,.46) 52%,transparent 88%);
+  pointer-events:none;
+}
+
+.char-bond-aurora{
+  position:absolute;
+  inset:-15% -25%;
+  z-index:-2;
+  background:var(--bn-aurora);
+  opacity:.82;
+  pointer-events:none;
+  animation:bnAuroraDrift 7.5s ease-in-out infinite alternate;
+}
+
+.char-bond-motes{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:var(--bn-motes);
+  background-size:200% 100%;
+  opacity:.72;
+  pointer-events:none;
+  animation:bnMotesFloat 9s linear infinite;
+}
+
+.char-bond-motif{
+  position:absolute;
+  right:26px;
+  top:50%;
+  width:168px;
+  height:74px;
+  transform:translateY(-50%);
+  z-index:-1;
+  color:var(--bn-accent);
+  opacity:.24;
+  pointer-events:none;
+  transition:opacity .26s ease,transform .32s ease;
+}
+
+.char-bond-nameplate:hover{
+  transform:translateY(-2px);
+  border-color:var(--bn-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,232,.22),
+    0 0 28px var(--bn-glow),
+    0 14px 30px rgba(4,2,10,.6);
+}
+.char-bond-nameplate:hover .char-bond-aurora{opacity:1}
+.char-bond-nameplate:hover .char-bond-motif{
+  opacity:.42;
+  transform:translateY(-50%) scale(1.04);
+}
+
+.char-bond-avatar{
+  position:relative;
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  border-radius:50%;
+  padding:2px;
+  background:linear-gradient(135deg,var(--bn-ring),rgba(255,255,255,.18) 55%,var(--bn-accent));
+  box-shadow:0 0 16px var(--bn-glow);
+}
+.char-bond-avatar img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 18%;
+  background:#171022;
+  display:block;
+}
+.char-bond-emblem{
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--bn-emblem-bg);
+  border:1.5px solid var(--bn-accent);
+  color:var(--bn-accent);
+  box-shadow:0 2px 8px rgba(0,0,0,.75);
+}
+
+.char-bond-copy{
+  flex:1;
+  min-width:0;
+  display:grid;
+  gap:3px;
+}
+.char-bond-tier{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--bn-accent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.char-bond-copy strong{
+  font-family:Cinzel,'Cormorant Garamond',Georgia,serif;
+  font-size:18px;
+  font-weight:500;
+  color:#fff6e6;
+  text-shadow:0 2px 10px rgba(0,0,0,.72);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.char-bond-chevron{
+  flex-shrink:0;
+  color:var(--bn-accent);
+  opacity:.78;
+  transition:transform .22s ease,opacity .22s ease;
+}
+.char-bond-nameplate:hover .char-bond-chevron{
+  opacity:1;
+  transform:translateX(3px);
+}
+
+/* Tier 1: SPOUSE — Rose-Gold & Crimson Velvet Aurora */
+.is-bond-spouse{
+  --bn-bg:linear-gradient(115deg,#1d101b 0%,#3a1529 52%,#2a1122 100%);
+  --bn-aurora:radial-gradient(ellipse 68% 125% at 86% 48%,rgba(244,114,154,.42),rgba(247,188,162,.22) 48%,transparent 76%);
+  --bn-motes:radial-gradient(2px 2px at 78% 26%,rgba(255,212,226,.85),transparent 70%),
+             radial-gradient(2.5px 2.5px at 88% 64%,rgba(255,222,190,.82),transparent 70%),
+             radial-gradient(1.5px 1.5px at 66% 52%,rgba(255,160,192,.78),transparent 70%),
+             radial-gradient(1.5px 1.5px at 93% 34%,rgba(255,232,216,.72),transparent 70%);
+  --bn-border:rgba(247,168,184,.48);
+  --bn-accent:#ffb8cb;
+  --bn-ring:#f89db5;
+  --bn-glow:rgba(238,92,138,.36);
+  --bn-emblem-bg:#381326;
+}
+
+/* Tier 2: BLOODLINE — Regal Amethyst & Silver-Lilac Heraldic Crest */
+.is-bond-bloodline{
+  --bn-bg:linear-gradient(115deg,#161026 0%,#291948 52%,#1c1334 100%);
+  --bn-aurora:radial-gradient(ellipse 70% 125% at 85% 50%,rgba(176,120,255,.40),rgba(122,92,235,.22) 50%,transparent 76%);
+  --bn-motes:radial-gradient(2px 2px at 74% 30%,rgba(234,216,255,.86),transparent 70%),
+             radial-gradient(2px 2px at 90% 68%,rgba(198,164,255,.8),transparent 70%),
+             radial-gradient(1.5px 1.5px at 64% 66%,rgba(218,196,255,.68),transparent 70%);
+  --bn-border:rgba(196,155,255,.46);
+  --bn-accent:#d7b8ff;
+  --bn-ring:#c296ff;
+  --bn-glow:rgba(164,104,255,.34);
+  --bn-emblem-bg:#24163e;
+}
+
+/* Tier 3: SOVEREIGN — Imperial Sunburst Gold & Royal Burgundy */
+.is-bond-sovereign{
+  --bn-bg:linear-gradient(115deg,#1d1216 0%,#3a1b24 46%,#2c1d12 100%);
+  --bn-aurora:linear-gradient(122deg,transparent 25%,rgba(246,204,116,.18) 54%,rgba(255,224,148,.34) 76%,transparent 95%),
+              radial-gradient(ellipse 64% 120% at 88% 50%,rgba(242,188,82,.38),transparent 74%);
+  --bn-motes:radial-gradient(2px 2px at 80% 24%,rgba(255,236,182,.9),transparent 70%),
+             radial-gradient(2.2px 2.2px at 92% 58%,rgba(246,204,112,.85),transparent 70%),
+             radial-gradient(1.4px 1.4px at 68% 70%,rgba(255,224,158,.72),transparent 70%);
+  --bn-border:rgba(242,198,109,.52);
+  --bn-accent:#f7d788;
+  --bn-ring:#f2c66d;
+  --bn-glow:rgba(242,198,109,.34);
+  --bn-emblem-bg:#331c1a;
+}
+
+/* Tier 4: COMPANION — Astral Moonlit Cyan & Twilight Teal */
+.is-bond-companion{
+  --bn-bg:linear-gradient(115deg,#0f1824 0%,#132d3c 54%,#101f30 100%);
+  --bn-aurora:radial-gradient(ellipse 70% 125% at 86% 48%,rgba(96,226,255,.38),rgba(58,166,201,.20) 52%,transparent 76%);
+  --bn-motes:radial-gradient(2px 2px at 76% 24%,rgba(202,248,255,.92),transparent 70%),
+             radial-gradient(2px 2px at 89% 68%,rgba(128,236,255,.84),transparent 70%),
+             radial-gradient(1.5px 1.5px at 63% 44%,rgba(176,242,255,.76),transparent 70%),
+             radial-gradient(1.5px 1.5px at 95% 32%,rgba(220,252,255,.8),transparent 70%);
+  --bn-border:rgba(116,232,255,.46);
+  --bn-accent:#8aeaff;
+  --bn-ring:#6edcf7;
+  --bn-glow:rgba(82,212,248,.34);
+  --bn-emblem-bg:#112938;
+}
+
+/* Tier 5: VANGUARD — Tempered Steel-Blue & Burnished Bronze */
+.is-bond-vanguard{
+  --bn-bg:linear-gradient(115deg,#131622 0%,#1f293d 52%,#231d22 100%);
+  --bn-aurora:linear-gradient(125deg,transparent 30%,rgba(142,192,232,.18) 58%,rgba(214,155,92,.26) 80%,transparent 96%);
+  --bn-motes:radial-gradient(1.8px 1.8px at 82% 30%,rgba(196,226,250,.76),transparent 70%),
+             radial-gradient(1.8px 1.8px at 70% 68%,rgba(232,184,132,.72),transparent 70%);
+  --bn-border:rgba(148,194,230,.40);
+  --bn-accent:#a8d0ef;
+  --bn-ring:#8ec0e8;
+  --bn-glow:rgba(128,178,224,.28);
+  --bn-emblem-bg:#192334;
+}
+
+/* Tier 6: SPECIAL — Opalescent Gold-to-Orchid Prismatic */
+.is-bond-special{
+  --bn-bg:linear-gradient(115deg,#1a1226 0%,#2d1b3e 50%,#261d2e 100%);
+  --bn-aurora:radial-gradient(ellipse 68% 120% at 82% 45%,rgba(244,180,255,.32),rgba(242,204,126,.24) 50%,transparent 76%);
+  --bn-motes:radial-gradient(2px 2px at 74% 26%,rgba(255,234,196,.88),transparent 70%),
+             radial-gradient(2px 2px at 89% 62%,rgba(244,199,255,.86),transparent 70%),
+             radial-gradient(1.5px 1.5px at 64% 58%,rgba(196,174,255,.78),transparent 70%);
+  --bn-border:rgba(236,196,228,.46);
+  --bn-accent:#f5ceef;
+  --bn-ring:#e8b4f4;
+  --bn-glow:rgba(222,148,242,.30);
+  --bn-emblem-bg:#291839;
+}
+
+/* ---------- 2. ARMS & VESTIGIUM RARITY RELIC SHOWCASE CARDS ---------- */
+.char-relic-card{
+  --rl-accent:#f2c66d;
+  --rl-glow:rgba(242,198,109,.30);
+  --rl-bg:linear-gradient(135deg,rgba(24,17,34,.96) 0%,rgba(34,22,42,.92) 100%);
+  --rl-border:rgba(242,198,109,.36);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:12px 16px 12px 12px;
+  border:1px solid var(--rl-border);
+  border-radius:6px;
+  background:var(--rl-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,244,224,.09),
+    0 10px 26px rgba(4,2,10,.48);
+  transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .25s ease;
+}
+.char-relic-card::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:12%;
+  bottom:12%;
+  width:3px;
+  background:linear-gradient(180deg,transparent,var(--rl-accent),transparent);
+  border-radius:2px;
+  opacity:.85;
+}
+.char-relic-sheen{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(110deg,transparent 24%,rgba(255,255,255,.06) 44%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.05) 56%,transparent 76%);
+  transform:translateX(-120%);
+  pointer-events:none;
+  animation:relicSheenSweep 7.2s cubic-bezier(.25,.8,.25,1) infinite;
+}
+.char-relic-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--rl-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,232,.20),
+    0 0 30px var(--rl-glow),
+    0 16px 34px rgba(4,2,10,.64);
+}
+
+.char-relic-stage{
+  position:relative;
+  width:88px;
+  height:88px;
+  flex-shrink:0;
+  border-radius:5px;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--rl-accent) 48%,transparent);
+  background:radial-gradient(circle at 50% 45%,var(--rl-glow),#120b1b 74%);
+  box-shadow:
+    inset 0 0 16px rgba(0,0,0,.65),
+    0 0 18px var(--rl-glow);
+}
+.char-relic-halo{
+  position:absolute;
+  inset:-32%;
+  z-index:0;
+  background:conic-gradient(from 0deg,transparent 0deg,var(--rl-glow) 60deg,transparent 140deg,var(--rl-glow) 240deg,transparent 330deg);
+  opacity:.55;
+  pointer-events:none;
+  animation:relicHaloSpin 14s linear infinite;
+}
+.char-relic-stage img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.62));
+  transition:transform .34s cubic-bezier(.16,1,.3,1);
+}
+.char-relic-card:hover .char-relic-stage img{
+  transform:scale(1.07);
+}
+
+.char-relic-body{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+  display:grid;
+  gap:4px;
+}
+.char-relic-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.char-relic-rarity{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border:1px solid color-mix(in srgb,var(--rl-accent) 52%,transparent);
+  border-radius:3px;
+  background:color-mix(in srgb,var(--rl-accent) 14%,#120b1b);
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--rl-accent);
+}
+.char-relic-cat{
+  font-family:system-ui,-apple-system,sans-serif;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#b6a9c4;
+}
+.char-relic-body strong{
+  font-family:Cinzel,'Cormorant Garamond',Georgia,serif;
+  font-size:19px;
+  font-weight:500;
+  line-height:1.22;
+  color:#fff6e5;
+  text-shadow:0 2px 10px rgba(0,0,0,.65);
+}
+.char-relic-body p{
+  font-size:13.5px;
+  line-height:1.45;
+  color:#d3c6db;
+  font-style:italic;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.char-relic-chevron{
+  position:relative;
+  z-index:1;
+  flex-shrink:0;
+  color:var(--rl-accent);
+  opacity:.78;
+  transition:transform .22s ease,opacity .22s ease;
+}
+.char-relic-card:hover .char-relic-chevron{
+  opacity:1;
+  transform:translateX(3px);
+}
+
+/* Rarity color tokens matching lib/vestigium.ts */
+.is-rarity-0{--rl-accent:#B8C2CC;--rl-glow:rgba(184,194,204,.22);--rl-border:rgba(184,194,204,.30);--rl-bg:linear-gradient(135deg,#14131d 0%,#1d1c29 100%)}
+.is-rarity-1{--rl-accent:#F0E6D2;--rl-glow:rgba(240,230,210,.24);--rl-border:rgba(240,230,210,.32);--rl-bg:linear-gradient(135deg,#171320 0%,#241d2e 100%)}
+.is-rarity-2{--rl-accent:#70CFFF;--rl-glow:rgba(112,207,255,.32);--rl-border:rgba(112,207,255,.38);--rl-bg:linear-gradient(135deg,#111726 0%,#162438 100%)}
+.is-rarity-3{--rl-accent:#C49BFF;--rl-glow:rgba(196,155,255,.34);--rl-border:rgba(196,155,255,.42);--rl-bg:linear-gradient(135deg,#161124 0%,#261840 100%)}
+.is-rarity-4{--rl-accent:#66E0B5;--rl-glow:rgba(102,224,181,.32);--rl-border:rgba(102,224,181,.40);--rl-bg:linear-gradient(135deg,#101a1e 0%,#142b29 100%)}
+.is-rarity-5{--rl-accent:#F2C66D;--rl-glow:rgba(242,198,109,.38);--rl-border:rgba(242,198,109,.48);--rl-bg:linear-gradient(135deg,#1b141a 0%,#2f211c 100%)}
+.is-rarity-6{--rl-accent:#FF788A;--rl-glow:rgba(255,120,138,.40);--rl-border:rgba(255,120,138,.50);--rl-bg:linear-gradient(135deg,#1c101b 0%,#361627 100%)}
+.is-rarity-7{--rl-accent:#FFE5AA;--rl-glow:rgba(255,229,170,.44);--rl-border:rgba(255,229,170,.56);--rl-bg:linear-gradient(135deg,#1e161d 0%,#382722 100%)}
+
+@keyframes bnAuroraDrift{
+  0%{transform:translate3d(-3%,0,0) scale(1)}
+  100%{transform:translate3d(4%,-2%,0) scale(1.06)}
+}
+@keyframes bnMotesFloat{
+  0%{background-position:0% 0%}
+  100%{background-position:100% 0%}
+}
+@keyframes relicHaloSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes relicSheenSweep{
+  0%,55%{transform:translateX(-125%)}
+  100%{transform:translateX(140%)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .char-bond-aurora,
+  .char-bond-motes,
+  .char-relic-halo,
+  .char-relic-sheen{
+    animation:none !important;
+  }
+}
+
+@media(max-width:640px){
+  .char-bond-nameplate{padding:10px 12px;gap:12px;min-height:70px}
+  .char-bond-avatar{width:46px;height:46px}
+  .char-bond-copy strong{font-size:16px}
+  .char-bond-motif{width:136px;opacity:.22}
+  .char-relic-card{padding:10px 12px 10px 10px;gap:12px}
+  .char-relic-stage{width:72px;height:72px}
+  .char-relic-body strong{font-size:16.5px}
+}
