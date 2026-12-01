@@ -11,7 +11,6 @@ import {
  Crown,
  Shield,
  Shirt,
- Sparkles,
  Users,
 } from 'lucide-react';
 import seed from '../../lib/seed.json';
@@ -107,15 +106,21 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const roster=useMemo(()=>{
   const castilian=orderCharacters(records).filter(c=>!isRemovedRosterCharacter(c.id)&&(belongsToFaction(c,'castilian_empire')||hasWardrobe(c.id)));
   const canonical=canonicalCharacters(castilian);
-  return canonical.length?canonical:castilian;
- },[records]);
+  const list=canonical.length?canonical:castilian;
+  return list.filter(c=>presentCharacter(c,discovery.earned).presentation_visible);
+ },[records,discovery.earned]);
 
  const rawCharacter=useMemo(()=>roster.find(c=>c.id===characterId)||records.find(c=>c.id===characterId&&!isRemovedRosterCharacter(c.id)),[roster,records,characterId]);
  const safeCharacter=useMemo(()=>(rawCharacter?presentCharacter(rawCharacter,discovery.earned):null),[rawCharacter,discovery.earned]);
  const safeRoster=useMemo(()=>roster.map(c=>presentCharacter(c,discovery.earned)),[roster,discovery.earned]);
 
- const index=Math.max(0,roster.findIndex(c=>c.id===characterId));
+ const foundIndex=roster.findIndex(c=>c.id===characterId);
+ const index=Math.max(0,foundIndex);
  const total=roster.length;
+ const prevCharacter=total>1?roster[(index-1+total)%total]:null;
+ const nextCharacter=total>1?roster[(index+1)%total]:null;
+ const prevLabel=prevCharacter?`Previous: ${presentationPunctuation(prevCharacter.name_en||prevCharacter.name||'')}`:'Previous character';
+ const nextLabel=nextCharacter?`Next: ${presentationPunctuation(nextCharacter.name_en||nextCharacter.name||'')}`:'Next character';
 
  const availableSkins=useMemo(()=>{
   if(!safeCharacter)return [];
@@ -285,9 +290,13 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
 
     <div className="char-page-nav-right">
      {total>1&&<div className="char-page-stepper" aria-label="Browse Castilian roster">
-      <button type="button" aria-label="Previous character" onClick={()=>stepCharacter(-1)}><ChevronLeft size={16}/></button>
-      <span>{String(index+1).padStart(2,'0')} / {String(total).padStart(2,'0')}</span>
-      <button type="button" aria-label="Next character" onClick={()=>stepCharacter(1)}><ChevronRight size={16}/></button>
+      <button type="button" aria-label={prevLabel} title={prevLabel} onClick={()=>stepCharacter(-1)}><ChevronLeft size={16}/></button>
+      <span className="char-page-stepper-count">
+       <strong>{String(index+1).padStart(2,'0')}</strong>
+       <i aria-hidden="true">/</i>
+       <em>{String(total).padStart(2,'0')}</em>
+      </span>
+      <button type="button" aria-label={nextLabel} title={nextLabel} onClick={()=>stepCharacter(1)}><ChevronRight size={16}/></button>
      </div>}
      <a className="char-page-home" href="/">
       <Compass size={15} aria-hidden="true"/><span>Atlas</span>
@@ -346,7 +355,6 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     <div className="char-page-intro-col">
      <div className="char-page-kicker-row">
       <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<Crown size={14} aria-hidden="true"/>}{displayRole}</span>
-      {safeCharacter.presentation_prelude&&<span className="char-page-prelude-pill">Prelude Record</span>}
      </div>
 
      <h1>{name}</h1>
@@ -464,10 +472,6 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
        {loreParagraphs.map((paragraph,idx)=><p key={idx}>{paragraph}</p>)}
       </div>
      ):<p className="char-empty-note">Biography is being prepared for this dossier.</p>}
-
-     {traits.length>0&&<div className="char-page-sig-traits" aria-label="Signature traits">
-      {traits.slice(0,4).map(text=><span key={text}><Sparkles size={13} aria-hidden="true"/>{presentationPunctuation(text.split(': ')[0])}</span>)}
-     </div>}
     </article>
 
     <div className="char-page-abilities-col">
@@ -504,7 +508,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
        href={'/characters/'+encodeURIComponent(link.person.id)}
        onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(link.person.id);}}}
       >
-       {(rosterIconPath(link.person.id)||link.person.portrait_asset)&&<img src={assetUrl(rosterIconPath(link.person.id)||characterArtwork(link.person,true))} alt="" loading="lazy"/>}
+       {(rosterIconPath(link.person.id)||link.person.portrait_asset)&&<img src={assetUrl(rosterIconPath(link.person.id)||characterArtwork(link.person,true))} alt=""/>}
        <span><strong>{presentationPunctuation(link.person.name_en||link.person.name||'')}</strong><small>{link.kind==='spouse'?'Spouse':link.kind==='companion'?'Companion':'Special bond'}</small></span>
        <ChevronRight size={16}/>
       </a>)}
@@ -515,7 +519,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
      <h3>Arms &amp; Vestigium</h3>
      {items.length?<div className="char-bond-list">
       {items.map(item=><a key={item.id} className="char-bond-item" href={item.href}>
-       {item.image&&<img src={assetUrl(item.image)} alt="" loading="lazy"/>}
+       {item.image&&<img src={assetUrl(item.image)} alt=""/>}
        <span><strong>{presentationPunctuation(item.name_en)}</strong><small>Vestigium Exhibit</small></span>
        <ChevronRight size={16}/>
       </a>)}
@@ -544,7 +548,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
        onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(peer.id);}}}
       >
        <span className="char-related-thumb">
-        {thumb&&<img src={assetUrl(thumb)} alt="" loading="lazy"/>}
+        {thumb&&<img src={assetUrl(thumb)} alt=""/>}
        </span>
        <span className="char-related-copy">
         <small>{peerRole}</small>
