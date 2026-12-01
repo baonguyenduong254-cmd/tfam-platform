@@ -2,8 +2,9 @@
 import {carryArtwork} from '../../lib/motion/artwork-transition';
 import {AnimatePresence,MotionConfig,motion} from 'motion/react';
 import {startTransition,useCallback,useEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
-import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Compass,Gem,Lock,Trophy} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Compass,Eye,Gem,Lock,Orbit,Trophy} from 'lucide-react';
 import OpeningLivingScene from './OpeningLivingScene';
+import {HERO_CAMERA_PRESETS,HERO_CAMERA_PRESET_ORDER,type HeroCameraPresetId} from '../../lib/engine/hero3d-config';
 import MediaImage from './MediaImage';
 import {factionGroups,revoltSlots} from '../../lib/discovery';
 import {factionSelectionTagline} from '../../lib/faction-selection-taglines';
@@ -39,6 +40,7 @@ function summarizeLore(raw:unknown){
 
 export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const [choose,setChoose]=useState(replay),[notice,setNotice]=useState(''),[activeId,setActiveId]=useState<string>('castilian_empire'),[activeGroup,setActiveGroup]=useState<number>(0);
+ const [threeReady,setThreeReady]=useState(false),[inspect3D,setInspect3D]=useState(false),[cameraPreset,setCameraPreset]=useState<HeroCameraPresetId>('overlook');
  const tilt=useRef<{frame:number;crest:HTMLElement|null;card:HTMLElement|null;x:number;y:number}>({frame:0,crest:null,card:null,x:0,y:0});
  const stageRef=useRef<HTMLElement>(null);
  const discovery=useDiscovery();
@@ -116,6 +118,29 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
 
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),4500);return()=>clearTimeout(timer);},[notice]);
 
+ useEffect(()=>{
+  if(choose&&inspect3D)setInspect3D(false);
+ },[choose,inspect3D]);
+
+ useEffect(()=>{
+  if(!inspect3D)return;
+  const onKey=(e:KeyboardEvent)=>{
+   if(e.key==='Escape'){playBrassClick();setInspect3D(false);}
+  };
+  window.addEventListener('keydown',onKey);
+  return()=>window.removeEventListener('keydown',onKey);
+ },[inspect3D]);
+
+ function toggleInspect3D(){
+  playBrassClick();
+  setInspect3D(v=>!v);
+ }
+
+ function selectCameraPreset(next:HeroCameraPresetId){
+  playBrassClick();
+  setCameraPreset(next);
+ }
+
  function horizons(e:React.MouseEvent<HTMLAnchorElement>){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();playBrassClick();history.pushState(null,'','#horizons');setChoose(true);window.scrollTo({top:0,behavior:'instant'});}
  function returnToPortal(e?:React.MouseEvent<HTMLElement>){if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;e?.preventDefault();playBrassClick();history.pushState(null,'',location.pathname);setChoose(false);window.scrollTo({top:0,behavior:'instant'});}
 
@@ -183,18 +208,19 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const poolIndex=Math.max(0,activePool.indexOf(activeId));
  const visibleGroups=[{group:factionGroups[activeGroup]||factionGroups[0],index:activeGroup}];
 
- return <MotionConfig reducedMotion="never"><div className={'atlas-opening tfam-opening-210 tfam-astral-v250 tfam-opening-v251 '+(choose?'choosing':'')} data-opening-motion="on" style={{'--astral-tint':ambientTint} as CSSProperties}>
-  <OpeningLivingScene scene={choose?'court':'opening'}/>
+ return <MotionConfig reducedMotion="user"><div className={'atlas-opening tfam-opening-210 tfam-astral-v250 tfam-opening-v251 '+(choose?'choosing ':'')+(inspect3D&&!choose?'is-inspecting-3d':'')} data-opening-motion="on" style={{'--astral-tint':ambientTint} as CSSProperties}>
+  <OpeningLivingScene scene={choose?'court':'opening'} inspectMode={inspect3D&&!choose} cameraPreset={cameraPreset} onThreeReady={setThreeReady}/>
   <div className="opening-mist" aria-hidden="true"/>
   <div className="astral-nebula-veil" aria-hidden="true"/>
 
   <header className="opening-toolbar astral-toolbar">
    <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}>Through Frost and Myth <sup aria-hidden="true">©</sup></a>
    {choose&&<button type="button" className="opening-return-btn" onClick={()=>returnToPortal()}><ArrowLeft size={16} aria-hidden="true"/><span>Portal</span></button>}
+   {!choose&&threeReady&&<button type="button" className={'opening-3d-toggle '+(inspect3D?'is-active':'')} aria-pressed={inspect3D} onClick={toggleInspect3D}>{inspect3D?<><Eye size={16} aria-hidden="true"/><span>Return to Title</span></>:<><Orbit size={16} aria-hidden="true"/><span>Explore 3D</span></>}</button>}
   </header>
 
   <AnimatePresence mode="wait" initial={false}>
-   {!choose?<motion.section key="opening" className="opening-title astral-opening-hero" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
+   {!choose?<motion.section key="opening" className="opening-title astral-opening-hero" aria-hidden={inspect3D} initial={{opacity:0,y:12}} animate={{opacity:inspect3D?0:1,y:inspect3D?10:0}} exit={{opacity:0,y:-10}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
     <div className="opening-work-title">
      <span className="opening-crest-rule" aria-hidden="true"/>
      <h1><span>Through Frost</span><em>and Myth<sup aria-label="copyright">©</sup></em></h1>
@@ -317,6 +343,38 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
     })}
     {notice&&<div className="horizon-lock-notice" role="status" key={notice}>{notice}</div>}
    </motion.section>}
+  </AnimatePresence>
+
+  <AnimatePresence>
+   {!choose&&threeReady&&inspect3D&&<motion.aside
+    key="hero-3d-deck"
+    className="hero-3d-deck"
+    aria-label="3D Camera Controls"
+    initial={{opacity:0,y:16}}
+    animate={{opacity:1,y:0}}
+    exit={{opacity:0,y:12}}
+    transition={{duration:.28,ease:[0.2,0,0,1]}}
+   >
+    <div className="hero-3d-presets" role="group" aria-label="Camera views">
+     {HERO_CAMERA_PRESET_ORDER.map(id=>{
+      const p=HERO_CAMERA_PRESETS[id];
+      const active=cameraPreset===id;
+      return <button
+       type="button"
+       key={id}
+       className={'hero-3d-preset-btn '+(active?'is-active':'')}
+       aria-pressed={active}
+       onClick={()=>selectCameraPreset(id)}
+      >
+       <span className="hero-3d-preset-label">{p.label}</span>
+      </button>;
+     })}
+    </div>
+    <div className="hero-3d-meta">
+     <span className="hero-3d-hint">Drag to orbit · Scroll to zoom</span>
+     <button type="button" className="hero-3d-back-btn" onClick={toggleInspect3D}>Back to Title</button>
+    </div>
+   </motion.aside>}
   </AnimatePresence>
  </div></MotionConfig>;
 }

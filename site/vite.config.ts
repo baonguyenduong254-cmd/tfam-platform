@@ -63,6 +63,24 @@ export default defineConfig(async ({ command }) => {
         : {}),
     },
     plugins: [
+      {
+        name: "tfam-client-only-three",
+        enforce: "pre" as const,
+        resolveId(id: string, _importer: string | undefined, options?: { ssr?: boolean }) {
+          const envName = (this as { environment?: { name?: string } }).environment?.name;
+          const isServerEnv = Boolean(options?.ssr) || (envName !== undefined && envName !== "client");
+          if (isServerEnv && (id === "three" || id.startsWith("three/"))) {
+            return "\0virtual:three-ssr-stub";
+          }
+          return null;
+        },
+        load(id: string) {
+          if (id === "\0virtual:three-ssr-stub") {
+            return "export default {};";
+          }
+          return null;
+        },
+      },
       vinext(),
       sites({ mockAuth: !managedLinux }),
       connectorPreview(),
