@@ -11,6 +11,8 @@ import {
 } from '../../lib/engine/hero3d-config';
 import {seeded,type Quality} from '../../lib/engine/quality';
 
+type ThreeLib=typeof THREE_NS;
+
 export type ImperialHero3DProps={
  inspectMode:boolean;
  preset:HeroCameraPresetId;
@@ -19,430 +21,304 @@ export type ImperialHero3DProps={
  onFallback?:()=>void;
 };
 
-const WORLD_VERTEX_SHADER=`
+function gaussianZone(u:number,v:number,cu:number,cv:number,ru:number,rv:number){
+ const du=(u-cu)/ru;
+ const dv=(v-cv)/rv;
+ return Math.exp(-(du*du+dv*dv));
+}
+
+/** Synthesize a pixel-aligned, multi-zone smooth anatomical & atmospheric 3D depth map directly from the key art. */
+function buildDepthAndMistMaps(THREE:ThreeLib,img:HTMLImageElement){
+ const w=512;
+ const h=288;
+ const srcCanvas=document.createElement('canvas');
+ srcCanvas.width=w;
+ srcCanvas.height=h;
+ const sctx=srcCanvas.getContext('2d');
+
+ const rawDepth=new Float32Array(w*h);
+ if(sctx){
+  sctx.drawImage(img,0,0,w,h);
+  const px=sctx.getImageData(0,0,w,h).data;
+
+  for(let y=0;y<h;y++){
+   const v=y/(h-1); // top=0, bottom=1
+   for(let x=0;x<w;x++){
+    const u=x/(w-1); // left=0, right=1
+    const idx=y*w+x;
+    const p=idx*4;
+    const r=px[p]/255;
+    const g=px[p+1]/255;
+    const b=px[p+2]/255;
+    const luma=0.299*r+0.587*g+0.114*b;
+
+    // 1. Base macro anatomical depth planes matching moonfall-duel-209-6688.jpg
+    let z=0.14; // far night storm & starry sky
+
+    // Pierced Giant Moon & Crescent Companion locked in deep celestial background
+    const moonMask=gaussianZone(u,v,0.77,0.20,0.16,0.24);
+    const crescentMask=gaussianZone(u,v,0.94,0.10,0.06,0.09);
+    const celestialBg=Math.min(1,moonMask+crescentMask);
+
+    // Upper-Center Silver-Frost Character + flowing cloak/hair
+    const frostZone=gaussianZone(u,v,0.52,0.22,0.22,0.26);
+    // Boost character silhouette pixels over dark midnight sky gaps
+    const frostPresence=Math.min(1,Math.max(0,(luma-0.12)*1.6+0.25));
+    const frostDepth=0.76*frostZone*(1-celestialBg*0.55)*frostPresence;
+
+    // Cliffside Imperial Citadel + Bell-Towers + Aqueducts + Waterfalls (Midground)
+    const citadelZone=gaussianZone(u,v,0.48,0.68,0.26,0.20);
+    const bridgeRightZone=gaussianZone(u,v,0.72,0.76,0.22,0.16);
+    const citadelDepth=Math.max(citadelZone,bridgeRightZone*0.92)*0.56;
+
+    // Foreground cliff rock ledge along bottom margin
+    const ledgeFactor=Math.max(0,Math.min(1,(v-0.68)/0.32))*Math.max(0.25,Math.min(1,(u-0.18)/0.5));
+    const ledgeDepth=ledgeFactor*0.86;
+
+    // Lower-Right Crimson-Eyed Character + crimson ribbons (Foreground Sovereign)
+    const crimsonZone=gaussianZone(u,v,0.84,0.52,0.19,0.26);
+    const crimsonAura=Math.max(0,r-g*1.35)*1.4;
+    const crimsonDepth=0.96*Math.min(1,crimsonZone+crimsonAura*0.45);
+
+    // Silver-Frost diagonal lightning veil connecting left cloak to clash core
+    const slashDist=Math.abs((v-0.08)-(u-0.18)*0.95);
+    const frostSlash=Math.exp(-slashDist*slashDist*280)*gaussianZone(u,v,0.48,0.36,0.28,0.24);
+
+    z=Math.max(z,citadelDepth,frostDepth,ledgeDepth,crimsonDepth,frostSlash*0.84);
+
+    // Subtle micro-relief from local luminance contrast (never inside Moon disk)
+    z+=(luma-0.35)*0.07*(1-celestialBg);
+    z=Math.max(0.05,Math.min(0.98,z*(1-celestialBg*0.72)+0.06*celestialBg));
+    rawDepth[idx]=z;
+   }
+  }
+ }else{
+  rawDepth.fill(0.5);
+ }
+
+ // 2-Pass Separable Box Blur (radius 6) -> silky smooth silhouette transitions & zero face shearing
+ const blurTmp=new Float32Array(w*h);
+ const blurOut=new Float32Array(w*h);
+ const rad=6;
+ for(let pass=0;pass<2;pass++){
+  const src=pass===0?rawDepth:blurOut;
+  for(let y=0;y<h;y++){
+   let sum=0;
+   const rowOff=y*w;
+   for(let k=-rad;k<=rad;k++){
+    sum+=src[rowOff+Math.max(0,Math.min(w-1,k))];
+   }
+   for(let x=0;x<w;x++){
+    blurTmp[rowOff+x]=sum/(rad*2+1);
+    const removeIdx=Math.max(0,x-rad);
+    const addIdx=Math.min(w-1,x+rad+1);
+    sum+=src[rowOff+addIdx]-src[rowOff+removeIdx];
+   }
+  }
+  for(let x=0;x<w;x++){
+   let sum=0;
+   for(let k=-rad;k<=rad;k++){
+    sum+=blurTmp[Math.max(0,Math.min(h-1,k))*w+x];
+   }
+   for(let y=0;y<h;y++){
+    blurOut[y*w+x]=sum/(rad*2+1);
+    const removeIdx=Math.max(0,y-rad);
+    const addIdx=Math.min(h-1,y+rad+1);
+    sum+=blurTmp[addIdx*w+x]-blurTmp[removeIdx*w+x];
+   }
+  }
+ }
+
+ const depthCanvas=document.createElement('canvas');
+ depthCanvas.width=w;
+ depthCanvas.height=h;
+ const dctx=depthCanvas.getContext('2d');
+ if(dctx){
+  const outImg=dctx.createImageData(w,h);
+  for(let i=0;i<w*h;i++){
+   const byte=Math.max(0,Math.min(255,Math.round(blurOut[i]*255)));
+   const p=i*4;
+   outImg.data[p]=byte;
+   outImg.data[p+1]=byte;
+   outImg.data[p+2]=byte;
+   outImg.data[p+3]=255;
+  }
+  dctx.putImageData(outImg,0,0);
+ }
+
+ const depthTex=new THREE.CanvasTexture(depthCanvas);
+ depthTex.minFilter=THREE.LinearFilter;
+ depthTex.magFilter=THREE.LinearFilter;
+ depthTex.wrapS=THREE.ClampToEdgeWrapping;
+ depthTex.wrapT=THREE.ClampToEdgeWrapping;
+ depthTex.colorSpace=THREE.NoColorSpace;
+ depthTex.needsUpdate=true;
+
+ // Procedural Canyon Mist Texture (256x256 fBm alpha puff)
+ const mistCanvas=document.createElement('canvas');
+ mistCanvas.width=256;
+ mistCanvas.height=256;
+ const mctx=mistCanvas.getContext('2d');
+ if(mctx){
+  const mImg=mctx.createImageData(256,256);
+  for(let y=0;y<256;y++){
+   for(let x=0;x<256;x++){
+    const nx=(x/255)*2-1;
+    const ny=(y/255)*2-1;
+    const radial=Math.max(0,1-Math.hypot(nx,ny));
+    const n=0.55+0.45*Math.sin(x*0.045)*Math.cos(y*0.045+seeded(x+y*257)*0.4);
+    const a=Math.pow(radial,1.75)*n;
+    const p=(y*256+x)*4;
+    mImg.data[p]=224;
+    mImg.data[p+1]=236;
+    mImg.data[p+2]=255;
+    mImg.data[p+3]=Math.max(0,Math.min(255,Math.round(a*255)));
+   }
+  }
+  mctx.putImageData(mImg,0,0);
+ }
+ const mistTex=new THREE.CanvasTexture(mistCanvas);
+ mistTex.colorSpace=THREE.SRGBColorSpace;
+ mistTex.needsUpdate=true;
+
+ return {depthTex,mistTex};
+}
+
+const RELIEF_VERTEX_SHADER=`
+uniform sampler2D uDepthMap;
+uniform float uReliefScale;
 varying vec2 vUv;
+varying float vDepth;
+varying vec3 vViewLocal;
+
 void main(){
  vUv=uv;
- gl_Position=vec4(position.xy,0.0,1.0);
+ float d=texture2D(uDepthMap,uv).r;
+ vDepth=d;
+
+ vec3 pos=position;
+ // Curve outer horizon slightly concave + extrude anatomical depth relief toward camera
+ float edgeCurve=pow(abs(uv.x-0.5)*2.0,2.0)*0.45;
+ pos.z+=(d-0.36)*uReliefScale-edgeCurve;
+
+ vec4 mvPos=modelViewMatrix*vec4(pos,1.0);
+ vViewLocal=normalize(cameraPosition-pos);
+ gl_Position=projectionMatrix*mvPos;
 }
 `;
 
-const WORLD_FRAGMENT_SHADER=`
-varying vec2 vUv;
+const RELIEF_FRAGMENT_SHADER=`
+uniform sampler2D uArtMap;
+uniform sampler2D uDepthMap;
 uniform float uTime;
-uniform vec2 uResolution;
-uniform vec3 uCamPos;
-uniform vec3 uCamTarget;
-uniform float uFov;
-uniform float uQuality;
+uniform float uPomScale;
+uniform vec2 uPointer;
 uniform float uInspect;
 
-const vec3 MOON_DIR=normalize(vec3(0.22,0.16,-0.962));
-const vec3 MOON_SUN_DIR=normalize(vec3(-0.62,0.38,0.685));
+varying vec2 vUv;
+varying float vDepth;
+varying vec3 vViewLocal;
 
-float hash21(vec2 p){
- vec3 p3=fract(vec3(p.xyx)*0.1031);
- p3+=dot(p3,p3.yzx+33.33);
- return fract((p3.x+p3.y)*p3.z);
-}
-
-float hash31(vec3 p){
- p=fract(p*0.3183099+0.1);
- p*=17.0;
- return fract(p.x*p.y*p.z*(p.x+p.y+p.z));
-}
-
-float noise3(vec3 x){
- vec3 i=floor(x);
- vec3 f=fract(x);
- vec3 u=f*f*(3.0-2.0*f);
- return mix(
-  mix(mix(hash31(i+vec3(0.0,0.0,0.0)),hash31(i+vec3(1.0,0.0,0.0)),u.x),
-      mix(hash31(i+vec3(0.0,1.0,0.0)),hash31(i+vec3(1.0,1.0,0.0)),u.x),u.y),
-  mix(mix(hash31(i+vec3(0.0,0.0,1.0)),hash31(i+vec3(1.0,0.0,1.0)),u.x),
-      mix(hash31(i+vec3(0.0,1.0,1.0)),hash31(i+vec3(1.0,1.0,1.0)),u.x),u.y),
-  u.z
- );
-}
-
-// Inigo Quilez analytical-derivative 2D value noise (value, df/dx, df/dz)
-vec3 noised(vec2 x){
- vec2 i=floor(x);
- vec2 f=fract(x);
- vec2 u=f*f*(3.0-2.0*f);
- vec2 du=6.0*f*(1.0-f);
-
- float a=hash21(i+vec2(0.0,0.0));
- float b=hash21(i+vec2(1.0,0.0));
- float c=hash21(i+vec2(0.0,1.0));
- float d=hash21(i+vec2(1.0,1.0));
-
- float k0=a;
- float k1=b-a;
- float k2=c-a;
- float k3=a-b-c+d;
-
- return vec3(
-  -1.0+2.0*(k0+k1*u.x+k2*u.y+k3*u.x*u.y),
-  2.0*du*(vec2(k1,k2)+k3*u.yx)
- );
-}
-
-vec2 rotM(vec2 p){
- return vec2(0.80*p.x-0.60*p.y,0.60*p.x+0.80*p.y);
-}
-
-// Eroded IQ alpine terrain (5 octaves for raymarching, 9 octaves at surface hit)
-float fbmTerrain(vec2 x,int octaves){
- float a=0.0;
- float b=1.0;
- vec2 d=vec2(0.0);
- vec2 p=x;
- for(int i=0;i<9;i++){
-  if(i>=octaves)break;
-  vec3 n=noised(p);
-  d+=n.yz;
-  a+=b*n.x/(1.0+dot(d,d));
-  b*=0.5;
-  p=rotM(p)*2.03;
- }
- return a;
-}
-
-float fjordProfile(vec2 p){
- // Meandering glacial fjord channel opening across center-left while dramatic massifs tower on flanks
- float bend=sin(p.y*0.045+0.4)*3.8+cos(p.y*0.022)*2.6;
- float distCenter=abs(p.x-bend-1.5);
- float channel=smoothstep(2.8,14.5,distCenter);
- // Right-side dramatic cathedral massif + left misty sentinel wall
- float rightMassif=smoothstep(-2.0,18.0,p.x)*smoothstep(-2.0,-26.0,p.y)*1.25;
- float leftKeep=smoothstep(-4.0,-20.0,p.x)*smoothstep(-8.0,-38.0,p.y)*0.82;
- // Clear calm water foreground basin in front of camera
- float camClear=smoothstep(-4.0,-16.0,p.y);
- return (0.42+0.58*channel+rightMassif+leftKeep)*camClear;
-}
-
-float terrainM(vec2 p){
- float shape=fjordProfile(p);
- float base=fbmTerrain(p*0.055+vec2(4.2,1.8),5);
- float ridged=1.0-abs(base);
- float h=mix(-2.4,9.8,shape)*(0.45+0.68*ridged)+base*2.8*shape;
- return h-0.65;
-}
-
-float terrainH(vec2 p){
- float shape=fjordProfile(p);
- float base=fbmTerrain(p*0.055+vec2(4.2,1.8),9);
- float ridged=1.0-abs(base);
- float h=mix(-2.4,9.8,shape)*(0.45+0.68*ridged)+base*2.8*shape;
- return h-0.65;
-}
-
-vec3 calcTerrainNormal(vec3 p,float t){
- float eps=max(0.004,0.0022*t);
- return normalize(vec3(
-  terrainH(p.xz-vec2(eps,0.0))-terrainH(p.xz+vec2(eps,0.0)),
-  2.0*eps,
-  terrainH(p.xz-vec2(0.0,eps))-terrainH(p.xz+vec2(0.0,eps))
- ));
-}
-
-float calcSoftShadow(vec3 ro,vec3 rd,float mint,float maxt){
- float res=1.0;
- float t=mint;
- int steps=uQuality>1.5?22:(uQuality>0.5?15:8);
- for(int i=0;i<22;i++){
-  if(i>=steps)break;
-  vec3 p=ro+rd*t;
-  float h=p.y-terrainM(p.xz);
-  res=min(res,8.0*h/max(0.001,t));
-  if(res<0.01||t>maxt)break;
-  t+=clamp(h*0.7,0.35,3.2);
- }
- return clamp(res,0.0,1.0);
-}
-
-// Animated multi-octave glacial water wave normal
-vec3 waterNormal(vec2 p,float t){
- float eps=0.06;
- float h0=noise3(vec3(p*0.65+vec2(t*0.18,-t*0.24),t*0.12))*0.065
-         +noise3(vec3(p*2.1-vec2(t*0.32,t*0.15),t*0.28))*0.022
-         +noise3(vec3(p*5.4+vec2(t*0.44,-t*0.38),t*0.42))*0.008;
- float hx=noise3(vec3((p+vec2(eps,0.0))*0.65+vec2(t*0.18,-t*0.24),t*0.12))*0.065
-         +noise3(vec3((p+vec2(eps,0.0))*2.1-vec2(t*0.32,t*0.15),t*0.28))*0.022
-         +noise3(vec3((p+vec2(eps,0.0))*5.4+vec2(t*0.44,-t*0.38),t*0.42))*0.008;
- float hz=noise3(vec3((p+vec2(0.0,eps))*0.65+vec2(t*0.18,-t*0.24),t*0.12))*0.065
-         +noise3(vec3((p+vec2(0.0,eps))*2.1-vec2(t*0.32,t*0.15),t*0.28))*0.022
-         +noise3(vec3((p+vec2(0.0,eps))*5.4+vec2(t*0.44,-t*0.38),t*0.42))*0.008;
- return normalize(vec3(h0-hx,eps,h0-hz));
-}
-
-// Analytical sky + Rayleigh horizon haze + Aurora Borealis + Ray-Sphere Cratered Moon
-vec3 renderSkyAndMoon(vec3 rd,out float moonMask){
- moonMask=0.0;
- float horizon=clamp(rd.y,0.0,1.0);
- float mDot=max(dot(rd,MOON_DIR),0.0);
-
- // Rayleigh/Mie midnight atmosphere gradient
- vec3 zenithCol=vec3(0.012,0.019,0.046);
- vec3 horizonCol=vec3(0.048,0.082,0.155);
- vec3 sky=mix(horizonCol,zenithCol,pow(horizon,0.52));
-
- // Lunar atmospheric corona & Mie forward scattering
- sky+=vec3(0.16,0.26,0.44)*pow(mDot,6.0)*0.75;
- sky+=vec3(0.45,0.62,0.88)*pow(mDot,42.0)*0.85;
-
- // Delicate crimson-frost celestial rift arc framing the moon
- float riftArc=exp(-abs(mDot-0.968)*95.0)*smoothstep(-0.35,0.55,rd.x-0.12);
- sky+=mix(vec3(0.18,0.48,0.82),vec3(0.85,0.14,0.28),smoothstep(0.05,0.35,rd.x-MOON_DIR.x))*riftArc*0.65;
-
- // Twinkling starfield across upper sky
- if(rd.y>0.01){
-  vec3 sGrid=floor(rd*260.0);
-  float sHash=hash31(sGrid);
-  if(sHash>0.9925){
-   vec3 cell=fract(rd*260.0)-0.5;
-   float twinkle=0.65+0.35*sin(uTime*1.9+sHash*52.0);
-   float star=smoothstep(0.28,0.0,length(cell))*smoothstep(0.01,0.26,rd.y)*twinkle;
-   vec3 sCol=mix(vec3(0.75,0.88,1.0),vec3(1.0,0.88,0.72),fract(sHash*43.0));
-   sky+=sCol*star*1.45;
-  }
- }
-
- // Vertical Aurora Borealis curtains (teal-silver to imperial violet-crimson)
- if(rd.y>0.02){
-  float aU=rd.x*4.2+rd.z*1.6;
-  float wave=sin(aU*2.4+uTime*0.22+noise3(vec3(rd.x*2.2,rd.z*2.2,uTime*0.05))*2.6);
-  float curtain=smoothstep(0.25,0.96,wave)*exp(-abs(rd.y-0.28)*4.8)*smoothstep(0.02,0.16,rd.y);
-  float rays=0.55+0.45*noise3(vec3(rd.x*18.0,rd.y*3.0-uTime*0.18,rd.z*18.0));
-  vec3 auroraCol=mix(vec3(0.14,0.68,0.72),vec3(0.62,0.22,0.58),smoothstep(-0.1,0.55,rd.x));
-  sky+=auroraCol*curtain*rays*0.42;
- }
-
- // Exact analytic Ray-Sphere Moon intersection (angular radius ~9.2 deg)
- float sphereR=0.162;
- float b=dot(rd,MOON_DIR);
- if(b>0.0){
-  vec3 perp=rd-MOON_DIR*b;
-  float dist2=dot(perp,perp);
-  if(dist2<sphereR*sphereR){
-   moonMask=1.0;
-   float zOff=sqrt(max(0.0,sphereR*sphereR-dist2));
-   vec3 mNormal=normalize(perp-MOON_DIR*zOff);
-
-   // 3D lunar geological craters, maria basins & micro ridge bump
-   float mare=noise3(mNormal*2.8+vec3(1.4,0.7,-2.1));
-   float crater1=abs(noise3(mNormal*9.5)-0.5);
-   float crater2=noise3(mNormal*22.0);
-   float relief=(mare-0.5)*0.28+(crater1-0.25)*0.22+(crater2-0.5)*0.12;
-   vec3 perturb=normalize(mNormal+vec3(crater2-0.5,crater1-0.25,mare-0.5)*0.26);
-
-   // True directional sunlight -> glowing ivory moon + dark cratered terminator + soft earthshine
-   float nDotL=max(dot(perturb,MOON_SUN_DIR),0.0);
-   float limb=smoothstep(0.0,0.35,zOff/sphereR);
-   vec3 albedo=mix(vec3(0.46,0.52,0.64),vec3(0.92,0.94,0.99),clamp(0.68-mare*0.48+relief,0.0,1.0));
-   vec3 moonCol=albedo*(nDotL*1.38+0.085);
-   // Subtle golden-silver celestial fissure glow on right meridian
-   float fissure=exp(-abs(mNormal.x-0.08+crater1*0.12)*24.0)*smoothstep(-0.6,0.7,mNormal.y);
-   moonCol+=vec3(1.15,0.92,0.55)*fissure*0.32*(0.3+0.7*nDotL);
-   // Faint atmospheric rim scatter around moon limb
-   float rim=pow(max(0.0,1.0-zOff/sphereR),2.4);
-   moonCol+=vec3(0.55,0.76,1.0)*rim*0.35;
-   sky=mix(sky,moonCol,smoothstep(0.0,0.04,limb));
-  }
- }
-
- return sky;
-}
-
-// Volumetric clouds with Beer-Lambert attenuation & moon silver-lining scattering
-vec4 renderVolumetricClouds(vec3 ro,vec3 rd,float dither,float maxDist){
- if(rd.y<0.015)return vec4(0.0);
- float tMin=max(0.0,(6.2-ro.y)/rd.y);
- float tMax=min(maxDist,(14.5-ro.y)/rd.y);
- if(tMax<=tMin)return vec4(0.0);
-
- int steps=uQuality>1.5?14:(uQuality>0.5?9:5);
- float dt=(tMax-tMin)/float(steps);
- float t=tMin+dt*dither;
-
- vec3 sumCol=vec3(0.0);
- float trans=1.0;
-
- for(int i=0;i<14;i++){
-  if(i>=steps||trans<0.03)break;
-  vec3 p=ro+rd*t;
-  float hNorm=clamp((p.y-6.2)/8.3,0.0,1.0);
-  float heightEnv=smoothstep(0.0,0.22,hNorm)*smoothstep(1.0,0.35,hNorm);
-  vec3 q=p*0.095+vec3(uTime*0.035,0.0,-uTime*0.02);
-  float f=0.55*noise3(q)+0.30*noise3(q*2.15)+0.15*noise3(q*4.4);
-  float dens=max(0.0,f*heightEnv-0.31)*0.72;
-
-  if(dens>0.005){
-   // Light-march single tap toward Moon for glowing silver cloud rims
-   float lSample=noise3((p+MOON_DIR*1.8)*0.095+vec3(uTime*0.035,0.0,-uTime*0.02));
-   float lightTrans=exp(-max(0.0,lSample-0.28)*2.4);
-   float hg=0.35+0.65*pow(max(dot(rd,MOON_DIR),0.0),5.0);
-   vec3 cloudLit=mix(vec3(0.06,0.09,0.16),vec3(0.78,0.88,1.08)*hg,lightTrans);
-   float stepAlpha=1.0-exp(-dens*dt*0.32);
-   sumCol+=trans*cloudLit*stepAlpha;
-   trans*=1.0-stepAlpha;
-  }
-  t+=dt;
- }
-
- return vec4(sumCol,clamp(1.0-trans,0.0,1.0));
-}
-
-vec3 shadeMountain(vec3 p,vec3 rd,float t){
- vec3 N=calcTerrainNormal(p,t);
- float nDotM=max(dot(N,MOON_DIR),0.0);
- float nDotSky=0.5+0.5*N.y;
- float shadow=calcSoftShadow(p+N*0.08,MOON_DIR,0.35,28.0);
-
- // Multi-scale geological strata & snow noise
- float detail=noise3(p*1.15);
- float micro=noise3(p*4.8);
- float strata=0.5+0.5*sin(p.y*3.2+detail*2.8);
-
- vec3 obsidian=mix(vec3(0.038,0.044,0.062),vec3(0.095,0.11,0.145),strata*0.65+micro*0.35);
- float snowThreshold=N.y+detail*0.18-smoothstep(1.2,0.0,p.y)*0.22;
- float snowMask=smoothstep(0.46,0.68,snowThreshold)*smoothstep(0.15,0.95,p.y);
- vec3 snowCol=mix(vec3(0.58,0.72,0.88),vec3(0.92,0.96,1.04),micro*0.4+0.6);
-
- vec3 albedo=mix(obsidian,snowCol,snowMask);
-
- // Moonlight key + cool sky bounce + subtle Fresnel snow sparkle
- vec3 direct=vec3(0.95,1.04,1.24)*nDotM*shadow*1.45;
- vec3 ambient=vec3(0.10,0.16,0.28)*nDotSky*mix(0.65,1.0,nDotM*0.4+0.6);
- vec3 H=normalize(MOON_DIR-rd);
- float spec=pow(max(dot(N,H),0.0),mix(18.0,64.0,snowMask))*shadow*(0.15+0.65*snowMask);
- vec3 lit=albedo*(direct+ambient)+vec3(0.85,0.94,1.12)*spec;
-
- // Warm imperial alpine watch-fire beacons perched on the right mountain pass (HDR for UnrealBloom!)
- float flicker=0.88+0.12*sin(uTime*4.6+p.x);
- vec2 b1xz=vec2(6.4,-16.5);
- vec2 b2xz=vec2(9.8,-21.2);
- if(dot(p.xz-b1xz,p.xz-b1xz)<36.0){
-  vec3 beaconPos1=vec3(b1xz.x,terrainM(b1xz)+0.16,b1xz.y);
-  float dB1=length(p-beaconPos1);
-  lit+=vec3(3.2,1.45,0.42)*exp(-dB1*1.45)*flicker;
-  lit+=vec3(1.25,0.55,0.16)*albedo*exp(-dB1*0.48)*1.4;
- }
- if(dot(p.xz-b2xz,p.xz-b2xz)<36.0){
-  vec3 beaconPos2=vec3(b2xz.x,terrainM(b2xz)+0.16,b2xz.y);
-  float dB2=length(p-beaconPos2);
-  lit+=vec3(2.8,1.25,0.38)*exp(-dB2*1.35)*(1.05-0.1*sin(uTime*3.9));
-  lit+=vec3(1.15,0.50,0.14)*albedo*exp(-dB2*0.45)*1.4;
- }
-
- // Valley mist + aerial distance fog
- float valleyMist=exp(-max(0.0,p.y)*0.34)*(1.0-exp(-t*0.028));
- float distFog=1.0-exp(-t*0.0155);
- float fogAmt=clamp(max(distFog,valleyMist*0.72),0.0,0.96);
- vec3 fogCol=mix(vec3(0.052,0.082,0.145),vec3(0.16,0.24,0.38),pow(max(dot(rd,MOON_DIR),0.0),4.0));
- return mix(lit,fogCol,fogAmt);
+float faceProtect(vec2 uv,vec2 center,vec2 radius){
+ vec2 d=(uv-center)/radius;
+ return 1.0-smoothstep(0.55,1.25,length(d));
 }
 
 void main(){
- vec2 ndc=(gl_FragCoord.xy*2.0-uResolution.xy)/uResolution.y;
+ // 1. Face-Protection Masks (GL UV: y=1.0 is top of artwork)
+ //    Upper-center Frost sovereign face: ~(0.57, 0.81)
+ //    Lower-right Crimson sovereign face: ~(0.82, 0.54)
+ float protect1=faceProtect(vUv,vec2(0.57,0.81),vec2(0.11,0.16));
+ float protect2=faceProtect(vUv,vec2(0.82,0.54),vec2(0.11,0.16));
+ float faceSafe=clamp(max(protect1,protect2),0.0,1.0);
 
- vec3 forward=normalize(uCamTarget-uCamPos);
- vec3 right=normalize(cross(forward,vec3(0.0,1.0,0.0)));
- vec3 up=cross(right,forward);
- float focal=1.0/tan(radians(uFov)*0.5);
- vec3 rd=normalize(forward*focal+right*ndc.x+up*ndc.y);
+ // 2. Steep Parallax Occlusion Mapping (12-step linear + 3-step binary search)
+ vec3 V=normalize(vViewLocal);
+ vec2 pDir=V.xy/max(0.45,abs(V.z));
+ // Reduce POM shift gently on delicate eyes/glasses so faces remain 100% tack-sharp
+ vec2 deltaUv=pDir*(uPomScale*(1.0-faceSafe*0.62))/12.0;
 
- float dither=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));
+ vec2 curUv=vUv;
+ float curLayer=1.0;
+ float layerStep=1.0/12.0;
+ float curDepth=texture2D(uDepthMap,clamp(curUv,0.002,0.998)).r;
 
- // Analytic water plane intersection at y = 0.0
- float tWater=(uCamPos.y>0.01&&rd.y<-0.001)?(-uCamPos.y/rd.y):-1.0;
-
- // Terrain raymarching
- float tMax=105.0;
- float t=0.45;
- int maxSteps=uQuality>1.5?88:(uQuality>0.5?64:42);
- bool hitTerrain=false;
- for(int i=0;i<88;i++){
-  if(i>=maxSteps||t>tMax)break;
-  vec3 p=uCamPos+rd*t;
-  float h=terrainM(p.xz);
-  float diff=p.y-h;
-  if(diff<0.0045*t){
-   hitTerrain=true;
-   break;
-  }
-  t+=max(0.08,diff*0.44);
+ for(int i=0;i<12;i++){
+  if(curDepth>=curLayer)break;
+  curUv-=deltaUv;
+  curDepth=texture2D(uDepthMap,clamp(curUv,0.002,0.998)).r;
+  curLayer-=layerStep;
  }
 
- vec3 col=vec3(0.0);
- float sceneDepth=tMax;
-
- if(hitTerrain&&(tWater<0.0||t<tWater)){
-  sceneDepth=t;
-  vec3 hitPos=uCamPos+rd*t;
-  col=shadeMountain(hitPos,rd,t);
- }else if(tWater>0.0&&tWater<tMax){
-  sceneDepth=tWater;
-  vec3 wp=uCamPos+rd*tWater;
-  vec3 wN=waterNormal(wp.xz,uTime);
-  vec3 refDir=normalize(reflect(rd,wN));
-  if(refDir.y<0.01)refDir.y=abs(refDir.y)+0.01;
-
-  // Reflected mountains in mirror fjord water!
-  float rt=0.5;
-  bool refHit=false;
-  int refSteps=uQuality>1.5?24:(uQuality>0.5?16:8);
-  for(int j=0;j<24;j++){
-   if(j>=refSteps||rt>68.0)break;
-   vec3 rp=wp+refDir*rt;
-   float rh=terrainM(rp.xz);
-   float rdif=rp.y-rh;
-   if(rdif<0.012*rt){
-    refHit=true;
-    break;
-   }
-   rt+=max(0.25,rdif*0.62);
-  }
-
-  float refMoon=0.0;
-  vec3 refl=renderSkyAndMoon(refDir,refMoon);
-  if(refHit){
-   refl=shadeMountain(wp+refDir*rt,refDir,tWater+rt);
+ // Binary refinement
+ vec2 stepUv=deltaUv*0.5;
+ float stepL=layerStep*0.5;
+ for(int j=0;j<3;j++){
+  curDepth=texture2D(uDepthMap,clamp(curUv,0.002,0.998)).r;
+  if(curDepth<curLayer){
+   curUv-=stepUv;
+   curLayer-=stepL;
   }else{
-   vec4 refClouds=renderVolumetricClouds(wp,refDir,dither,75.0);
-   refl=mix(refl,refClouds.rgb,refClouds.a*0.85);
+   curUv+=stepUv;
+   curLayer+=stepL;
   }
-
-  float fresnel=0.04+0.96*pow(clamp(1.0-max(dot(-rd,wN),0.0),0.0,1.0),4.5);
-  vec3 deepWater=vec3(0.014,0.028,0.056);
-  // Crisp HDR lunar shimmer path across water ripples (triggers UnrealBloom!)
-  float glitter=pow(max(dot(refDir,MOON_DIR),0.0),220.0)*2.8+pow(max(dot(refDir,MOON_DIR),0.0),28.0)*0.22;
-  vec3 waterCol=mix(deepWater,refl,clamp(fresnel*1.12,0.0,0.98))+vec3(0.95,1.08,1.32)*glitter;
-
-  // Frosted glacial shoreline foam where water meets submerged cliff rock
-  float shoreDepth=max(0.0,-terrainM(wp.xz));
-  float iceShore=smoothstep(0.55,0.04,shoreDepth)*0.42;
-  waterCol=mix(waterCol,vec3(0.45,0.58,0.75),iceShore);
-
-  float waterFog=1.0-exp(-tWater*0.016);
-  vec3 fogCol=mix(vec3(0.052,0.082,0.145),vec3(0.16,0.24,0.38),pow(max(dot(rd,MOON_DIR),0.0),4.0));
-  col=mix(waterCol,fogCol,clamp(waterFog,0.0,0.95));
- }else{
-  float moonMask=0.0;
-  col=renderSkyAndMoon(rd,moonMask);
-  vec4 clouds=renderVolumetricClouds(uCamPos,rd,dither,95.0);
-  // Clouds gracefully weave in front of atmospheric edge & moon limb
-  float cloudMix=clouds.a*(1.0-moonMask*0.42);
-  col=mix(col,clouds.rgb,cloudMix);
+  stepUv*=0.5;
+  stepL*=0.5;
  }
 
- // Atmospheric height haze for sky-horizon integration + subtle editorial scrim vignette
- float edgeX=vUv.x;
- float leftReadability=mix(mix(0.62,1.0,smoothstep(0.0,0.5,edgeX)),1.0,uInspect);
- float vignette=1.0-0.24*dot(vUv-0.5,vUv-0.5);
- float grain=(hash21(gl_FragCoord.xy+fract(uTime)*100.0)-0.5)*0.018;
- col=col*leftReadability*vignette+grain;
+ // 3. Subtle Hair & Crimson Ribbon Wind Micro-Motion (strictly zeroed over both faces!)
+ float hairZone=smoothstep(0.42,0.88,vDepth)*(1.0-faceSafe);
+ float windWave=sin(curUv.x*16.0-uTime*2.1+curUv.y*11.0)*0.0018
+               +cos(curUv.y*19.0+uTime*1.6)*0.0012;
+ vec2 sampleUv=clamp(curUv+vec2(windWave,windWave*0.5)*hairZone,0.0015,0.9985);
+
+ vec3 art=texture2D(uArtMap,sampleUv).rgb;
+ float dCenter=texture2D(uDepthMap,sampleUv).r;
+
+ // 4. Dynamic 3D Depth-Normal Rim Lighting & Specular Sheen
+ float eps=0.004;
+ float dR=texture2D(uDepthMap,clamp(sampleUv+vec2(eps,0.0),0.002,0.998)).r;
+ float dU=texture2D(uDepthMap,clamp(sampleUv+vec2(0.0,eps),0.002,0.998)).r;
+ vec3 N=normalize(vec3((dCenter-dR)*4.5,(dCenter-dU)*4.5,1.0));
+
+ vec3 lightDir=normalize(vec3(0.32+uPointer.x*0.25,0.55-uPointer.y*0.2,0.75));
+ float fresnel=pow(clamp(1.0-max(dot(N,V),0.0),0.0,1.0),3.2);
+ float rimMoon=fresnel*max(0.0,dot(N,lightDir))*smoothstep(0.35,0.92,dCenter)*(1.0-faceSafe*0.65);
+
+ // Apply living 3D lighting softly without washing out rich ink blacks
+ vec3 col=art+vec3(0.28,0.42,0.68)*rimMoon*0.28;
+
+ // 5. Living HDR FX Triggers (feed selectively into UnrealBloomPass > 0.82!)
+ // a) Crimson Clash Ribbons (lower-right scarlet energy trails)
+ float crimsonEnergy=smoothstep(0.18,0.45,art.r-max(art.g,art.b)*1.15)*smoothstep(0.25,0.75,art.r);
+ float crimsonFlow=0.82+0.32*sin(sampleUv.x*22.0+uTime*3.4-sampleUv.y*14.0);
+ col+=art*crimsonEnergy*crimsonFlow*0.42;
+
+ // b) Central Silver-Frost & Crimson Starburst Collision (~GL UV 0.70, 0.44)
+ float clashDist=length((sampleUv-vec2(0.70,0.44))*vec2(1.0,0.68));
+ float clashPulse=0.85+0.28*sin(uTime*3.1);
+ col+=vec3(1.1,0.72,0.78)*exp(-clashDist*15.0)*clashPulse*0.36;
+
+ // c) Pierced Moon Celestial Spire Core (~GL UV 0.77, 0.82)
+ float spireDist=length((sampleUv-vec2(0.77,0.82))*vec2(1.2,0.7));
+ float spirePulse=0.90+0.18*sin(uTime*1.8);
+ col+=vec3(0.95,0.90,0.72)*exp(-spireDist*14.0)*spirePulse*0.26;
+
+ // d) Golden Bell-Tower Lanterns & Viaduct Torchlight
+ float warmGold=smoothstep(0.25,0.62,art.r-art.b)*smoothstep(0.45,0.9,art.g)*step(sampleUv.y,0.52);
+ float torchFlicker=0.85+0.25*sin(uTime*5.2+sampleUv.x*40.0);
+ col+=vec3(0.85,0.52,0.18)*warmGold*torchFlicker*0.32;
+
+ // e) Cascading Waterfall Mist Shimmer (midground waterfalls: GL x ~0.58..0.85, y ~0.04..0.38)
+ float wfBox=smoothstep(0.45,0.58,sampleUv.x)*smoothstep(0.88,0.78,sampleUv.x)
+            *smoothstep(0.02,0.10,sampleUv.y)*smoothstep(0.42,0.28,sampleUv.y);
+ float coolFoam=smoothstep(0.55,0.92,(art.r+art.g+art.b)/3.0)*smoothstep(0.08,0.35,art.b-art.r*0.7);
+ float waterFlow=0.5+0.5*sin(sampleUv.y*58.0+uTime*5.5+sampleUv.x*18.0);
+ col+=vec3(0.42,0.62,0.82)*wfBox*coolFoam*waterFlow*0.22;
+
+ // Gentle editorial left dark breathing room when overlay title is visible
+ float leftScrim=mix(mix(0.76,1.0,smoothstep(0.0,0.42,vUv.x)),1.0,uInspect);
+ col*=leftScrim;
 
  gl_FragColor=vec4(max(col,vec3(0.0)),1.0);
 }
@@ -485,6 +361,9 @@ export default function ImperialHero3D({
   let composer:{render:()=>void;setSize:(w:number,h:number)=>void;setPixelRatio:(dpr:number)=>void;dispose:()=>void}|null=null;
   let renderTarget:THREE_NS.WebGLRenderTarget|null=null;
   let scene:THREE_NS.Scene|null=null;
+  let artTexture:THREE_NS.Texture|null=null;
+  let depthTex:THREE_NS.Texture|null=null;
+  let mistTex:THREE_NS.Texture|null=null;
 
   async function init(){
    const width=canvas.clientWidth||window.innerWidth||1440;
@@ -500,25 +379,38 @@ export default function ImperialHero3D({
     override:qualityOverride,
    });
 
+   // Load Three.js + Postprocessing + Iconic Moonfall Key Art in parallel
    const [
     THREE,
     {EffectComposer},
     {RenderPass},
     {UnrealBloomPass},
     {OutputPass},
+    heroImg,
    ]=await Promise.all([
     import('three'),
     import('three/examples/jsm/postprocessing/EffectComposer.js'),
     import('three/examples/jsm/postprocessing/RenderPass.js'),
     import('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
     import('three/examples/jsm/postprocessing/OutputPass.js'),
+    new Promise<HTMLImageElement>((resolve,reject)=>{
+     const im=new Image();
+     im.crossOrigin='anonymous';
+     im.onload=()=>resolve(im);
+     im.onerror=()=>reject(new Error('Failed to load Moonfall hero key art'));
+     im.src='/art/moonfall-duel-209-6688.jpg';
+    }).catch(()=>null),
    ]);
    if(cancelled)return;
+   if(!heroImg){
+    onFallbackRef.current?.();
+    return;
+   }
 
    try{
     renderer=new THREE.WebGLRenderer({
      canvas,
-     antialias:false,
+     antialias:resolved.tier!=='low',
      alpha:false,
      powerPreference:'high-performance',
     });
@@ -531,63 +423,132 @@ export default function ImperialHero3D({
     }
    }
 
-   // Calibrate internal render DPR for real-time raymarch performance + postprocessing
-   const renderDpr=
-    resolved.tier==='high'
-     ?Math.min(resolved.dpr,1.25)
-     :resolved.tier==='medium'
-      ?Math.min(resolved.dpr,1.0)
-      :0.78;
-
-   renderer.setPixelRatio(renderDpr);
+   renderer.setPixelRatio(resolved.dpr);
    renderer.setSize(width,height,false);
    renderer.outputColorSpace=THREE.SRGBColorSpace;
    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-   renderer.toneMappingExposure=1.08;
+   renderer.toneMappingExposure=1.04;
 
    scene=new THREE.Scene();
-   const startPreset=HERO_CAMERA_PRESETS[presetRef.current];
-   const camera=new THREE.PerspectiveCamera(startPreset.fov,width/Math.max(1,height),0.2,260);
+   scene.background=new THREE.Color(0x060913);
 
-   // Full-screen Raymarched Fjord + Volumetric Clouds + Cratered Moon + Mirror Water
-   const qualityVal=resolved.tier==='high'?2.0:resolved.tier==='medium'?1.0:0.0;
-   const worldMat=new THREE.ShaderMaterial({
-    depthWrite:false,
-    depthTest:false,
+   const startPreset=HERO_CAMERA_PRESETS[presetRef.current];
+   const camera=new THREE.PerspectiveCamera(startPreset.fov,width/Math.max(1,height),0.2,120);
+
+   artTexture=new THREE.Texture(heroImg);
+   artTexture.colorSpace=THREE.SRGBColorSpace;
+   artTexture.minFilter=THREE.LinearFilter;
+   artTexture.magFilter=THREE.LinearFilter;
+   artTexture.wrapS=THREE.ClampToEdgeWrapping;
+   artTexture.wrapT=THREE.ClampToEdgeWrapping;
+   artTexture.needsUpdate=true;
+
+   const builtMaps=buildDepthAndMistMaps(THREE,heroImg);
+   depthTex=builtMaps.depthTex;
+   mistTex=builtMaps.mistTex;
+
+   // 1. Sculpted 3D Key-Art Relief Stage (19.2 x 10.8 = exact 16:9 Moonfall proportions)
+   const planeW=19.2;
+   const planeH=10.8;
+   const reliefGeom=new THREE.PlaneGeometry(
+    planeW,
+    planeH,
+    resolved.tier==='high'?128:resolved.tier==='medium'?88:56,
+    resolved.tier==='high'?72:resolved.tier==='medium'?50:32,
+   );
+   const reliefMat=new THREE.ShaderMaterial({
     uniforms:{
-     uTime:{value:2.4},
-     uResolution:{value:new THREE.Vector2(width*renderDpr,height*renderDpr)},
-     uCamPos:{value:new THREE.Vector3()},
-     uCamTarget:{value:new THREE.Vector3()},
-     uFov:{value:startPreset.fov},
-     uQuality:{value:qualityVal},
+     uArtMap:{value:artTexture},
+     uDepthMap:{value:depthTex},
+     uReliefScale:{value:2.05},
+     uPomScale:{value:0.036},
+     uTime:{value:2.2},
+     uPointer:{value:new THREE.Vector2(0,0)},
      uInspect:{value:inspectRef.current?1.0:0.0},
     },
-    vertexShader:WORLD_VERTEX_SHADER,
-    fragmentShader:WORLD_FRAGMENT_SHADER,
+    vertexShader:RELIEF_VERTEX_SHADER,
+    fragmentShader:RELIEF_FRAGMENT_SHADER,
    });
-   const worldQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),worldMat);
-   worldQuad.frustumCulled=false;
-   worldQuad.renderOrder=-1;
-   scene.add(worldQuad);
+   const reliefMesh=new THREE.Mesh(reliefGeom,reliefMat);
+   scene.add(reliefMesh);
 
-   // Depth-synced 3D GPU Blizzard Snow & Golden Ember Overlay
+   // 2. Foreground 3D Volumetric Moonlight God-Ray Shafts (real 3D space z=+1.6..+3.2)
+   const rayMat=new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:false,
+    blending:THREE.AdditiveBlending,
+    side:THREE.DoubleSide,
+    uniforms:{uTime:{value:2.2}},
+    vertexShader:`
+     varying vec2 vUv;
+     void main(){
+      vUv=uv;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+     }
+    `,
+    fragmentShader:`
+     varying vec2 vUv;
+     uniform float uTime;
+     void main(){
+      float across=pow(max(0.0,sin(vUv.x*3.14159265)),2.4);
+      float along=smoothstep(0.0,0.28,vUv.y)*smoothstep(1.0,0.20,vUv.y);
+      float shimmer=0.80+0.20*sin(vUv.x*12.0+uTime*0.55+vUv.y*4.0);
+      gl_FragColor=vec4(0.76,0.88,1.0,across*along*shimmer*0.095);
+     }
+    `,
+   });
+   const rayConfigs=[
+    {x:4.4,y:1.5,z:2.1,rz:-0.32,w:3.8,h:10.8},
+    {x:6.2,y:1.2,z:2.5,rz:-0.18,w:3.2,h:10.2},
+    {x:2.3,y:1.9,z:1.8,rz:-0.42,w:2.8,h:9.8},
+   ];
+   for(const rc of rayConfigs){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(rc.w,rc.h),rayMat);
+    m.position.set(rc.x,rc.y,rc.z);
+    m.rotation.z=rc.rz;
+    scene.add(m);
+   }
+
+   // 3. Drifting 3D Canyon Mist Sea floating across the waterfalls & lower cliff basin
+   const mistSprites:Array<{mesh:THREE_NS.Mesh;baseX:number;speed:number;phase:number}>=[];
+   const mistCount=resolved.tier==='high'?12:resolved.tier==='medium'?8:5;
+   for(let i=0;i<mistCount;i++){
+    const mMat=new THREE.MeshBasicMaterial({
+     map:mistTex,
+     color:i%3===0?0xb8cfe8:0x95adc9,
+     transparent:true,
+     opacity:0.16+seeded(4100+i)*0.14,
+     depthWrite:false,
+    });
+    const w=4.2+seeded(4150+i)*4.5;
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,w*0.42),mMat);
+    const bx=-2.5+seeded(4200+i)*9.8;
+    const by=-4.3+seeded(4250+i)*2.1;
+    const bz=1.35+seeded(4300+i)*1.4;
+    mesh.position.set(bx,by,bz);
+    scene.add(mesh);
+    mistSprites.push({mesh,baseX:bx,speed:0.14+seeded(4350+i)*0.16,phase:seeded(4400+i)*Math.PI*2});
+   }
+
+   // 4. Depth-Synced 3D GPU Snow, Clash Sparks & Crimson Embers floating in front of Key Art
    const pCount=resolved.particles;
-   const pPositions=new Float32Array(pCount*3);
+   const pPos=new Float32Array(pCount*3);
    const pPhase=new Float32Array(pCount);
    const pSize=new Float32Array(pCount);
    const pKind=new Float32Array(pCount);
    for(let i=0;i<pCount;i++){
-    pPositions[i*3]=(seeded(3000+i*5)-0.45)*34;
-    pPositions[i*3+1]=seeded(3000+i*5+1)*18-1;
-    pPositions[i*3+2]=(seeded(3000+i*5+2)-0.65)*32-4;
+    const roll=seeded(3500+i);
+    const isCrimson=roll>=0.76&&roll<0.91;
+    const isGold=roll>=0.91;
+    pPos[i*3]=isCrimson?(1.5+seeded(3000+i*5)*7.5):(seeded(3000+i*5)-0.48)*18.0;
+    pPos[i*3+1]=(seeded(3000+i*5+1)-0.5)*10.5;
+    pPos[i*3+2]=1.2+seeded(3000+i*5+2)*3.8;
     pPhase[i]=seeded(3000+i*5+3)*Math.PI*2;
-    pSize[i]=1.8+seeded(3000+i*5+4)*3.2;
-    pKind[i]=seeded(3500+i)<0.86?0:1;
+    pSize[i]=1.6+seeded(3000+i*5+4)*3.2;
+    pKind[i]=isCrimson?1.0:isGold?2.0:0.0;
    }
-
    const particleGeom=new THREE.BufferGeometry();
-   particleGeom.setAttribute('position',new THREE.BufferAttribute(pPositions,3));
+   particleGeom.setAttribute('position',new THREE.BufferAttribute(pPos,3));
    particleGeom.setAttribute('aPhase',new THREE.BufferAttribute(pPhase,1));
    particleGeom.setAttribute('aSize',new THREE.BufferAttribute(pSize,1));
    particleGeom.setAttribute('aKind',new THREE.BufferAttribute(pKind,1));
@@ -595,11 +556,10 @@ export default function ImperialHero3D({
    const particleMat=new THREE.ShaderMaterial({
     transparent:true,
     depthWrite:false,
-    depthTest:false,
     blending:THREE.AdditiveBlending,
     uniforms:{
-     uTime:{value:2.4},
-     uDpr:{value:renderDpr},
+     uTime:{value:2.2},
+     uDpr:{value:resolved.dpr},
     },
     vertexShader:`
      attribute float aPhase;
@@ -613,16 +573,23 @@ export default function ImperialHero3D({
       vKind=aKind;
       vec3 pos=position;
       if(aKind<0.5){
-       pos.y=mod(pos.y-uTime*(0.72+0.25*sin(aPhase))+10.0,18.0);
-       pos.x=mod(pos.x+uTime*0.48+sin(uTime*0.6+aPhase)*1.1+17.0,34.0)-15.0;
-       vAlpha=0.42;
+       // Swirling blizzard snow
+       pos.y=mod(pos.y-uTime*(0.42+0.18*sin(aPhase))+5.25,10.5)-5.25;
+       pos.x=mod(pos.x+uTime*0.32+sin(uTime*0.7+aPhase)*0.6+9.0,18.0)-9.0;
+       vAlpha=0.45;
+      }else if(aKind<1.5){
+       // Rising scarlet rift embers near crimson sovereign & clash core
+       pos.y=mod(pos.y+uTime*(0.48+0.16*cos(aPhase))+4.5,9.0)-4.5;
+       pos.x+=sin(uTime*1.6+aPhase)*0.55;
+       vAlpha=0.72+0.25*sin(uTime*3.4+aPhase);
       }else{
-       pos.y=mod(pos.y+uTime*(0.55+0.2*cos(aPhase))+4.0,16.0);
-       pos.x+=sin(uTime*1.3+aPhase)*1.1;
-       vAlpha=0.75+0.25*sin(uTime*3.2+aPhase);
+       // Golden sparks drifting around clash core
+       pos.x+=cos(uTime*1.8+aPhase)*0.65;
+       pos.y+=sin(uTime*1.5+aPhase)*0.5;
+       vAlpha=0.80+0.20*sin(uTime*4.0+aPhase);
       }
       vec4 mv=modelViewMatrix*vec4(pos,1.0);
-      gl_PointSize=clamp(aSize*uDpr*(18.0/max(3.5,-mv.z)),1.2,10.0);
+      gl_PointSize=clamp(aSize*uDpr*(11.0/max(2.5,-mv.z)),1.2,9.5);
       gl_Position=projectionMatrix*mv;
      }
     `,
@@ -631,37 +598,40 @@ export default function ImperialHero3D({
      varying float vAlpha;
      void main(){
       float d=length(gl_PointCoord-vec2(0.5))*2.0;
-      float disc=pow(smoothstep(1.0,0.0,d),2.0);
-      vec3 snowCol=vec3(0.84,0.92,1.0);
-      vec3 goldCol=vec3(1.4,0.85,0.42);
-      gl_FragColor=vec4(vKind<0.5?snowCol:goldCol,disc*vAlpha);
+      float disc=pow(smoothstep(1.0,0.0,d),1.9);
+      vec3 snow=vec3(0.84,0.92,1.0);
+      vec3 crimson=vec3(1.35,0.28,0.44);
+      vec3 gold=vec3(1.35,0.95,0.52);
+      vec3 col=vKind<0.5?snow:(vKind<1.5?crimson:gold);
+      gl_FragColor=vec4(col,disc*vAlpha);
      }
     `,
    });
    const particles=new THREE.Points(particleGeom,particleMat);
-   particles.frustumCulled=false;
-   particles.renderOrder=2;
    scene.add(particles);
 
-   // Studio Post-Processing Pipeline (HalfFloat HDR RenderTarget + UnrealBloomPass + OutputPass)
-   const rtW=Math.max(1,Math.floor(width*renderDpr));
-   const rtH=Math.max(1,Math.floor(height*renderDpr));
-   const supportsHalfFloat=renderer.capabilities.isWebGL2;
+   // 5. Studio Post-Processing Pipeline (HalfFloat HDR RenderTarget + UnrealBloomPass + OutputPass)
+   const rtW=Math.max(1,Math.floor(width*resolved.dpr));
+   const rtH=Math.max(1,Math.floor(height*resolved.dpr));
    renderTarget=new THREE.WebGLRenderTarget(rtW,rtH,{
-    type:supportsHalfFloat?THREE.HalfFloatType:THREE.UnsignedByteType,
+    type:renderer.capabilities.isWebGL2?THREE.HalfFloatType:THREE.UnsignedByteType,
     format:THREE.RGBAFormat,
    });
    const ec=new EffectComposer(renderer,renderTarget);
-   ec.setPixelRatio(renderDpr);
+   ec.setPixelRatio(resolved.dpr);
    ec.setSize(width,height);
    ec.addPass(new RenderPass(scene,camera));
-   const bloomStrength=resolved.tier==='low'?0.28:0.42;
-   const bloomPass=new UnrealBloomPass(new THREE.Vector2(width,height),bloomStrength,0.52,0.78);
+   const bloomPass=new UnrealBloomPass(
+    new THREE.Vector2(width,height),
+    resolved.tier==='low'?0.24:0.38,
+    0.50,
+    0.84,
+   );
    ec.addPass(bloomPass);
    ec.addPass(new OutputPass());
    composer=ec;
 
-   // Interactive Camera Controller
+   // Interactive Camera Controller (with cover-fit overscan clamping so edges never show!)
    let pointerNX=0;
    let pointerNY=0;
    let dragging=false;
@@ -709,10 +679,10 @@ export default function ImperialHero3D({
      const pts=[...activePointers.values()];
      const nextDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
      if(pinchDist>0){
-      const delta=(pinchDist-nextDist)*0.04;
+      const delta=(pinchDist-nextDist)*0.025;
       userOrbitRef.current.radiusOffset=Math.max(
-       -8,
-       Math.min(18,userOrbitRef.current.radiusOffset+delta),
+       -3.0,
+       Math.min(1.6,userOrbitRef.current.radiusOffset+delta),
       );
      }
      pinchDist=nextDist;
@@ -723,13 +693,14 @@ export default function ImperialHero3D({
     const dy=e.clientY-lastPointerY;
     lastPointerX=e.clientX;
     lastPointerY=e.clientY;
+    // Bounded smooth orbit keeps characters centered and plane edge-covered
     userOrbitRef.current.yawOffset=Math.max(
-     -1.25,
-     Math.min(1.25,userOrbitRef.current.yawOffset-dx*0.0045),
+     -0.22,
+     Math.min(0.22,userOrbitRef.current.yawOffset-dx*0.0028),
     );
     userOrbitRef.current.pitchOffset=Math.max(
-     -0.28,
-     Math.min(0.42,userOrbitRef.current.pitchOffset+dy*0.0036),
+     -0.14,
+     Math.min(0.14,userOrbitRef.current.pitchOffset+dy*0.0024),
     );
    };
 
@@ -743,8 +714,8 @@ export default function ImperialHero3D({
     if(!inspectRef.current)return;
     e.preventDefault();
     userOrbitRef.current.radiusOffset=Math.max(
-     -8,
-     Math.min(18,userOrbitRef.current.radiusOffset+e.deltaY*0.012),
+     -3.0,
+     Math.min(1.6,userOrbitRef.current.radiusOffset+e.deltaY*0.008),
     );
    };
 
@@ -774,7 +745,6 @@ export default function ImperialHero3D({
     const h=canvas.clientHeight||window.innerHeight||900;
     renderer.setSize(w,h,false);
     composer.setSize(w,h);
-    worldMat.uniforms.uResolution.value.set(w*renderDpr,h*renderDpr);
     camera.aspect=w/Math.max(1,h);
     camera.updateProjectionMatrix();
    };
@@ -784,7 +754,7 @@ export default function ImperialHero3D({
    }
    window.addEventListener('resize',syncSize,{passive:true});
 
-   let elapsed=2.4;
+   let elapsed=2.2;
    let lastTime=performance.now();
    let signalledReady=false;
    let hidden=document.hidden;
@@ -823,31 +793,49 @@ export default function ImperialHero3D({
     const activePreset=HERO_CAMERA_PRESETS[presetRef.current];
     const isPortrait=camera.aspect<0.85;
     const goalTarget=isPortrait?activePreset.mobileTarget:activePreset.target;
-    const goalRadiusBase=isPortrait?activePreset.mobileRadius:activePreset.radius;
+
+    // Cover-fit radius cap so even ultra-wide screens stay 100% inside the 19.2 x 10.8 canvas
+    const tanHalf=Math.tan((activePreset.fov*Math.PI)/360);
+    const maxCoverByW=(planeW*0.44)/(tanHalf*Math.max(0.45,camera.aspect));
+    const maxCoverByH=(planeH*0.45)/tanHalf;
+    const maxSafeRadius=Math.max(ORBIT_BOUNDS.minRadius,Math.min(12.6,maxCoverByW,maxCoverByH));
+
+    const goalRadiusBase=Math.min(
+     maxSafeRadius,
+     isPortrait?activePreset.mobileRadius:activePreset.radius,
+    );
 
     const parallaxYaw=inspectRef.current
      ?userOrbitRef.current.yawOffset
-     :(-pointerNX*0.095+Math.sin(elapsed*0.2)*0.02)*motionFactor;
+     :(-pointerNX*0.075+Math.sin(elapsed*0.24)*0.015)*motionFactor;
     const parallaxPitch=inspectRef.current
      ?userOrbitRef.current.pitchOffset
-     :(pointerNY*0.042+Math.cos(elapsed*0.16)*0.01)*motionFactor;
+     :(pointerNY*0.042+Math.cos(elapsed*0.19)*0.008)*motionFactor;
     const radiusDelta=inspectRef.current?userOrbitRef.current.radiusOffset:0;
 
-    const goalYaw=activePreset.yaw+parallaxYaw;
+    const goalYaw=Math.max(-0.24,Math.min(0.24,activePreset.yaw+parallaxYaw));
     const goalPitch=Math.max(
-     ORBIT_BOUNDS.minPitch,
-     Math.min(ORBIT_BOUNDS.maxPitch,activePreset.pitch+parallaxPitch),
+     Math.max(ORBIT_BOUNDS.minPitch,-0.15),
+     Math.min(Math.min(ORBIT_BOUNDS.maxPitch,0.15),activePreset.pitch+parallaxPitch),
     );
     const goalRadius=Math.max(
      ORBIT_BOUNDS.minRadius,
-     Math.min(ORBIT_BOUNDS.maxRadius,goalRadiusBase+radiusDelta),
+     Math.min(maxSafeRadius,goalRadiusBase+radiusDelta),
     );
+
+    // Clamp target within safe edge margins so orbiting/ultra-wide screens never expose plane borders
+    const visHalfH=goalRadius*tanHalf;
+    const visHalfW=visHalfH*camera.aspect;
+    const maxTx=Math.max(0,planeW*0.47-visHalfW);
+    const maxTy=Math.max(0,planeH*0.46-visHalfH);
+    const clampedTx=Math.max(-maxTx,Math.min(maxTx,goalTarget[0]));
+    const clampedTy=Math.max(-maxTy,Math.min(maxTy,goalTarget[1]));
 
     smoothCam.yaw+=(goalYaw-smoothCam.yaw)*damp;
     smoothCam.pitch+=(goalPitch-smoothCam.pitch)*damp;
     smoothCam.radius+=(goalRadius-smoothCam.radius)*damp;
-    smoothCam.tx+=(goalTarget[0]-smoothCam.tx)*damp;
-    smoothCam.ty+=(goalTarget[1]-smoothCam.ty)*damp;
+    smoothCam.tx+=(clampedTx-smoothCam.tx)*damp;
+    smoothCam.ty+=(clampedTy-smoothCam.ty)*damp;
     smoothCam.tz+=(goalTarget[2]-smoothCam.tz)*damp;
 
     if(Math.abs(camera.fov-activePreset.fov)>0.05){
@@ -861,16 +849,18 @@ export default function ImperialHero3D({
      smoothCam.pitch,
      smoothCam.radius,
     );
-    const safeCy=Math.max(0.85,cy);
-    camera.position.set(cx,safeCy,cz);
+    camera.position.set(cx,cy,cz);
     camera.lookAt(smoothCam.tx,smoothCam.ty,smoothCam.tz);
 
-    worldMat.uniforms.uTime.value=elapsed;
-    worldMat.uniforms.uCamPos.value.set(cx,safeCy,cz);
-    worldMat.uniforms.uCamTarget.value.set(smoothCam.tx,smoothCam.ty,smoothCam.tz);
-    worldMat.uniforms.uFov.value=camera.fov;
-    worldMat.uniforms.uInspect.value+=((inspectRef.current?1.0:0.0)-worldMat.uniforms.uInspect.value)*damp;
+    reliefMat.uniforms.uTime.value=elapsed;
+    reliefMat.uniforms.uPointer.value.set(pointerNX,pointerNY);
+    reliefMat.uniforms.uInspect.value+=((inspectRef.current?1.0:0.0)-reliefMat.uniforms.uInspect.value)*damp;
+    rayMat.uniforms.uTime.value=elapsed;
     particleMat.uniforms.uTime.value=elapsed;
+
+    for(const m of mistSprites){
+     m.mesh.position.x=m.baseX+Math.sin(elapsed*m.speed+m.phase)*0.85;
+    }
 
     composer.render();
 
@@ -905,6 +895,9 @@ export default function ImperialHero3D({
     });
     scene.clear();
    }
+   artTexture?.dispose();
+   depthTex?.dispose();
+   mistTex?.dispose();
    composer?.dispose?.();
    renderTarget?.dispose?.();
    renderer?.dispose();
