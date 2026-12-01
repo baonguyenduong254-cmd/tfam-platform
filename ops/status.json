@@ -31,6 +31,17 @@
     "objectCount": 2464,
     "mappedExternalPaths": 2379
   },
+  "rendering": {
+    "cssGlobalCountInRootLayout": 12,
+    "unifiedAmbientShader": "ImperialAmbientShader (WebGL atmospheric mist + vertex GPU particles on 1 context)",
+    "physicalCardEngine": "ImperialPhysicalCard (zero-rerender MotionValue 3D spring tilt + specular glare)",
+    "materialEmblems": [
+      "/art/emblems/imperial-seal.webp",
+      "/art/emblems/crown-medallion.webp",
+      "/art/emblems/guard-crest.webp",
+      "/art/emblems/vestigium-seal.webp"
+    ]
+  },
   "database": {
     "binding": "DB",
     "hosting": "cloudflare-d1",

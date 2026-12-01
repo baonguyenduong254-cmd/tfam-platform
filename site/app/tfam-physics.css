@@ -86,7 +86,7 @@
   mix-blend-mode: soft-light;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
   .tfam-phys-card:hover {
     box-shadow:
       0 22px 44px -18px rgba(4, 2, 10, 0.86),
@@ -203,7 +203,7 @@
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) and (any-pointer: coarse) {
   .tfam-phys-card::after,
   .tfam-phys-glare {
     display: none;

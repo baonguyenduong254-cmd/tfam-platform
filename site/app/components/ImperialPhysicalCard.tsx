@@ -58,20 +58,23 @@ export default function ImperialPhysicalCard<T extends ElementKind = 'div'>({
   const rotateY = useSpring(rawRy, IMPERIAL_SPRING);
 
   useEffect(() => {
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    const anyFine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+    const hoverCapable = matchMedia('(hover: hover)');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
-      canTiltRef.current = fine.matches && !reduce.matches;
+      canTiltRef.current = (anyFine.matches || hoverCapable.matches) && !reduce.matches;
       if (!canTiltRef.current) {
         rawRx.set(0);
         rawRy.set(0);
       }
     };
     sync();
-    fine.addEventListener?.('change', sync);
+    anyFine.addEventListener?.('change', sync);
+    hoverCapable.addEventListener?.('change', sync);
     reduce.addEventListener?.('change', sync);
     return () => {
-      fine.removeEventListener?.('change', sync);
+      anyFine.removeEventListener?.('change', sync);
+      hoverCapable.removeEventListener?.('change', sync);
       reduce.removeEventListener?.('change', sync);
     };
   }, [rawRx, rawRy]);
