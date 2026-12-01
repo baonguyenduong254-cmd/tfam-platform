@@ -26,8 +26,12 @@ export const metadata: Metadata = {
   title: "Through Frost and Myth | Atlas",
   description: "Explore the atlas, chronicles and characters of Through Frost and Myth.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 
