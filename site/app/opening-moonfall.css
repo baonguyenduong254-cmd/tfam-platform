@@ -1135,8 +1135,13 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .revolt-group h2{color:#d9b9f3}
   .faction-depth .faction-plaque-edge,.faction-depth .faction-plaque-back{display:none}
 }
 
-@media(max-width:380px){
-  .tfam-opening-210 .opening-secondary-actions{grid-template-columns:1fr}
+@media(max-width:440px){
+  body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-title{
+    padding-top:24svh;
+  }
+  .tfam-opening-210 .opening-secondary-actions{grid-template-columns:1fr;gap:8px}
+  .tfam-opening-210 .opening-plate-copy strong{font-size:12.5px;letter-spacing:.065em}
+  .tfam-opening-210 .opening-plate-copy small{font-size:11px}
 }
 
 @media(max-height:680px) and (min-width:761px){
