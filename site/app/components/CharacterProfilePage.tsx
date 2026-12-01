@@ -178,7 +178,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
      <a className="char-page-back" href="/#archive/castilian_empire/characters">
       <ArrowLeft size={16} aria-hidden="true"/><span>Character Register</span>
      </a>
-     <a className="char-page-home" href="/">
+     <a className="char-page-home" href="/" aria-label="Imperial Atlas">
       <Compass size={15} aria-hidden="true"/><span>Atlas</span>
      </a>
     </div>
@@ -298,7 +298,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       </span>
       <button type="button" aria-label={nextLabel} title={nextLabel} onClick={()=>stepCharacter(1)}><ChevronRight size={16}/></button>
      </div>}
-     <a className="char-page-home" href="/">
+     <a className="char-page-home" href="/" aria-label="Imperial Atlas">
       <Compass size={15} aria-hidden="true"/><span>Atlas</span>
      </a>
     </div>

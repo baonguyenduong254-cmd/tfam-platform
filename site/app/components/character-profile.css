@@ -788,9 +788,14 @@
 @media(max-width:640px){
   .char-page-faction,
   .char-page-divider{display:none}
-  .char-page-nav-inner{padding:8px 12px}
-  .char-page-back,
-  .char-page-home{padding:8px 10px;font-size:11px;letter-spacing:.06em}
+  .char-page-nav-inner{padding:8px 10px;gap:8px}
+  .char-page-nav-left,
+  .char-page-nav-right{gap:6px}
+  .char-page-back{padding:6px 9px;gap:5px;font-size:10px;letter-spacing:.04em}
+  .char-page-home{width:40px;padding:0;justify-content:center}
+  .char-page-home span{display:none}
+  .char-page-stepper button{width:30px}
+  .char-page-stepper-count{padding:0 7px;gap:4px;font-size:11px}
   .char-page-hero-inner{padding:16px 14px 28px}
   .char-page-figure-wrap{height:clamp(340px,52svh,440px)}
   .char-page-eval-deck{padding:16px 14px}
