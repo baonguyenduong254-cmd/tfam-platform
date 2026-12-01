@@ -50,7 +50,8 @@ export default function ImperialPhysicalCard<T extends ElementKind = 'div'>({
   const tag = (as || 'div') as ElementKind;
   const Comp = MOTION_ELEMENTS[tag] as typeof motion.div;
   const hostRef = useRef<HTMLElement | null>(null);
-  const canTiltRef = useRef(false);
+  const canTiltRef = useRef(true);
+  const tiltScaleRef = useRef(1);
 
   const rawRx = useMotionValue(0);
   const rawRy = useMotionValue(0);
@@ -58,22 +59,23 @@ export default function ImperialPhysicalCard<T extends ElementKind = 'div'>({
   const rotateY = useSpring(rawRy, IMPERIAL_SPRING);
 
   useEffect(() => {
-    const anyFine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+    const anyHover = matchMedia('(any-hover: hover)');
     const hoverCapable = matchMedia('(hover: hover)');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
-      canTiltRef.current = (anyFine.matches || hoverCapable.matches) && !reduce.matches;
+      canTiltRef.current = anyHover.matches || hoverCapable.matches;
+      tiltScaleRef.current = reduce.matches ? 0.55 : 1;
       if (!canTiltRef.current) {
         rawRx.set(0);
         rawRy.set(0);
       }
     };
     sync();
-    anyFine.addEventListener?.('change', sync);
+    anyHover.addEventListener?.('change', sync);
     hoverCapable.addEventListener?.('change', sync);
     reduce.addEventListener?.('change', sync);
     return () => {
-      anyFine.removeEventListener?.('change', sync);
+      anyHover.removeEventListener?.('change', sync);
       hoverCapable.removeEventListener?.('change', sync);
       reduce.removeEventListener?.('change', sync);
     };
@@ -95,7 +97,7 @@ export default function ImperialPhysicalCard<T extends ElementKind = 'div'>({
         e.clientY - rect.top,
         rect.width,
         rect.height,
-        maxTilt,
+        maxTilt * tiltScaleRef.current,
       );
       rawRx.set(pose.rotateX);
       rawRy.set(pose.rotateY);

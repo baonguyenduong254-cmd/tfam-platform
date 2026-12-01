@@ -35,19 +35,22 @@ test('resolveAmbientPalette returns bounded RGB values for every variant and fac
   assert.deepEqual(hexToRgbTriplet('bad-hex'), [0.051, 0.035, 0.078]);
 });
 
-test('resolveAmbientBudget enforces reduced-motion static cap, mobile caps, and desktop bounds', () => {
+test('resolveAmbientBudget enforces reduced-motion calm-motion cap, mobile caps, and desktop bounds', () => {
   const rm = resolveAmbientBudget({width: 1440, dpr: 2, reducedMotion: true});
-  assert.equal(rm.animate, false);
-  assert.equal(rm.particleCount, 160);
+  assert.equal(rm.animate, true);
+  assert.equal(rm.timeScale, 0.25);
+  assert.equal(rm.particleCount, 180);
   assert.equal(rm.maxDpr, 1);
 
   const mob = resolveAmbientBudget({width: 390, dpr: 3, reducedMotion: false});
   assert.equal(mob.animate, true);
+  assert.equal(mob.timeScale, 1);
   assert.equal(mob.particleCount, 220);
   assert.ok(mob.maxDpr <= 1.15);
 
   const desk = resolveAmbientBudget({width: 1440, dpr: 2, reducedMotion: false});
   assert.equal(desk.animate, true);
+  assert.equal(desk.timeScale, 1);
   assert.equal(desk.particleCount, 720);
   assert.ok(desk.maxDpr <= 1.25);
 

@@ -179,6 +179,21 @@
   --mat-glow: rgba(155, 212, 232, 0.44);
 }
 
+@media (min-width: 769px) {
+  body.tfam-editorial.tfam-royal main[data-tfam211] .site-section-nav > .site-end-emblem:first-of-type {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin-right: -10px;
+  }
+
+  body.tfam-editorial.tfam-royal main[data-tfam211] .site-section-nav > .site-section-brand {
+    margin-right: auto;
+  }
+}
+
 @keyframes tfam-material-breathe {
   0%, 100% {
     opacity: 0.38;

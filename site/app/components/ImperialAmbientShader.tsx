@@ -309,13 +309,14 @@ export default function ImperialAmbientShader({
       if (stopped || document.hidden || !visible) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
       lastTs = now;
-      elapsed += dt;
+      const speed = reduceQuery.matches ? 0.25 : budget.timeScale;
+      elapsed += dt * speed;
       // Exponential pointer smoothing on GPU uniform only (zero React state changes)
       const follow = 1 - Math.exp(-6.5 * dt);
       curPx += (targetPx - curPx) * follow;
       curPy += (targetPy - curPy) * follow;
       drawFrame();
-      if (!reduceQuery.matches && budget.animate) {
+      if (budget.animate) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -324,7 +325,7 @@ export default function ImperialAmbientShader({
       cancelAnimationFrame(rafId);
       rafId = 0;
       if (stopped || document.hidden || !visible) return;
-      if (reduceQuery.matches || !budget.animate) {
+      if (!budget.animate) {
         drawFrame();
         return;
       }
@@ -348,7 +349,7 @@ export default function ImperialAmbientShader({
         canvas.height = nextH;
         gl.viewport(0, 0, nextW, nextH);
       }
-      if (!visible || reduceQuery.matches || !b.animate) {
+      if (!visible || !b.animate) {
         drawFrame();
       }
     };

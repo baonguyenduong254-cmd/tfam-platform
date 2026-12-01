@@ -26,6 +26,7 @@ export type AmbientBudget = {
   maxDpr: number;
   particleCount: number;
   animate: boolean;
+  timeScale: number;
 };
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, Number.isFinite(n) ? n : 0));
@@ -141,7 +142,7 @@ export function resolveAmbientBudget({
   lowMemory?: boolean;
 }): AmbientBudget {
   if (reducedMotion) {
-    return {renderScale: 0.6, maxDpr: 1, particleCount: 160, animate: false};
+    return {renderScale: 0.6, maxDpr: 1, particleCount: 180, animate: true, timeScale: 0.25};
   }
   const safeDpr = Number.isFinite(dpr) && dpr > 0 ? dpr : 1;
   if (width <= 768) {
@@ -150,6 +151,7 @@ export function resolveAmbientBudget({
       maxDpr: Math.min(safeDpr, 1.15),
       particleCount: lowMemory ? 140 : 220,
       animate: true,
+      timeScale: 1,
     };
   }
   return {
@@ -157,5 +159,6 @@ export function resolveAmbientBudget({
     maxDpr: Math.min(safeDpr, 1.25),
     particleCount: lowMemory ? 380 : 720,
     animate: true,
+    timeScale: 1,
   };
 }
