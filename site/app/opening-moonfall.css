@@ -103,7 +103,7 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-toolbar{
 body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-wordmark{
   display:inline-flex;
   align-items:center;
-  gap:4px;
+  gap:10px;
   min-height:44px;
   font:500 clamp(17px,1.35vw,23px)/1.2 'Cormorant Garamond',Georgia,serif;
   letter-spacing:.025em;
@@ -219,8 +219,8 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions{
   display:grid;
   grid-template-columns:1fr;
   gap:12px;
-  width:min(430px,100%);
-  margin:4px 0 0;
+  width:min(484px,100%);
+  margin:6px 0 0;
 }
 
 .tfam-opening-210 .opening-secondary-actions{
@@ -229,54 +229,128 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions{
   gap:12px;
 }
 
-body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a{
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a.opening-plate{
   position:relative;
   display:flex!important;
   flex-direction:row!important;
   align-items:center!important;
   justify-content:flex-start!important;
   gap:12px!important;
-  min-height:52px!important;
+  min-height:60px!important;
   height:auto!important;
   width:100%;
   min-width:0;
   margin:0;
-  padding:14px 16px!important;
-  border:1px solid #cfb08377;
-  border-radius:1px;
-  background:#0e1320b8;
-  color:#f0e8d9;
+  padding:12px 15px!important;
+  border:1px solid rgba(223,194,143,.34);
+  border-radius:3px;
+  background:#0d0f1ad9;
+  color:#f6ebd8;
   overflow:hidden;
   text-decoration:none!important;
-  font:500 13px/1.3 'Cinzel',Georgia,serif;
-  letter-spacing:.075em;
-  transition:transform .22s cubic-bezier(.2,0,0,1),border-color .18s ease-out,background-color .18s ease-out,box-shadow .22s ease-out;
+  box-shadow:0 12px 28px -14px rgba(3,2,10,.88),inset 0 1px 0 rgba(246,223,177,.18);
+  transition:border-color .22s ease,background-color .22s ease,box-shadow .28s cubic-bezier(.22,1,.36,1);
 }
-.tfam-opening-210 .opening-actions a>span{flex:1;min-width:0}
 
-body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter{
-  min-height:58px!important;
-  padding:16px 20px!important;
-  background:linear-gradient(110deg,#772742eb,#491b31eb);
-  border-color:#d8b384;
-  font-size:14px;
-  letter-spacing:.09em;
+.tfam-opening-210 .opening-plate > :not(.opening-plate-bg):not(.tfam-phys-glare){
+  position:relative;
+  z-index:2;
+}
+
+.tfam-opening-210 .opening-plate-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-size:cover;
+  background-position:center;
+  opacity:.42;
+  transform:scale(1.01);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .35s ease;
+}
+
+.tfam-opening-210 .opening-plate-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(96deg,rgba(12,9,20,.92) 0%,rgba(13,10,22,.72) 56%,rgba(13,10,22,.46) 100%);
+}
+
+.tfam-opening-210 .opening-plate:hover .opening-plate-bg{
+  opacity:.68;
+  transform:scale(1.07);
+}
+
+.tfam-opening-210 .opening-plate-realms .opening-plate-bg{
+  background-image:url('/art/atlas-opening-201.webp');
+  background-position:65% 40%;
+}
+.tfam-opening-210 .opening-plate-chronicles .opening-plate-bg{
+  background-image:url('/art/arcs/arc-1.webp');
+  background-position:75% 32%;
+}
+.tfam-opening-210 .opening-plate-vestigium .opening-plate-bg{
+  background-image:url('/art/evelyne-monodica-moonfall-205.webp');
+  background-position:72% 28%;
+}
+
+.tfam-opening-210 .opening-plate-copy{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:1;
+  min-width:0;
+  text-align:left;
+}
+
+.tfam-opening-210 .opening-plate-copy strong{
+  font:600 13px/1.2 'Cinzel',Georgia,serif;
+  letter-spacing:.07em;
+  color:#f6ebd8;
   text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a:hover{
-  transform:translateY(-2px);
-  border-color:#ebd4ad;
-  background-color:#1c253bdb;
-  box-shadow:0 10px 28px #0709148c;
-}
-body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter:hover{
-  background:linear-gradient(110deg,#8d304ef5,#5a223df5);
+.tfam-opening-210 .opening-plate-copy small{
+  font:500 11px/1.25 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.06em;
+  color:#d9c9b4;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.tfam-opening-210 a:not(:disabled):active,.tfam-opening-210 button:not(:disabled):active{
-  transform:scale(.97)!important;
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter.opening-plate-realms{
+  min-height:68px!important;
+  padding:14px 18px!important;
+  background:linear-gradient(112deg,rgba(105,28,53,.90) 0%,rgba(52,16,33,.88) 100%);
+  border-color:rgba(229,191,132,.72);
+  --card-glow:rgba(229,145,164,.42);
 }
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-plate-realms .opening-plate-bg::after{
+  background:linear-gradient(96deg,rgba(66,14,32,.90) 0%,rgba(54,14,30,.64) 55%,rgba(28,10,22,.36) 100%);
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-plate-realms .opening-plate-copy strong{
+  font-size:14.5px;
+  letter-spacing:.09em;
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-plate-chronicles{
+  --card-glow:rgba(223,194,143,.34);
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-plate-vestigium{
+  --card-glow:rgba(165,126,228,.38);
+}
+
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a.opening-plate:hover{
+  border-color:#f2dab2;
+  background-color:#151828e6;
+}
+body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter.opening-plate-realms:hover{
+  background:linear-gradient(112deg,rgba(128,36,64,.94) 0%,rgba(68,21,44,.92) 100%);
+}
+
 body.tfam-editorial.tfam-royal .tfam-opening-210 :is(a,button):focus-visible{
   outline:2px solid #ffe8ba;
   outline-offset:4px;
@@ -931,18 +1005,17 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .revolt-group h2{color:#d9b9f3}
     gap:10px;
   }
   .tfam-opening-210 .opening-secondary-actions{gap:10px}
-  body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter{
-    min-height:50px!important;
-    padding:13px 16px!important;
-    font-size:13px;
+  body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions .opening-enter.opening-plate-realms{
+    min-height:58px!important;
+    padding:12px 14px!important;
   }
-  body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a{
-    min-height:48px!important;
-    padding:11px 12px!important;
-    font-size:12px!important;
-    letter-spacing:.05em!important;
-    gap:8px!important;
+  body.tfam-editorial.tfam-royal .tfam-opening-210 .opening-actions a.opening-plate{
+    min-height:52px!important;
+    padding:10px 11px!important;
+    gap:9px!important;
   }
+  .tfam-opening-210 .opening-plate-copy strong{font-size:11.5px;letter-spacing:.05em}
+  .tfam-opening-210 .opening-plate-copy small{font-size:10px}
 
   /* MOBILE #horizons STAGE & GALLERY */
   body.tfam-editorial.tfam-royal .tfam-opening-210 .faction-selection{
@@ -1073,7 +1146,6 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .revolt-group h2{color:#d9b9f3}
 
 @media(prefers-reduced-motion:reduce){
   .tfam-astral-v250 .astral-nebula-veil,
-  .tfam-opening-210 .opening-actions a,
   .tfam-opening-210 .horizon-stage,
   .tfam-opening-210 .horizon-stage-enter,
   .tfam-opening-210 .faction-card,

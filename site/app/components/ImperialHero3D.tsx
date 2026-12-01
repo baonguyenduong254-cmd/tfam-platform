@@ -346,7 +346,73 @@ export default function ImperialHero3D({
    });
    scene.add(new THREE.Mesh(reliefGeom,reliefMat));
 
-   // 2. Foreground 3D Volumetric Moonlight God-Ray Shafts
+   // 2. Volumetric Arcane Confrontation Rift (GLSL seam between Frost & Crimson Sovereigns)
+   const riftMat=new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:false,
+    blending:THREE.AdditiveBlending,
+    side:THREE.DoubleSide,
+    uniforms:{
+     uTime:{value:2.2},
+     uPointer:{value:new THREE.Vector2(0,0)},
+    },
+    vertexShader:`
+     varying vec2 vUv;
+     void main(){
+      vUv=uv;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+     }
+    `,
+    fragmentShader:`
+     varying vec2 vUv;
+     uniform float uTime;
+     uniform vec2 uPointer;
+
+     float hash(vec2 p){
+      return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);
+     }
+     float noise(vec2 p){
+      vec2 i=floor(p),f=fract(p);
+      vec2 u=f*f*(3.0-2.0*f);
+      return mix(
+       mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),
+       mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),
+       u.y
+      );
+     }
+     float fbm(vec2 p){
+      return noise(p)*0.65+noise(p*2.15+vec2(3.1,-1.7))*0.35;
+     }
+
+     void main(){
+      vec2 c=(vUv-0.5)*2.0;
+      float t=uTime;
+      vec2 shift=uPointer*0.08;
+      float wisp=fbm(vec2(vUv.x*4.4-t*0.42+shift.x,vUv.y*3.2+sin(vUv.x*6.2+t*0.55)*0.22+shift.y));
+      float ellipse=length(vec2(c.x*0.92,c.y*1.38));
+      float mask=smoothstep(1.0,0.06,ellipse);
+      float seam=exp(-abs(c.y+0.12*sin(c.x*3.4-t*0.75)+shift.y*0.6)*3.6);
+      float pulse=0.78+0.22*sin(ellipse*8.5-t*2.1+wisp*3.0);
+
+      // Upper side frost-cyan leakage vs lower crimson-ruby surge, brass resonance in core seam
+      float sideMix=smoothstep(-0.32,0.32,c.y+0.16*sin(c.x*2.6-t*0.4));
+      vec3 crimson=vec3(1.52,0.22,0.42);
+      vec3 frost=vec3(0.42,0.96,1.48);
+      vec3 brass=vec3(1.42,1.02,0.44);
+      vec3 forceCol=mix(crimson,frost,sideMix);
+      forceCol=mix(forceCol,brass,pow(seam,2.2)*0.48);
+
+      float energy=(seam*0.62+wisp*0.46)*mask*pulse;
+      gl_FragColor=vec4(forceCol*energy,clamp(energy*0.36,0.0,0.42));
+     }
+    `,
+   });
+   const riftMesh=new THREE.Mesh(new THREE.PlaneGeometry(8.8,3.6),riftMat);
+   riftMesh.position.set(3.25,-0.35,1.55);
+   riftMesh.rotation.z=-0.44;
+   scene.add(riftMesh);
+
+   // 3. Foreground 3D Volumetric Moonlight God-Ray Shafts
    const rayMat=new THREE.ShaderMaterial({
     transparent:true,
     depthWrite:false,
@@ -382,7 +448,7 @@ export default function ImperialHero3D({
     scene.add(m);
    }
 
-   // 3. Drifting 3D Canyon Mist floating across waterfalls & lower cliffs
+   // 4. Drifting 3D Canyon Mist floating across waterfalls & lower cliffs
    const mistSprites:Array<{mesh:THREE_NS.Mesh;baseX:number;speed:number;phase:number}>=[];
    const mistCount=resolved.tier==='high'?10:resolved.tier==='medium'?7:4;
    for(let i=0;i<mistCount;i++){
@@ -403,28 +469,44 @@ export default function ImperialHero3D({
     mistSprites.push({mesh,baseX:bx,speed:0.14+seeded(4350+i)*0.15,phase:seeded(4400+i)*Math.PI*2});
    }
 
-   // 4. Depth-Synced 3D GPU Snow, Clash Sparks & Crimson Embers floating in foreground space
+   // 5. Confrontation Magic-Leakage GPU Particle System (4 dual-force streams in 1 draw call)
    const pCount=resolved.particles;
    const pPos=new Float32Array(pCount*3);
    const pPhase=new Float32Array(pCount);
    const pSize=new Float32Array(pCount);
    const pKind=new Float32Array(pCount);
+   const pSpread=new Float32Array(pCount);
    for(let i=0;i<pCount;i++){
     const roll=seeded(3500+i);
-    const isCrimson=roll>=0.78&&roll<0.92;
-    const isGold=roll>=0.92;
-    pPos[i*3]=isCrimson?(1.5+seeded(3000+i*5)*7.5):(seeded(3000+i*5)-0.48)*18.0;
-    pPos[i*3+1]=(seeded(3000+i*5+1)-0.5)*10.5;
-    pPos[i*3+2]=1.1+seeded(3000+i*5+2)*3.6;
-    pPhase[i]=seeded(3000+i*5+3)*Math.PI*2;
-    pSize[i]=1.5+seeded(3000+i*5+4)*3.0;
-    pKind[i]=isCrimson?1.0:isGold?2.0:0.0;
+    // 0: Frost leakage from duel seam | 1: Crimson clash sparks | 2: Gilded embers drifting left | 3: Depth frost dust
+    const kind=roll<0.32?0.0:roll<0.64?1.0:roll<0.82?2.0:3.0;
+    const s0=seeded(3000+i*6);
+    const s1=seeded(3000+i*6+1);
+    const s2=seeded(3000+i*6+2);
+    if(kind===0.0||kind===1.0){
+     pPos[i*3]=1.0+s0*4.6;
+     pPos[i*3+1]=-1.4+s1*3.2;
+     pPos[i*3+2]=1.4+s2*2.6;
+    }else if(kind===2.0){
+     pPos[i*3]=-7.5+s0*13.5;
+     pPos[i*3+1]=-4.2+s1*8.4;
+     pPos[i*3+2]=1.6+s2*2.8;
+    }else{
+     pPos[i*3]=(s0-0.48)*18.0;
+     pPos[i*3+1]=(s1-0.5)*10.5;
+     pPos[i*3+2]=1.1+s2*3.5;
+    }
+    pPhase[i]=seeded(3000+i*6+3)*Math.PI*2;
+    pSize[i]=(kind===3.0?1.3:1.8)+seeded(3000+i*6+4)*3.2;
+    pKind[i]=kind;
+    pSpread[i]=0.35+seeded(3000+i*6+5)*0.95;
    }
    const particleGeom=new THREE.BufferGeometry();
    particleGeom.setAttribute('position',new THREE.BufferAttribute(pPos,3));
    particleGeom.setAttribute('aPhase',new THREE.BufferAttribute(pPhase,1));
    particleGeom.setAttribute('aSize',new THREE.BufferAttribute(pSize,1));
    particleGeom.setAttribute('aKind',new THREE.BufferAttribute(pKind,1));
+   particleGeom.setAttribute('aSpread',new THREE.BufferAttribute(pSpread,1));
 
    const particleMat=new THREE.ShaderMaterial({
     transparent:true,
@@ -433,33 +515,62 @@ export default function ImperialHero3D({
     uniforms:{
      uTime:{value:2.2},
      uDpr:{value:resolved.dpr},
+     uPointer:{value:new THREE.Vector2(0,0)},
     },
     vertexShader:`
      attribute float aPhase;
      attribute float aSize;
      attribute float aKind;
+     attribute float aSpread;
      uniform float uTime;
      uniform float uDpr;
+     uniform vec2 uPointer;
      varying float vKind;
      varying float vAlpha;
      void main(){
       vKind=aKind;
       vec3 pos=position;
+      float life=fract(uTime*(0.11+0.07*aSpread)+aPhase*0.15915);
+      float lifeFade=sin(life*3.14159265);
+
       if(aKind<0.5){
-       pos.y=mod(pos.y-uTime*(0.40+0.16*sin(aPhase))+5.25,10.5)-5.25;
-       pos.x=mod(pos.x+uTime*0.30+sin(uTime*0.7+aPhase)*0.55+9.0,18.0)-9.0;
-       vAlpha=0.42;
+       // Frost arcane leakage curling upward & leftward out of the duel seam
+       float dirX=-life*(2.6+aSpread*2.8)+sin(uTime*1.3+aPhase)*0.45;
+       float dirY=life*(1.8+aSpread*1.5)+cos(uTime*1.1+aPhase)*0.32;
+       pos.x+=dirX;
+       pos.y+=dirY;
+       pos.z+=sin(life*3.14159+aPhase)*0.65;
+       vAlpha=lifeFade*(0.52+0.34*sin(uTime*2.4+aPhase));
       }else if(aKind<1.5){
-       pos.y=mod(pos.y+uTime*(0.45+0.15*cos(aPhase))+4.5,9.0)-4.5;
-       pos.x+=sin(uTime*1.6+aPhase)*0.5;
-       vAlpha=0.72+0.24*sin(uTime*3.4+aPhase);
+       // Crimson clash sparks bursting outward & across chasm
+       float arcX=sin(aPhase)*(1.2+aSpread*3.2)*life-life*1.4;
+       float arcY=cos(aPhase*1.3)*(0.9+aSpread*2.2)*life+life*0.95;
+       pos.x+=arcX+sin(uTime*2.1+aPhase)*0.22;
+       pos.y+=arcY;
+       pos.z+=life*0.8;
+       vAlpha=lifeFade*(0.74+0.26*sin(uTime*4.2+aPhase));
+      }else if(aKind<2.5){
+       // Gilded magic embers drifting softly from clash zone toward the title & plates
+       pos.x=mod(pos.x-uTime*(0.42+0.18*aSpread)+9.0,18.0)-9.0;
+       pos.y+=sin(uTime*1.3+aPhase)*0.55+uTime*0.04;
+       pos.y=mod(pos.y+5.25,10.5)-5.25;
+       vAlpha=0.58+0.38*sin(uTime*3.2+aPhase);
       }else{
-       pos.x+=cos(uTime*1.8+aPhase)*0.6;
-       pos.y+=sin(uTime*1.5+aPhase)*0.45;
-       vAlpha=0.80+0.20*sin(uTime*4.0+aPhase);
+       // Foreground ambient frost dust
+       pos.y=mod(pos.y-uTime*(0.34+0.14*aSpread)+5.25,10.5)-5.25;
+       pos.x=mod(pos.x+uTime*0.24+sin(uTime*0.7+aPhase)*0.45+9.0,18.0)-9.0;
+       vAlpha=0.38;
       }
+
+      // GPU pointer swirl & delicate radial parting
+      vec2 worldPtr=uPointer*vec2(7.5,4.2);
+      vec2 delta=pos.xy-worldPtr;
+      float pDist=length(delta);
+      float push=(1.0-smoothstep(0.0,2.8,pDist))*0.65;
+      pos.xy+=normalize(delta+vec2(0.001))*push;
+
       vec4 mv=modelViewMatrix*vec4(pos,1.0);
-      gl_PointSize=clamp(aSize*uDpr*(10.5/max(2.5,-mv.z)),1.2,9.0);
+      gl_PointSize=clamp(aSize*uDpr*(10.8/max(2.5,-mv.z)),1.2,11.0);
       gl_Position=projectionMatrix*mv;
      }
     `,
@@ -467,13 +578,20 @@ export default function ImperialHero3D({
      varying float vKind;
      varying float vAlpha;
      void main(){
-      float d=length(gl_PointCoord-vec2(0.5))*2.0;
-      float disc=pow(smoothstep(1.0,0.0,d),1.9);
-      vec3 snow=vec3(0.84,0.92,1.0);
-      vec3 crimson=vec3(1.38,0.28,0.44);
-      vec3 gold=vec3(1.38,0.95,0.52);
-      vec3 col=vKind<0.5?snow:(vKind<1.5?crimson:gold);
-      gl_FragColor=vec4(col,disc*vAlpha);
+      vec2 p=gl_PointCoord-vec2(0.5);
+      float d=length(p)*2.0;
+      if(d>1.0)discard;
+      float disc=pow(smoothstep(1.0,0.0,d),1.85);
+      // Subtle 4-point arcane glint for sparks & gilded embers
+      float glint=(vKind>0.5&&vKind<2.5)
+       ? clamp(1.0-min(abs(p.x),abs(p.y))*10.0,0.0,1.0)*smoothstep(0.85,0.0,d)*0.65
+       : 0.0;
+      vec3 frost=vec3(0.72,1.24,1.55);
+      vec3 crimson=vec3(1.68,0.24,0.48);
+      vec3 gold=vec3(1.55,1.12,0.52);
+      vec3 dust=vec3(0.84,0.92,1.0);
+      vec3 col=vKind<0.5?frost:(vKind<1.5?crimson:(vKind<2.5?gold:dust));
+      gl_FragColor=vec4(col,(disc+glint)*vAlpha);
      }
     `,
    });
@@ -563,8 +681,10 @@ export default function ImperialHero3D({
     if(cancelled||hidden||!renderer||!composer||!scene)return;
     const dt=Math.min(0.05,Math.max(0.001,(now-lastTime)/1000));
     lastTime=now;
-    const motionFactor=resolved.motionScale;
-    elapsed+=dt*motionFactor;
+    // Calm-motion flow even under Windows OS reduced-motion preference (matches PR #97 calm-motion contract)
+    const animSpeed=resolved.motionScale>0?resolved.motionScale:0.45;
+    const camMotion=resolved.motionScale>0?resolved.motionScale:0.28;
+    elapsed+=dt*animSpeed;
 
     const damp=1-Math.exp(-5.0*dt);
     const isPortrait=camera.aspect<0.85;
@@ -580,8 +700,8 @@ export default function ImperialHero3D({
      isPortrait?basePreset.mobileRadius:basePreset.radius,
     );
 
-    const parallaxYaw=(-pointerNX*0.065+Math.sin(elapsed*0.24)*0.012)*motionFactor;
-    const parallaxPitch=(pointerNY*0.036+Math.cos(elapsed*0.19)*0.007)*motionFactor;
+    const parallaxYaw=(-pointerNX*0.065+Math.sin(elapsed*0.24)*0.012)*camMotion;
+    const parallaxPitch=(pointerNY*0.036+Math.cos(elapsed*0.19)*0.007)*camMotion;
 
     const goalYaw=Math.max(-0.18,Math.min(0.18,basePreset.yaw+parallaxYaw));
     const goalPitch=Math.max(-0.12,Math.min(0.12,basePreset.pitch+parallaxPitch));
@@ -610,8 +730,11 @@ export default function ImperialHero3D({
     camera.lookAt(smoothCam.tx,smoothCam.ty,smoothCam.tz);
 
     reliefMat.uniforms.uTime.value=elapsed;
+    riftMat.uniforms.uTime.value=elapsed;
+    riftMat.uniforms.uPointer.value.set(pointerNX,-pointerNY);
     rayMat.uniforms.uTime.value=elapsed;
     particleMat.uniforms.uTime.value=elapsed;
+    particleMat.uniforms.uPointer.value.set(pointerNX,-pointerNY);
 
     for(const m of mistSprites){
      m.mesh.position.x=m.baseX+Math.sin(elapsed*m.speed+m.phase)*0.85;

@@ -2,8 +2,10 @@
 import {carryArtwork} from '../../lib/motion/artwork-transition';
 import {AnimatePresence,MotionConfig,motion} from 'motion/react';
 import {startTransition,useCallback,useEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
-import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Compass,Gem,Lock,Trophy} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Lock,Trophy} from 'lucide-react';
 import OpeningLivingScene from './OpeningLivingScene';
+import ImperialMaterialIcon from './ImperialMaterialIcon';
+import ImperialPhysicalCard from './ImperialPhysicalCard';
 import MediaImage from './MediaImage';
 import {factionGroups,revoltSlots} from '../../lib/discovery';
 import {factionSelectionTagline} from '../../lib/faction-selection-taglines';
@@ -189,7 +191,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
   <div className="astral-nebula-veil" aria-hidden="true"/>
 
   <header className="opening-toolbar astral-toolbar">
-   <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}>Through Frost and Myth <sup aria-hidden="true">©</sup></a>
+   <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}><ImperialMaterialIcon kind="seal" size={26} interactive /><span>Through Frost and Myth <sup aria-hidden="true">©</sup></span></a>
    {choose&&<button type="button" className="opening-return-btn" onClick={()=>returnToPortal()}><ArrowLeft size={16} aria-hidden="true"/><span>Portal</span></button>}
   </header>
 
@@ -202,10 +204,23 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
     </div>
     <blockquote className="opening-quote">Who are you in a world buried beneath snow, where history itself has been bent from its true course?</blockquote>
     <div className="opening-actions">
-     <a className="opening-enter" href="/#horizons" onClick={horizons}><Compass size={19} aria-hidden="true"/><span>Enter the Realms</span><ArrowUpRight size={17} aria-hidden="true"/></a>
+     <ImperialPhysicalCard as="a" maxTilt={4} className="opening-enter opening-plate opening-plate-realms" href="/#horizons" onClick={horizons}>
+      <span className="opening-plate-bg" aria-hidden="true"/>
+      <ImperialMaterialIcon kind="crown" size={32} active interactive />
+      <span className="opening-plate-copy"><strong>Enter the Realms</strong><small>Atlas · Castilian Court · 1715–1716</small></span>
+      <ArrowUpRight size={17} aria-hidden="true"/>
+     </ImperialPhysicalCard>
      <div className="opening-secondary-actions">
-      <a className="opening-reader-button" href="/chronicles" onClick={e=>openDestination(e,'reader')}><BookOpen size={18} aria-hidden="true"/><span>The Chronicles</span></a>
-      <a className="opening-reader-button" href="/vestigium" onClick={e=>openDestination(e,'vestigium')}><Gem size={18} aria-hidden="true"/><span>Maison Vestigium</span></a>
+      <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-chronicles" href="/chronicles" onClick={e=>openDestination(e,'reader')}>
+       <span className="opening-plate-bg" aria-hidden="true"/>
+       <ImperialMaterialIcon kind="seal" size={28} interactive />
+       <span className="opening-plate-copy"><strong>The Chronicles</strong><small>40 Chapters · Arc I</small></span>
+      </ImperialPhysicalCard>
+      <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-vestigium" href="/vestigium" onClick={e=>openDestination(e,'vestigium')}>
+       <span className="opening-plate-bg" aria-hidden="true"/>
+       <ImperialMaterialIcon kind="vestigium" size={28} interactive />
+       <span className="opening-plate-copy"><strong>Maison Vestigium</strong><small>Sealed Relics · Vault</small></span>
+      </ImperialPhysicalCard>
      </div>
     </div>
    </motion.section>:<motion.section key="banners" className="faction-selection faction-depth astral-portal-grid" aria-labelledby="horizon-title" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
