@@ -944,5 +944,77 @@
         "warmth": 0.015
       }
     ]
+  },
+  "carrera_mendoza": {
+    "afterwork": [
+      {
+        "id": "carrera_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/carrera_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "anatasia_mendoza": {
+    "afterwork": [
+      {
+        "id": "anatasia_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/anatasia_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "luna_mendoza": {
+    "afterwork": [
+      {
+        "id": "luna_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/luna_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "mirana_mendoza": {
+    "afterwork": [
+      {
+        "id": "mirana_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/mirana_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "evana_mendoza": {
+    "afterwork": [
+      {
+        "id": "evana_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/evana_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
+  },
+  "vilezia_mendoza": {
+    "afterwork": [
+      {
+        "id": "vilezia_mendoza_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/vilezia_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
   }
 }
