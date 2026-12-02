@@ -1028,5 +1028,27 @@
         "warmth": 0
       }
     ]
+  },
+  "juliet_spencer": {
+    "office": [
+      {
+        "id": "juliet_spencer_office",
+        "label": "Collection 2026",
+        "src": "/wardrobe/juliet-v1/juliet-office.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "afterwork": [
+      {
+        "id": "juliet_spencer_afterwork",
+        "label": "Collection 2026",
+        "src": "/wardrobe/juliet-v1/juliet-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ]
   }
 }
