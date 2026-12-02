@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {characterHref,resolveCharacterId} from '../../lib/character-slug';
 import {isRemovedRosterCharacter} from '../../lib/character-portraits';
 
 /**
@@ -12,9 +13,9 @@ export default function CharacterLoungeRedirect(){
  useEffect(()=>{
   const url=new URL(location.href);
   const requested=url.searchParams.get('character');
-  const cleanId=requested&&!isRemovedRosterCharacter(requested)?requested:'evelyne_vesper';
+  const cleanId=requested&&!isRemovedRosterCharacter(requested)?resolveCharacterId(requested):'evelyne_vesper';
   const look=url.searchParams.get('look');
-  const next='/characters/'+encodeURIComponent(cleanId)+(look?'?look='+encodeURIComponent(look):'')+(url.hash||'');
+  const next=characterHref(cleanId)+(look?'?look='+encodeURIComponent(look):'')+(url.hash||'');
   setTargetHref(next);
   window.location.replace(next);
  },[]);

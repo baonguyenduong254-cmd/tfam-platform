@@ -37,38 +37,68 @@ test('Isabella Testarossa de Aragon bonds produce three distinct nameplate tiers
   assert.equal(spouse.tier, 'spouse');
   assert.equal(spouse.label, 'Imperial Consort · Spouse');
   assert.equal(kin.tier, 'bloodline');
-  assert.equal(kin.label, 'Bloodline · House Testarossa');
+  assert.equal(kin.label, 'Cousin · House Testarossa de Aragón');
   assert.equal(new Set([crown.tier, spouse.tier, kin.tier]).size, 3);
   assert.equal(resolveBondStyle('romeo_harkon', 'astrid', 'special').label, 'Bloodline · House Harkon');
 });
 
-test('all six canonical bond archetypes resolve symmetrically', () => {
-  assert.equal(
-    resolveBondStyle('leonardo_razen', 'lokoh', 'companion').tier,
-    'companion',
-  );
-  assert.equal(
-    resolveBondStyle('lokoh', 'leonardo_razen', 'companion').tier,
-    'companion',
-  );
-  assert.equal(
-    resolveBondStyle('evelyne_vesper', 'leonardo_razen', 'special').tier,
-    'special',
-  );
-  assert.equal(
-    resolveBondStyle('leonardo_razen', 'evelyne_vesper', 'special').tier,
-    'special',
-  );
-  assert.equal(
-    resolveBondStyle('edward_spencer', 'marco_stones', 'special').tier,
-    'vanguard',
-  );
-  assert.equal(
-    resolveBondStyle('edward_spencer', 'juliet_spencer', 'special').label,
-    'Bloodline · House Spencer',
-  );
-  assert.equal(
-    resolveBondStyle('scarlet', 'isabella_testarossa_de_aragon', 'special').tier,
-    'sovereign',
-  );
+test('all canonical bond archetypes resolve symmetrically including adopted, origin, and beloved tiers', () => {
+  assert.equal(resolveBondStyle('leonardo_razen', 'lokoh', 'companion').tier, 'companion');
+  assert.equal(resolveBondStyle('lokoh', 'leonardo_razen', 'companion').tier, 'companion');
+  assert.equal(resolveBondStyle('evelyne_vesper', 'leonardo_razen', 'special').tier, 'special');
+  assert.equal(resolveBondStyle('leonardo_razen', 'evelyne_vesper', 'special').tier, 'special');
+  assert.equal(resolveBondStyle('edward_spencer', 'marco_stones', 'special').tier, 'vanguard');
+  assert.equal(resolveBondStyle('edward_spencer', 'juliet_spencer', 'special').label, 'Bloodline · House Spencer');
+  assert.equal(resolveBondStyle('scarlet', 'isabella_testarossa_de_aragon', 'special').tier, 'sovereign');
+
+  assert.deepEqual(resolveBondStyle('testarossa_uno', 'teressa', 'special'), {
+    tier: 'origin',
+    label: 'Mother & Daughter · Speculum Origin',
+    badge: 'Origin',
+  });
+  assert.deepEqual(resolveBondStyle('teressa', 'testarossa_uno', 'special'), {
+    tier: 'origin',
+    label: 'Mother & Daughter · Speculum Origin',
+    badge: 'Origin',
+  });
+
+  for (const timId of ['england_ruins_representative', 'timothy_beaumont']) {
+    assert.deepEqual(resolveBondStyle('scarlet', timId, 'special'), {
+      tier: 'beloved',
+      label: 'Beloved · Healer & Gunner',
+      badge: 'Beloved',
+    });
+    assert.deepEqual(resolveBondStyle(timId, 'scarlet', 'special'), {
+      tier: 'beloved',
+      label: 'Beloved · Healer & Gunner',
+      badge: 'Beloved',
+    });
+  }
+
+  const mendozaSisters = [
+    'mirana_mendoza',
+    'carrera_mendoza',
+    'vilezia_mendoza',
+    'evana_mendoza',
+    'anatasia_mendoza',
+    'ilumina_mendoza',
+    'luna_mendoza',
+  ];
+  for (const sister of mendozaSisters) {
+    assert.deepEqual(resolveBondStyle(sister, 'teressa', 'special'), {
+      tier: 'adopted',
+      label: 'Adopted Sister · House Mendoza',
+      badge: 'Adopted',
+    });
+    assert.deepEqual(resolveBondStyle('teressa', sister, 'special'), {
+      tier: 'adopted',
+      label: 'Adopted Sister · House Mendoza',
+      badge: 'Adopted',
+    });
+  }
+  assert.deepEqual(resolveBondStyle('mirana_mendoza', 'carrera_mendoza', 'special'), {
+    tier: 'bloodline',
+    label: 'Bloodline · House Mendoza',
+    badge: 'Bloodline',
+  });
 });

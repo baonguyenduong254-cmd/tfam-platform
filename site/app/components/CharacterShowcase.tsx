@@ -4,16 +4,13 @@ import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
 import {characterArtwork} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
+import {characterHref,resolveCharacterId} from '../../lib/character-slug';
 import {courtGroup} from '../../lib/character-attributes';
 import {characterRating,RATING_AXES} from '../../lib/character-rating';
 import {assetUrl} from '../../lib/media/asset-url';
 import {playBrassClick} from '../../lib/tactile-sfx';
 import {AXIS_PALETTE} from './CharacterRadar';
 import CharacterRosterIcon, {rosterIconPath} from './CharacterRosterIcon';
-import ImperialAmbientShader from './ImperialAmbientShader';
-import ImperialMaterialIcon from './ImperialMaterialIcon';
-import ImperialPhysicalCard from './ImperialPhysicalCard';
-import '../archives-211.css';
 import './character-gamelike.css';
 
 type Row=Record<string,any>;
@@ -78,9 +75,9 @@ export default function CharacterShowcase({
  // Redirect legacy deep-link hashes (#archive/<faction>/characters/<id>) straight to /characters/<id>
  useEffect(()=>{
   const parts=location.hash.slice(1).split('/');
-  const requested=requestedCharacterId||(parts[0]==='archive'&&parts[2]==='characters'&&parts[3]?decodeURIComponent(parts[3]):'');
+  const requested=resolveCharacterId(requestedCharacterId||(parts[0]==='archive'&&parts[2]==='characters'&&parts[3]?decodeURIComponent(parts[3]):''));
   if(requested&&deduped.some(c=>c.id===requested)){
-   window.location.replace('/characters/'+encodeURIComponent(requested));
+   window.location.replace(characterHref(requested));
   }
  },[requestedCharacterId,deduped]);
 
@@ -93,8 +90,7 @@ export default function CharacterShowcase({
  const featuredTopAxis=featuredRating?featuredRating.topAxes[0]:'presence';
  const featuredPal=AXIS_PALETTE[featuredTopAxis];
 
- return <MotionConfig reducedMotion="user"><section className="roster-hall tfam-section-ambient" aria-labelledby="archive-title">
-  <ImperialAmbientShader variant="obsidian" />
+ return <MotionConfig reducedMotion="never"><section className="roster-hall" aria-labelledby="archive-title">
   {/* UNIFIED IMPERIAL ROSTER HERO HEADER */}
   <header className="roster-hero">
    <div className="roster-hero-aura" aria-hidden="true"/>
@@ -147,10 +143,8 @@ export default function CharacterShowcase({
 
   {/* FEATURED SOVEREIGN SPOTLIGHT + 4-COLUMN COLLECTOR HALL */}
   {visible.length>0?<>
-   {featuredCrown&&<ImperialPhysicalCard
-    as="a"
-    maxTilt={3.2}
-    href={'/characters/'+encodeURIComponent(featuredCrown.id)}
+   {featuredCrown&&<a
+    href={characterHref(featuredCrown.id)}
     className="roster-spotlight"
     style={{
      '--card-from':featuredPal.from,
@@ -166,14 +160,10 @@ export default function CharacterShowcase({
      <RosterCardArt character={featuredCrown} full eager/>
     </span>
     <span className="roster-spotlight-body">
-     <span className="roster-spotlight-kicker"><ImperialMaterialIcon kind="crown" size={24} active />{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
+     <span className="roster-spotlight-kicker"><Crown size={14} aria-hidden="true"/>{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
      <strong>{featuredCrown.name_en||featuredCrown.name||''}</strong>
      {featuredRating&&<span className="roster-spotlight-stats">
-      <span className="roster-spotlight-grade">
-       <img className="roster-spotlight-grade-frame" src={assetUrl('/art/emblems/grade-crest-frame.webp')} alt="" aria-hidden="true"/>
-       <em>{featuredRating.overallGrade}</em>
-       <small>{featuredRating.overallScore}</small>
-      </span>
+      <span className="roster-spotlight-grade"><em>{featuredRating.overallGrade}</em><small>{featuredRating.overallScore}</small></span>
       <span className="roster-spotlight-arch">
        <b>{featuredRating.archetype}</b>
        <small>{RATING_AXES.find(a=>a.key===featuredRating.topAxes[0])?.label} · {RATING_AXES.find(a=>a.key===featuredRating.topAxes[1])?.label}</small>
@@ -181,7 +171,7 @@ export default function CharacterShowcase({
      </span>}
      <span className="roster-spotlight-cta">Inspect Dossier <ArrowUpRight size={15} aria-hidden="true"/></span>
     </span>
-   </ImperialPhysicalCard>}
+   </a>}
 
    {gridCharacters.length>0&&<div className="roster-hall-grid">
     {gridCharacters.map((c,idx)=>{
@@ -191,11 +181,9 @@ export default function CharacterShowcase({
      const subtitle=role||(guardNum?'Royal Guard · '+guardNum:'Imperial Official');
      const rating=characterRating(c);
      const pal=AXIS_PALETTE[rating?rating.topAxes[0]:'statecraft'];
-     return <ImperialPhysicalCard
-      as="a"
-      maxTilt={6}
+     return <a
       key={c.id}
-      href={'/characters/'+encodeURIComponent(c.id)}
+      href={characterHref(c.id)}
       className={'roster-card'+(isCrown?' is-crown':'')}
       style={{
        '--card-from':pal.from,
@@ -209,7 +197,7 @@ export default function CharacterShowcase({
       <span className="roster-card-bg" aria-hidden="true"/>
       {rating&&<span className="roster-card-grade" aria-hidden="true">{rating.overallGrade}</span>}
       <span className="roster-card-mark" aria-hidden="true">
-       {isCrown?<ImperialMaterialIcon kind="crown" size={26} active />:guardNum?guardNum:''}
+       {isCrown?<Crown size={17}/>:guardNum?guardNum:''}
       </span>
       <span className="roster-card-media" aria-hidden="true">
        <RosterCardArt character={c} eager={idx<8}/>
@@ -220,7 +208,7 @@ export default function CharacterShowcase({
        <strong>{c.name_en||c.name||''}</strong>
       </span>
       <span className="roster-card-beam" aria-hidden="true"/>
-     </ImperialPhysicalCard>;
+     </a>;
     })}
    </div>}
   </>:<div className="roster-hall-empty">

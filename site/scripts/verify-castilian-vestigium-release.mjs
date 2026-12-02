@@ -19,7 +19,7 @@ async function verify() {
     assert.equal(response.status,200,path);
     if(path !== '/api/content') {await response.body?.cancel(); continue;}
     const {data} = await response.json();
-    assert.equal(data.castilianDossierRevision,6);
+    assert.equal(data.castilianDossierRevision,7);
     const present = data.characters.filter(character=>expected.has(character.id) && character.vestigiumIds?.length && character.specialBonds?.length);
     assert.equal(present.length,expected.size);
   }
@@ -41,7 +41,7 @@ const atlas = results[1].results[0];
 assert.ok(Number.isInteger(account.accounts));
 assert.ok(atlas,'Missing production Atlas row');
 if (after) {
-  assert.ok(atlas.dossier_revision >= 6);
+  assert.ok(atlas.dossier_revision >= 7);
   assert.equal(atlas.dossiers,expected.size);
   const before = JSON.parse(await readFile(baseline,'utf8'));
   assert.ok(atlas.revision >= before.atlas.revision);
