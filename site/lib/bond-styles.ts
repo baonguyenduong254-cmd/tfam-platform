@@ -38,10 +38,6 @@ const BLOODLINE_HOUSES: ReadonlyArray<{
     ]),
   },
   {
-    house: 'House Spencer',
-    members: new Set(['edward_spencer', 'juliet_spencer']),
-  },
-  {
     house: 'House Harkon',
     members: new Set([
       'romeo_harkon',
@@ -98,6 +94,14 @@ export function resolveBondStyle(
 ): BondStyle {
   const a = normalizeId(characterId);
   const b = normalizeId(targetId);
+
+  if (isPair(a, b, 'edward_spencer', 'juliet_spencer')) {
+    return {
+      tier: 'spouse',
+      label: 'Spouse · House Spencer',
+      badge: 'Spouse',
+    };
+  }
 
   if (rawKind === 'spouse') {
     return {
@@ -159,6 +163,14 @@ export function resolveBondStyle(
       tier: 'companion',
       label: 'Soulbound Companion',
       badge: 'Companion',
+    };
+  }
+
+  if (isPair(a, b, 'juliet_spencer', 'isabella_testarossa_de_aragon')) {
+    return {
+      tier: 'adopted',
+      label: 'Family · Household of Spencer',
+      badge: 'Household',
     };
   }
 

@@ -48,7 +48,26 @@ test('all canonical bond archetypes resolve symmetrically including adopted, ori
   assert.equal(resolveBondStyle('evelyne_vesper', 'leonardo_razen', 'special').tier, 'special');
   assert.equal(resolveBondStyle('leonardo_razen', 'evelyne_vesper', 'special').tier, 'special');
   assert.equal(resolveBondStyle('edward_spencer', 'marco_stones', 'special').tier, 'vanguard');
-  assert.equal(resolveBondStyle('edward_spencer', 'juliet_spencer', 'special').label, 'Bloodline · House Spencer');
+  assert.deepEqual(resolveBondStyle('edward_spencer', 'juliet_spencer', 'spouse'), {
+    tier: 'spouse',
+    label: 'Spouse · House Spencer',
+    badge: 'Spouse',
+  });
+  assert.deepEqual(resolveBondStyle('juliet_spencer', 'edward_spencer', 'special'), {
+    tier: 'spouse',
+    label: 'Spouse · House Spencer',
+    badge: 'Spouse',
+  });
+  assert.deepEqual(resolveBondStyle('juliet_spencer', 'isabella_testarossa_de_aragon', 'special'), {
+    tier: 'adopted',
+    label: 'Family · Household of Spencer',
+    badge: 'Household',
+  });
+  assert.deepEqual(resolveBondStyle('isabella_testarossa_de_aragon', 'juliet_spencer', 'special'), {
+    tier: 'adopted',
+    label: 'Family · Household of Spencer',
+    badge: 'Household',
+  });
   assert.equal(resolveBondStyle('scarlet', 'isabella_testarossa_de_aragon', 'special').tier, 'sovereign');
 
   assert.deepEqual(resolveBondStyle('testarossa_uno', 'teressa', 'special'), {
