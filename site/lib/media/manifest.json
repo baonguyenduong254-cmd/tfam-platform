@@ -8264,12 +8264,6 @@
       "sha256": "7e349077e603acfda18cb09b3ae631064f88454790dc7c670a45c144e4eb60d1",
       "etag": "7a917ae0a309e3bde7ca1b981e53dc4a"
     },
-    "/vestigium/art/armament-collection-1-05.webp": {
-      "key": "images/vestigium/full/armament-collection-1-05.webp",
-      "bytes": 21340,
-      "sha256": "26109042681fce37fb113faa73568c2012563eb471556389c243989a677f6674",
-      "etag": "b9f7f5aa7b58a3b81773ebb22a223ba6"
-    },
     "/vestigium/art/armament-collection-1-06.webp": {
       "key": "images/vestigium/full/armament-collection-1-06.webp",
       "bytes": 14208,
@@ -10963,12 +10957,6 @@
       "bytes": 3244,
       "sha256": "2fca166766f7377e465e39435d476818f95f98064ac10c9e0153a8f02819fdf5",
       "etag": "145dace0e0d3b705719b4b685c74031d"
-    },
-    "/vestigium/thumbs/armament-collection-1-05.webp": {
-      "key": "images/vestigium/thumbs/armament-collection-1-05.webp",
-      "bytes": 6444,
-      "sha256": "9dd08f37d0b882ea4b5c0346e8bd4d777f9fa07d0b0641bbeebe8ec2111e853f",
-      "etag": "82e149a7d982e369fa9845189e29365d"
     },
     "/vestigium/thumbs/armament-collection-1-06.webp": {
       "key": "images/vestigium/thumbs/armament-collection-1-06.webp",

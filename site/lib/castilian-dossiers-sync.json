@@ -34,6 +34,14 @@
       {
         "id": "martinez",
         "kind": "special"
+      },
+      {
+        "id": "scarlet",
+        "kind": "special"
+      },
+      {
+        "id": "evelyne_vesper",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -157,8 +165,7 @@
       },
       {
         "id": "teressa",
-        "kind": "special",
-        "chapter": "chapter_229"
+        "kind": "special"
       },
       {
         "id": "victoria_valdes",
@@ -203,6 +210,10 @@
       },
       {
         "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      },
+      {
+        "id": "lythienne_draevenne",
         "kind": "special"
       }
     ],
@@ -380,6 +391,10 @@
       {
         "id": "marco_stones",
         "kind": "special"
+      },
+      {
+        "id": "serene_saavedra",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -471,6 +486,10 @@
       },
       {
         "id": "lythienne_draevenne",
+        "kind": "special"
+      },
+      {
+        "id": "meredith_machiavelli",
         "kind": "special"
       }
     ],
@@ -757,6 +776,26 @@
         "kind": "special"
       },
       {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
         "id": "teressa",
         "kind": "special"
       }
@@ -849,6 +888,10 @@
       {
         "id": "fredo",
         "kind": "special"
+      },
+      {
+        "id": "edward_spencer",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -889,6 +932,26 @@
       },
       {
         "id": "mirana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
         "kind": "special"
       }
     ],
@@ -1021,6 +1084,30 @@
       {
         "id": "mirana_mendoza",
         "kind": "special"
+      },
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -1061,6 +1148,10 @@
       },
       {
         "id": "england_ruins_representative",
+        "kind": "special"
+      },
+      {
+        "id": "alvaro_morales",
         "kind": "special"
       }
     ],
@@ -1151,6 +1242,26 @@
       },
       {
         "id": "mirana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
         "kind": "special"
       }
     ],
@@ -1332,6 +1443,26 @@
       {
         "id": "mirana_mendoza",
         "kind": "special"
+      },
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "luna_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "teressa",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -1371,11 +1502,27 @@
         "kind": "special"
       },
       {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
         "id": "mirana_mendoza",
         "kind": "special"
       },
       {
-        "id": "anatasia_mendoza",
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
         "kind": "special"
       }
     ],
@@ -1507,8 +1654,7 @@
     "specialBonds": [
       {
         "id": "testarossa_uno",
-        "kind": "special",
-        "chapter": "chapter_229"
+        "kind": "special"
       },
       {
         "id": "luna_mendoza",
@@ -1516,6 +1662,26 @@
       },
       {
         "id": "mirana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "carrera_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "vilezia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "evana_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "anatasia_mendoza",
+        "kind": "special"
+      },
+      {
+        "id": "ilumina_mendoza",
         "kind": "special"
       }
     ],
@@ -1594,6 +1760,10 @@
       },
       {
         "id": "edward_spencer",
+        "kind": "special"
+      },
+      {
+        "id": "barbossa",
         "kind": "special"
       }
     ],

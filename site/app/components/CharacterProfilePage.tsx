@@ -11,6 +11,7 @@ import {
  Crown,
  Gem,
  Heart,
+ Shield,
  Shirt,
  Sparkles,
  Star,
@@ -20,10 +21,9 @@ import {
 import seed from '../../lib/seed.json';
 import {belongsToFaction} from '../../lib/castilian-presentation';
 import {resolveBondStyle,type BondTier} from '../../lib/bond-styles';
+import {characterHref,characterSlug,resolveCharacterId} from '../../lib/character-slug';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
-import {courtGroup} from '../../lib/character-attributes';
-import {resolveArchetypeTheme,type ArchetypeCourtGroup} from '../../lib/character-archetype-theme';
 import {characterArtwork,characterCutout} from '../../lib/character-artwork';
 import {isRemovedRosterCharacter,withCharacterPortraits} from '../../lib/character-portraits';
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
@@ -37,8 +37,6 @@ import {getLooks,hasWardrobe} from '../../lib/wardrobe-looks';
 import CharacterRadar from './CharacterRadar';
 import {rosterIconPath} from './CharacterRosterIcon';
 import {useDiscovery} from './DiscoveryProgress';
-import ImperialArchetypePlate from './ImperialArchetypePlate';
-import ImperialMaterialIcon from './ImperialMaterialIcon';
 import './character-gamelike.css';
 import './character-profile.css';
 
@@ -63,7 +61,10 @@ const AXIS_AURA:Record<RatingAxisKey,string>={
 
 const BOND_TIER_ICON:Record<BondTier,typeof Crown>={
  spouse:Heart,
+ beloved:Heart,
+ origin:Sparkles,
  bloodline:Gem,
+ adopted:Users,
  sovereign:Crown,
  companion:Sparkles,
  vanguard:Swords,
@@ -88,6 +89,24 @@ function BondMotif({tier}:{tier:BondTier}){
     <path d="M90 18 Q106 38 90 58" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 3"/>
     <circle cx="164" cy="18" r="2" fill="currentColor"/>
     <circle cx="102" cy="58" r="1.6" fill="currentColor"/>
+   </svg>;
+  case 'beloved':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <path d="M114 52 C102 34 118 16 134 28 C150 16 166 34 154 52 C146 61 134 65 134 65 C134 65 122 61 114 52 Z" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M92 38 Q112 22 134 38 Q156 54 174 38" fill="none" stroke="currentColor" strokeWidth="0.85" strokeDasharray="2 3"/>
+    <circle cx="134" cy="28" r="2" fill="currentColor"/>
+   </svg>;
+  case 'origin':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <polygon points="136,10 156,38 136,66 116,38" fill="none" stroke="currentColor" strokeWidth="1.2"/>
+    <ellipse cx="136" cy="38" rx="28" ry="12" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 2"/>
+    <circle cx="136" cy="38" r="4" fill="none" stroke="currentColor" strokeWidth="1.1"/>
+   </svg>;
+  case 'adopted':
+   return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
+    <circle cx="136" cy="38" r="23" fill="none" stroke="currentColor" strokeWidth="1.15" strokeDasharray="4 2"/>
+    <path d="M116 38 Q136 16 156 38 Q136 60 116 38 Z" fill="none" stroke="currentColor" strokeWidth="1.1"/>
+    <circle cx="136" cy="38" r="2.2" fill="currentColor"/>
    </svg>;
   case 'bloodline':
    return <svg className="char-bond-motif" viewBox="0 0 180 76" aria-hidden="true">
@@ -131,7 +150,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const discovery=useDiscovery();
  const [records,setRecords]=useState<Row[]>(INITIAL_DATA.characters);
  const [factionMeta,setFactionMeta]=useState<Row|undefined>(()=>(INITIAL_DATA.factions||[]).find((f:Row)=>f.id==='castilian_empire'));
- const [characterId,setCharacterId]=useState<string>(initialId);
+ const [characterId,setCharacterId]=useState<string>(()=>resolveCharacterId(initialId));
  const [selectedSkin,setSelectedSkin]=useState<string>('uniform');
  const [variant,setVariant]=useState<string>('');
  const [failedSrc,setFailedSrc]=useState('');
@@ -155,8 +174,15 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  useEffect(()=>{
   const syncUrl=()=>{
    const match=location.pathname.match(/^\/characters\/([^/?#]+)/);
-   if(match?.[1])setCharacterId(decodeURIComponent(match[1]));
    const url=new URL(location.href);
+   if(match?.[1]){
+    const rawSlug=decodeURIComponent(match[1]);
+    const resolved=resolveCharacterId(rawSlug);
+    setCharacterId(resolved);
+    if(rawSlug!==characterSlug(resolved)){
+     history.replaceState(history.state,'',characterHref(resolved)+url.search+url.hash);
+    }
+   }
    const look=url.searchParams.get('look')||'';
    const hash=url.hash.slice(1);
    setVariant(look);
@@ -231,17 +257,18 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  },[safeCharacter]);
 
  const switchCharacter=useCallback((nextId:string)=>{
-  if(!nextId||nextId===characterId)return;
+  const resolved=resolveCharacterId(nextId);
+  if(!resolved||resolved===characterId)return;
   playBrassClick();
-  setCharacterId(nextId);
+  setCharacterId(resolved);
   setSelectedSkin('uniform');
   setVariant('');
   setFailedSrc('');
-  const nextPath='/characters/'+encodeURIComponent(nextId);
+  const nextPath=characterHref(resolved);
   if(location.pathname!==nextPath){
-   history.pushState({...history.state,tfamCharacter:nextId},'',nextPath);
+   history.pushState({...history.state,tfamCharacter:resolved},'',nextPath);
   }
-  try{sessionStorage.setItem('tfam-champion-selection',nextId);}catch{}
+  try{sessionStorage.setItem('tfam-champion-selection',resolved);}catch{}
   window.scrollTo({top:0,behavior:'instant'});
  },[characterId]);
 
@@ -275,10 +302,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const guardNum=safeCharacter.guard_number?String(safeCharacter.guard_number).padStart(2,'0'):'';
  const displayRole=role||(guardNum?'Royal Guard · '+guardNum:'The Court');
  const office=String(localText('office')||'');
- const rawGroup=courtGroup(safeCharacter);
- const group:ArchetypeCourtGroup=rawGroup==='crown'?'crown':rawGroup==='guard'?'guard':'official';
  const rating=characterRating(safeCharacter);
- const archEmblem=rating?resolveArchetypeTheme(rating,group).emblemKind:(group==='crown'?'crown':group==='guard'?'guard':'seal');
  const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:'rgba(226, 178, 108, 0.28)';
 
  const stageCutout=activeSkin.id==='uniform'&&!activeLook?characterCutout(safeCharacter,false,true):undefined;
@@ -431,14 +455,23 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     {/* RIGHT: DEDICATED IDENTITY BRIEF & ACTIONS */}
     <div className="char-page-intro-col">
      <div className="char-page-kicker-row">
-      <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<ImperialMaterialIcon kind="crown" size={20} active />}{displayRole}</span>
+      <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<Crown size={14} aria-hidden="true"/>}{displayRole}</span>
      </div>
 
      <h1>{name}</h1>
 
-     {office&&<p className="char-page-office"><ImperialMaterialIcon kind={archEmblem} size={22} active /><span>{office}</span></p>}
+     {office&&<p className="char-page-office"><Shield size={15} aria-hidden="true"/><span>{office}</span></p>}
 
-     {rating&&<ImperialArchetypePlate rating={rating} group={group} variant="hero" onClick={()=>scrollToBlock('evaluation')}/>}
+     {rating&&<div className="char-page-hero-rating">
+      <div className="char-page-grade-badge">
+       <strong>{rating.overallGrade}</strong>
+       <small>{rating.overallScore}</small>
+      </div>
+      <div className="char-page-archetype-meta">
+       <span>Imperial Archetype</span>
+       <b>{rating.archetype}</b>
+      </div>
+     </div>}
 
      {loreParagraphs[0]&&<p className="char-page-lead">{loreParagraphs[0]}</p>}
 
@@ -465,7 +498,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     <p>{activeSkin.scene} · Click any pillar to inspect editorial rationale.</p>
    </div>
    <div className="char-page-eval-deck">
-    <CharacterRadar key={safeCharacter.id} rating={rating} group={group}/>
+    <CharacterRadar key={safeCharacter.id} rating={rating}/>
    </div>
   </section>}
 
@@ -577,7 +610,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
        return <a
         key={link.id}
         className={`char-bond-nameplate is-bond-${style.tier}`}
-        href={'/characters/'+encodeURIComponent(link.person.id)}
+        href={characterHref(link.person.id)}
         onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(link.person.id);}}}
        >
         <span className="char-bond-aurora" aria-hidden="true"/>
@@ -652,7 +685,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       return <a
        key={peer.id}
        className="char-related-card"
-       href={'/characters/'+encodeURIComponent(peer.id)}
+       href={characterHref(peer.id)}
        onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(peer.id);}}}
       >
        <span className="char-related-thumb">
