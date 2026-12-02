@@ -7,7 +7,7 @@ import {restoreMissingGuardEntries} from './castilian-guard-register';
 
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 7;
+export const CASTILIAN_DOSSIER_REVISION = 8;
 
 export function upgradeCastilianDossiers<T extends {characters?: Character[]; castilianDossierRevision?: number}>(data: T): T {
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;

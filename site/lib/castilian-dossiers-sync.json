@@ -32,6 +32,10 @@
         "kind": "spouse"
       },
       {
+        "id": "juliet_spencer",
+        "kind": "special"
+      },
+      {
         "id": "martinez",
         "kind": "special"
       },
@@ -78,7 +82,7 @@
       },
       {
         "id": "juliet_spencer",
-        "kind": "special"
+        "kind": "spouse"
       },
       {
         "id": "marco_stones",
@@ -87,11 +91,22 @@
       {
         "id": "romeo_harkon",
         "kind": "special"
+      },
+      {
+        "id": "victoria_valdes",
+        "kind": "special"
+      },
+      {
+        "id": "england_ruins_representative",
+        "kind": "special"
+      },
+      {
+        "id": "barbossa",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
-      "armament-edward-academy-sabre",
-      "armament-gam-bao"
+      "armament-edward-academy-sabre"
     ]
   },
   "juliet_spencer": {
@@ -120,7 +135,7 @@
     "specialBonds": [
       {
         "id": "edward_spencer",
-        "kind": "special"
+        "kind": "spouse"
       },
       {
         "id": "isabella_testarossa_de_aragon",
@@ -491,6 +506,10 @@
       {
         "id": "meredith_machiavelli",
         "kind": "special"
+      },
+      {
+        "id": "serene_saavedra",
+        "kind": "special"
       }
     ],
     "vestigiumIds": [
@@ -536,7 +555,8 @@
       }
     ],
     "vestigiumIds": [
-      "armament-guard-009-bastion"
+      "armament-guard-009-bastion",
+      "armament-gam-bao"
     ]
   },
   "cassandra": {
@@ -1559,14 +1579,6 @@
     ],
     "specialBonds": [
       {
-        "id": "fredo",
-        "kind": "special"
-      },
-      {
-        "id": "martinez",
-        "kind": "special"
-      },
-      {
         "id": "raine",
         "kind": "special"
       },
@@ -1802,10 +1814,6 @@
       {
         "id": "leonardo_razen",
         "kind": "companion"
-      },
-      {
-        "id": "evelyne_vesper",
-        "kind": "special"
       }
     ],
     "vestigiumIds": [

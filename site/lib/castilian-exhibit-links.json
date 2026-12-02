@@ -23,17 +23,6 @@
       "rarity": 5,
       "category": "armament",
       "form_en": "Royal Academy sabre that unfolds into a straight sword with Celtic runes"
-    },
-    {
-      "id": "armament-gam-bao",
-      "name_vi": "Gầm Bão (Stormroar)",
-      "name_en": "Stormroar",
-      "href": "/vestigium#vestigium/armament/armament-gam-bao",
-      "image": "/vestigium/art/vestigium_arm_stormroar.webp",
-      "artwork": "/vestigium/art/vestigium_arm_stormroar.webp",
-      "rarity": 4,
-      "category": "armament",
-      "form_en": "Blackwood pistol with a rune-cut copper-alloy barrel"
     }
   ],
   "juliet_spencer": [
@@ -164,6 +153,17 @@
       "rarity": 5,
       "category": "complex",
       "form_en": "Gauntlet commanding nine descending spears and the three-barrel resonance of Timothy's Stormroar"
+    },
+    {
+      "id": "armament-gam-bao",
+      "name_vi": "Gầm Bão (Stormroar)",
+      "name_en": "Stormroar",
+      "href": "/vestigium#vestigium/armament/armament-gam-bao",
+      "image": "/vestigium/art/vestigium_arm_stormroar.webp",
+      "artwork": "/vestigium/art/vestigium_arm_stormroar.webp",
+      "rarity": 4,
+      "category": "armament",
+      "form_en": "Blackwood pistol with a rune-cut copper-alloy barrel"
     }
   ],
   "cassandra": [
