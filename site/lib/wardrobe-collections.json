@@ -967,6 +967,16 @@
         "bottom": 4,
         "warmth": 0
       }
+    ],
+    "beach": [
+      {
+        "id": "anatasia_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/anatasia_mendoza-beach.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "luna_mendoza": {
@@ -991,6 +1001,16 @@
         "bottom": 4,
         "warmth": 0
       }
+    ],
+    "beach": [
+      {
+        "id": "mirana_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/mirana_mendoza-beach.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "evana_mendoza": {
@@ -999,6 +1019,16 @@
         "id": "evana_mendoza_afterwork",
         "label": "Collection 2026",
         "src": "/wardrobe/mendoza-v2/evana_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "beach": [
+      {
+        "id": "evana_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/evana_mendoza-beach.webp",
         "size": 92,
         "bottom": 4,
         "warmth": 0
@@ -1015,6 +1045,16 @@
         "bottom": 4,
         "warmth": 0
       }
+    ],
+    "beach": [
+      {
+        "id": "vilezia_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/vilezia_mendoza-beach.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "ilumina_mendoza": {
@@ -1023,6 +1063,16 @@
         "id": "ilumina_mendoza_afterwork",
         "label": "Collection 2026",
         "src": "/wardrobe/mendoza-v2/ilumina_mendoza-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "beach": [
+      {
+        "id": "ilumina_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/ilumina_mendoza-beach.webp",
         "size": 92,
         "bottom": 4,
         "warmth": 0
