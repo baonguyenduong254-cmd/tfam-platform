@@ -1,5 +1,7 @@
 'use client';
 
+import './imperial-archetype-plate.css';
+
 import {ChevronRight,Compass,Crown,ScrollText,Shield,Sparkles,Swords} from 'lucide-react';
 import {useEffect,useRef,type CSSProperties} from 'react';
 import {

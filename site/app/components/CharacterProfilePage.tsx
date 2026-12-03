@@ -34,6 +34,8 @@ import {canRevealBond,canRevealExhibit,presentCharacter} from '../../lib/revelat
 import {playBrassClick,playVelvetChime} from '../../lib/tactile-sfx';
 import {vestigiumRarities} from '../../lib/vestigium';
 import {getLooks,hasWardrobe} from '../../lib/wardrobe-looks';
+import {courtGroup} from '../../lib/character-attributes';
+import ImperialArchetypePlate from './ImperialArchetypePlate';
 import CharacterRadar from './CharacterRadar';
 import {rosterIconPath} from './CharacterRosterIcon';
 import {useDiscovery} from './DiscoveryProgress';
@@ -302,6 +304,8 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const guardNum=safeCharacter.guard_number?String(safeCharacter.guard_number).padStart(2,'0'):'';
  const displayRole=role||(guardNum?'Royal Guard · '+guardNum:'The Court');
  const office=String(localText('office')||'');
+ const rawGroup=courtGroup(safeCharacter);
+ const archetypeGroup=rawGroup==='crown'||rawGroup==='guard'?rawGroup:'official';
  const rating=characterRating(safeCharacter);
  const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:'rgba(226, 178, 108, 0.28)';
 
@@ -462,16 +466,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
 
      {office&&<p className="char-page-office"><Shield size={15} aria-hidden="true"/><span>{office}</span></p>}
 
-     {rating&&<div className="char-page-hero-rating">
-      <div className="char-page-grade-badge">
-       <strong>{rating.overallGrade}</strong>
-       <small>{rating.overallScore}</small>
-      </div>
-      <div className="char-page-archetype-meta">
-       <span>Imperial Archetype</span>
-       <b>{rating.archetype}</b>
-      </div>
-     </div>}
+     {rating&&<ImperialArchetypePlate rating={rating} group={archetypeGroup} variant="hero" onClick={()=>scrollToBlock('evaluation')}/>}
 
      {loreParagraphs[0]&&<p className="char-page-lead">{loreParagraphs[0]}</p>}
 
@@ -498,7 +493,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
     <p>{activeSkin.scene} · Click any pillar to inspect editorial rationale.</p>
    </div>
    <div className="char-page-eval-deck">
-    <CharacterRadar key={safeCharacter.id} rating={rating}/>
+    <CharacterRadar key={safeCharacter.id} rating={rating} group={archetypeGroup}/>
    </div>
   </section>}
 
