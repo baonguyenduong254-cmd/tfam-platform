@@ -989,6 +989,16 @@
         "bottom": 4,
         "warmth": 0
       }
+    ],
+    "beach": [
+      {
+        "id": "luna_mendoza_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/mendoza-v2/luna_mendoza-beach.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
     ]
   },
   "mirana_mendoza": {
@@ -1095,6 +1105,16 @@
         "id": "juliet_spencer_afterwork",
         "label": "Collection 2026",
         "src": "/wardrobe/juliet-v1/juliet-afterwork.webp",
+        "size": 92,
+        "bottom": 4,
+        "warmth": 0
+      }
+    ],
+    "beach": [
+      {
+        "id": "juliet_spencer_beach",
+        "label": "Collection 2026",
+        "src": "/wardrobe/juliet-v1/juliet-beach.webp",
         "size": 92,
         "bottom": 4,
         "warmth": 0
