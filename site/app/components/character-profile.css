@@ -358,52 +358,6 @@
   color:#ecd9b8;
 }
 .char-page-office svg{color:var(--cp-gold);flex-shrink:0}
-.char-page-hero-rating{
-  display:inline-flex;
-  align-items:center;
-  gap:16px;
-  justify-self:start;
-  padding:10px 16px;
-  border:1px solid rgba(223,194,143,.34);
-  background:rgba(22,16,31,.88);
-}
-.char-page-grade-badge{
-  display:grid;
-  place-items:center;
-  width:52px;
-  height:52px;
-  border:1px solid rgba(246,223,177,.58);
-  background:radial-gradient(circle at 30% 25%,rgba(168,92,255,.32),rgba(13,9,20,.96));
-}
-.char-page-grade-badge strong{
-  font-family:Cinzel,Georgia,serif;
-  font-size:20px;
-  line-height:1;
-  color:var(--cp-gold-hi);
-}
-.char-page-grade-badge small{
-  font-family:system-ui,-apple-system,sans-serif;
-  font-size:10.5px;
-  color:var(--cp-subtle);
-  font-variant-numeric:tabular-nums;
-}
-.char-page-archetype-meta{
-  display:grid;
-  gap:2px;
-}
-.char-page-archetype-meta span{
-  font-family:system-ui,-apple-system,sans-serif;
-  font-size:10px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--cp-muted);
-}
-.char-page-archetype-meta b{
-  font-family:Cinzel,'Cormorant Garamond',Georgia,serif;
-  font-size:20px;
-  font-weight:500;
-  color:#fff3de;
-}
 .char-page-lead{
   max-width:62ch;
   font-size:18.5px;
