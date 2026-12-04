@@ -1,8 +1,9 @@
 {
   "lokoh": {
-    "source": "/portraits/castilian/royal33/lokoh.webp",
-    "full": "/artwork211/lokoh-cutout-v1.webp",
-    "thumbnail": "/artwork211/lokoh-cutout-v1-thumb.webp"
+    "source": "/portraits/castilian-dossiers-v1/lokoh-portrait.webp",
+    "full": "/portraits/castilian-dossiers-v1/lokoh-stage-alpha-v1.webp",
+    "thumbnail": "/portraits/castilian-dossiers-v1/lokoh-stage-alpha-v1.webp",
+    "stageOnly": true
   },
   "isabella_testarossa_de_aragon": {
     "source": "/portraits/castilian/isabella_testarossa_de_aragon.webp",
