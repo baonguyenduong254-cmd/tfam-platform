@@ -14,9 +14,11 @@ test('approved portrait source paths select full and thumbnail derivatives',()=>
  for(const [id,record] of Object.entries(cutouts)){
   for(const source of [record.source,record.source+'?version=34#portrait','https://example.test'+record.source]){
    const character={id,portrait_asset:source};
-   assert.equal(characterCutout(character),record.full);
-   assert.equal(characterArtwork(character),record.full);
-   assert.equal(characterArtwork(character,true),record.thumbnail);
+   assert.equal(characterCutout(character,false,true),record.full);
+   assert.equal(characterCutout(character,true,true),record.thumbnail);
+   assert.equal(characterCutout(character),record.stageOnly?undefined:record.full);
+   assert.equal(characterArtwork(character),record.stageOnly?source:record.full);
+   assert.equal(characterArtwork(character,true),record.stageOnly?source:record.thumbnail);
   }
  }
 });
