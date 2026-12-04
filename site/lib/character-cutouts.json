@@ -2,7 +2,7 @@
   "lokoh": {
     "source": "/portraits/castilian-dossiers-v1/lokoh-portrait.webp",
     "full": "/portraits/castilian-dossiers-v1/lokoh-stage-alpha-v1.webp",
-    "thumbnail": "/portraits/castilian-dossiers-v1/lokoh-stage-alpha-v1.webp",
+    "thumbnail": "/portraits/castilian-dossiers-v1/lokoh-stage-alpha-v1-thumb.webp",
     "stageOnly": true
   },
   "isabella_testarossa_de_aragon": {
@@ -33,7 +33,7 @@
   "juliet_spencer": {
     "source": "/portraits/castilian-dossiers-v1/juliet_spencer-portrait.webp",
     "full": "/portraits/castilian-dossiers-v1/juliet_spencer-stage-alpha-v1.webp",
-    "thumbnail": "/portraits/castilian-dossiers-v1/juliet_spencer-stage-alpha-v1.webp",
+    "thumbnail": "/portraits/castilian-dossiers-v1/juliet_spencer-stage-alpha-v1-thumb.webp",
     "stageOnly": true
   },
   "testarossa_uno": {
