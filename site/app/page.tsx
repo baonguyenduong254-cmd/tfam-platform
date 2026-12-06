@@ -1,5 +1,5 @@
 'use client';
-import {AnimatePresence,motion} from 'motion/react';
+import {AnimatePresence,motion,useReducedMotion} from 'motion/react';
 import {IMPERIAL_EASE} from './components/ImperialMotion';
 import {presentationPunctuation} from '../lib/presentation-punctuation';
 import {presentCharacter} from '../lib/revelation';
@@ -8,6 +8,8 @@ import FactionAtlas from './components/FactionAtlas';
 import {useDiscovery} from './components/DiscoveryProgress';
 import {preloadImages} from '../lib/media/preload';
 import SiteFooter from './components/SiteFooter';
+import TfamBrandLogo from './components/TfamBrandLogo';
+import {ChroniclesFolioIcon,RealmsStandardIcon,TrophyLaurelIcon,VestigiumGemIcon} from './components/TfamIcons';
 
 import './premium-hud.css';
 import './national-standards.css';
@@ -21,12 +23,12 @@ import FactionArrival from './components/FactionArrival';
 import './world-experience.css';
 import './cartography-desk.css';
 import './scroll-stability.css';
-const VestigiumCollection=dynamic(()=>import('./components/VestigiumCollection'),{ssr:false,loading:()=><div className="vest-loading" role="status"><p>Opening Maison Vestigium…</p></div>});
+const VestigiumCollection=dynamic(()=>import('./components/VestigiumCollection'),{ssr:false,loading:()=><div className="vest-loading" role="status"><span className="tfam-route-loading__pulse" aria-hidden="true"/><p>Opening Maison Vestigium…</p></div>});
 import {flushSync} from 'react-dom';
 import CharacterShowcase from './components/CharacterShowcase';
 import {belongsToFaction} from '../lib/castilian-presentation';
 import {useEffect,useState,useRef,useMemo} from 'react';
-import {Trophy,BookOpen,Map,Users,Settings,X,Save,Shield,Lock,Compass,Crown,Swords,ScrollText,PanelRightClose,PanelRightOpen,Maximize2,Minimize2,LocateFixed,Snowflake,Flag,Eye,Landmark,Sun,Flame,Star,ChevronLeft,ChevronRight,Gem} from 'lucide-react';
+import {Users,Settings,X,Save,ScrollText,Sun,Swords,Crown,Eye} from 'lucide-react';
 import rawSeed from '../lib/seed.json';
 import {withCharacterPortraits} from '../lib/character-portraits';
 const seed=withCharacterPortraits(rawSeed);
@@ -54,6 +56,7 @@ function Lore({text}:{text:string}){return <div className="lore">{presentationPu
 const traitIcons=[Sun,Swords,Crown,Eye];
 export default function Home({section:initialSection='faction'}:{section?:'faction'|'vestigium'|'reader'}){
 const router=useRouter();
+const reducedMotion=useReducedMotion();
 const discovery=useDiscovery();
 const [section,setSection]=useState(initialSection);
 const [factionThemeReady,setFactionThemeReady]=useState(false);
@@ -177,11 +180,11 @@ const factionContinuation=<nav className="faction-continuation" aria-label="Cont
   {nextFaction!==undefined&&<button type="button" onClick={()=>openAdjacentFaction(nextFaction)}><span>Next faction</span><strong>{localized(data.factions[nextFaction],'name')}</strong></button>}
  </div>
  <div className="faction-continuation-destinations" onClickCapture={roomNavigation}>
-  <a href="/chronicles"><BookOpen size={17} aria-hidden="true"/>The Chronicles</a>
-  <a href="/vestigium"><Gem size={17} aria-hidden="true"/>Maison Vestigium</a>
+  <a href="/chronicles"><ChroniclesFolioIcon size={22}/>The Chronicles</a>
+  <a href="/vestigium"><VestigiumGemIcon size={22}/>Maison Vestigium</a>
  </div>
 </nav>;
-if(section==='faction'&&!entryOpen&&!discovery.canExplore(f.id))return <main className="update201-page faction-locked">
+if(section==='faction'&&!entryOpen&&!discovery.canExplore(f.id))return <main className="update201-page faction-locked" data-tfam211="">
  <h1 id="locked-faction-title" tabIndex={-1}>{f.name_en}</h1>
  <p>{discovery.condition(f.id)}</p>
  <button type="button" onClick={reopenVoyage}>Choose a faction</button>
@@ -192,9 +195,9 @@ return <>{entryOpen&&<CinematicEntry contentSettled={contentSettled} data={data}
 
 <a className="world211-skip" href="#world211-content">Skip to content</a>
 {!entryOpen&&(tab==='map'||tab==='atlas'||tab==='archive')&&<FactionArrival faction={f} lang="en" compact={tab!=='map'} year={year} regions={regionCount} overview={tab==='map'?{characterCount:representatives.length}:undefined}/>}
-<div className="command-bar command-bar-with-tools" ref={atlasRef} tabIndex={-1}>{section==='faction'?<nav className="tfam-main-nav" aria-label="Explore the faction">{[{id:'map',label:'Overview'},{id:'atlas',label:'Atlas'},{id:'characters',label:'Characters'},{id:'military',label:'Military'},{id:'monuments',label:'Landmarks'}].map(n=>{const active=tab===n.id||(tab==='archive'&&archiveSection===n.id);return <button key={n.id} aria-current={active?'page':undefined} className={active?'active':''} onClick={()=>openDestination(n.id)}>{n.label}</button>;})}</nav>:<div className="section-room-label"/>}<div onClickCapture={roomNavigation} className="command-utilities" role="group" aria-label={'Account and settings'}>{section==='faction'?<button className="faction-selector-button" onClick={reopenVoyage} title={'Choose a faction'} aria-label={'Return to faction selection'}><Flag size={20}/></button>:<a className="faction-selector-button" href="/#voyage" title={'Choose a faction'} aria-label={'Return to faction selection'}><Flag size={20}/></a>}<a className="achievements-link" href="/achievements" aria-label="Reading achievements"><Trophy size={18}/><span>Achievements</span></a><AccountMenu lang="en"/><div className="site-tools" ref={toolsRef}><button ref={gearRef} className="gear-toggle" aria-label={'Website settings'} aria-expanded={toolsOpen} aria-controls="site-settings" onClick={()=>setToolsOpen(v=>!v)}><Settings size={22}/></button>{toolsOpen&&<section id="site-settings" className="site-tools-popover" aria-label={'Website settings'}><h2>{'Settings'}</h2><label className="setting-row">{'Mist and frost'}<input type="checkbox" checked={atmosphere} onChange={e=>setAtmosphere(e.target.checked)}/></label><label className="setting-row">{'Ambient soundtrack'}<input type="checkbox" checked={musicOn} onChange={e=>{const enabled=e.target.checked;setMusicOn(enabled);window.dispatchEvent(new CustomEvent('tfam-music-preference',{detail:{enabled}}));}}/></label>{section!=='reader'&&<label className="setting-font">{'Reading text size'} · {font}px<input type="range" min="16" max="28" value={font} onChange={e=>setFont(Number(e.target.value))}/></label>}<details className="map-source-notes"><summary>{'Map sources'}</summary><p>Natural Earth · {'Physical geography, fictional TFAM borders.'}</p><a href="/legal#atlas">{'Data sources and licences'}</a></details>{admin&&<><button className="tool-editor" onClick={()=>begin('story')}><BookOpen size={18}/>{'Edit story'}</button><button className="tool-editor" onClick={()=>{setToolsOpen(false);begin();}}><ScrollText size={18}/>{'Content editor'}</button></>}{admin&&<><small className="admin-identity">{admin.username}</small><button className="tool-editor" onClick={logout}>{'Sign out'}</button></>}</section>}</div></div></div>
+<div className="command-bar command-bar-with-tools" ref={atlasRef} tabIndex={-1}>{section==='faction'?<nav className="tfam-main-nav" aria-label="Explore the faction">{[{id:'map',label:'Overview'},{id:'atlas',label:'Atlas'},{id:'characters',label:'Characters'},{id:'military',label:'Military'},{id:'monuments',label:'Landmarks'}].map(n=>{const active=tab===n.id||(tab==='archive'&&archiveSection===n.id);return <button key={n.id} aria-current={active?'page':undefined} className={active?'active':''} onClick={()=>openDestination(n.id)}>{n.label}</button>;})}</nav>:<TfamBrandLogo variant="compact" href="/#map" className="tfam-brand--command-bar"/>}<div onClickCapture={roomNavigation} className="command-utilities" role="group" aria-label={'Account and settings'}>{section==='faction'?<button className="faction-selector-button" onClick={reopenVoyage} title={'Choose a faction'} aria-label={'Return to faction selection'}><RealmsStandardIcon size={24}/></button>:<a className="faction-selector-button" href="/#voyage" title={'Choose a faction'} aria-label={'Return to faction selection'}><RealmsStandardIcon size={24}/></a>}<a className="achievements-link" href="/achievements" aria-label="Reading achievements"><TrophyLaurelIcon size={22}/><span>Achievements</span></a><AccountMenu lang="en"/><div className="site-tools" ref={toolsRef}><button ref={gearRef} className="gear-toggle" aria-label={'Website settings'} aria-expanded={toolsOpen} aria-controls="site-settings" onClick={()=>setToolsOpen(v=>!v)}><Settings size={22}/></button>{toolsOpen&&<section id="site-settings" className="site-tools-popover" aria-label={'Website settings'}><h2>{'Settings'}</h2><label className="setting-row">{'Mist and frost'}<input type="checkbox" checked={atmosphere} onChange={e=>setAtmosphere(e.target.checked)}/></label><label className="setting-row">{'Ambient soundtrack'}<input type="checkbox" checked={musicOn} onChange={e=>{const enabled=e.target.checked;setMusicOn(enabled);window.dispatchEvent(new CustomEvent('tfam-music-preference',{detail:{enabled}}));}}/></label>{section!=='reader'&&<label className="setting-font">{'Reading text size'} · {font}px<input type="range" min="16" max="28" value={font} onChange={e=>setFont(Number(e.target.value))}/></label>}<details className="map-source-notes"><summary>{'Map sources'}</summary><p>Natural Earth · {'Physical geography, fictional TFAM borders.'}</p><a href="/legal#atlas">{'Data sources and licences'}</a></details>{admin&&<><button className="tool-editor" onClick={()=>begin('story')}><ChroniclesFolioIcon size={22}/>{'Edit story'}</button><button className="tool-editor" onClick={()=>{setToolsOpen(false);begin();}}><ScrollText size={18}/>{'Content editor'}</button></>}{admin&&<><small className="admin-identity">{admin.username}</small><button className="tool-editor" onClick={logout}>{'Sign out'}</button></>}</section>}</div></div></div>
 {error&&<div role="alert" className="error">{error}<button onClick={()=>setError('')} aria-label={'Close alert'}><X size={16}/></button></div>}
-<div id="world211-content" ref={contentRef} className="atlas-content" tabIndex={-1}><div ref={curtainRef} hidden className="atlas-curtain" aria-hidden="true"/><AnimatePresence mode="wait"><motion.div key={`${tab}:${tab==='archive'?archiveSection:''}:${f.id}`} className="tfam-tab-stage" initial={{opacity:0,y:24,scale:0.992}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-14,scale:0.995}} transition={{duration:0.36,ease:IMPERIAL_EASE}}><div hidden={tab!=='map'} className="atlas-view">{tab==='map'&&<FactionOverview faction={f} year={year} regions={regionCount} characters={representatives} units={units} onReturn={reopenVoyage} onCharacter={openCharacter} onUnit={openUnit} onDestination={openDestination} onMilitaryUnit={openMilitary} onLandmark={id=>{void navigate('#archive/'+f.id+'/monuments/'+id,()=>{setArchiveSection('monuments');setTab('archive');}).then(current=>{if(current)alignModule();});}}/>}</div>
+<div id="world211-content" ref={contentRef} className="atlas-content" tabIndex={-1}><div ref={curtainRef} hidden className="atlas-curtain" aria-hidden="true"/><AnimatePresence mode="wait"><motion.div key={`${tab}:${tab==='archive'?archiveSection:''}:${f.id}`} className="tfam-tab-stage" initial={reducedMotion?{opacity:0}:{opacity:0,y:24,scale:0.992}} animate={reducedMotion?{opacity:1}:{opacity:1,y:0,scale:1}} exit={reducedMotion?{opacity:0}:{opacity:0,y:-14,scale:0.995}} transition={{duration:reducedMotion?0.12:0.36,ease:IMPERIAL_EASE}}><div hidden={tab!=='map'} className="atlas-view">{tab==='map'&&<FactionOverview faction={f} year={year} regions={regionCount} characters={representatives} units={units} onReturn={reopenVoyage} onCharacter={openCharacter} onUnit={openUnit} onDestination={openDestination} onMilitaryUnit={openMilitary} onLandmark={id=>{void navigate('#archive/'+f.id+'/monuments/'+id,()=>{setArchiveSection('monuments');setTab('archive');}).then(current=>{if(current)alignModule();});}}/>}</div>
 {tab==='atlas'&&<FactionAtlas faction={f} factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} onFaction={id=>{const index=data.factions.findIndex((a:RecordData)=>a.id===id);if(index>=0)navigate('#atlas/'+encodeURIComponent(id)+'/'+year,()=>selectFaction(index,false));}} unlockCondition={id=>discovery.condition(id)} data={data} year={year} onYear={changeYear} onLandmark={id=>{void navigate('#archive/'+f.id+'/monuments/'+id,()=>{setArchiveSection('monuments');setTab('archive');}).then(current=>{if(current)alignModule();});}}/>}
 {tab==='archive'&&<section className={"archive-hub is-character-archive"} aria-labelledby="archive-title">
 {archiveSection==='monuments'&&<MonumentShowcase factionId={f.id} faction={f} factions={data.factions.filter((a:RecordData)=>discovery.canExplore(a.id))} onFaction={chooseArchiveFaction} lang="en" factionName={localized(f,'name')}/>}

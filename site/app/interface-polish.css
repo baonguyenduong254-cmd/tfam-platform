@@ -24,11 +24,9 @@ body.tfam-editorial.tfam-royal :is(button,a,summary,input,select,textarea):focus
 .enhanced-reader .reader-section-bar{flex-wrap:wrap}
 .reader-account-dialog{box-sizing:border-box;scrollbar-gutter:stable}
 @media(max-width:760px){
- body.tfam-editorial .site-section-nav{grid-template-columns:32px minmax(0,1fr) 32px;padding:10px 14px;gap:4px 8px}
- body.tfam-editorial .site-section-brand{font-size:20px;text-align:center;justify-content:center;max-width:none}
- body.tfam-editorial .site-section-nav>div{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:20px;justify-content:center}
+ body.tfam-editorial .site-section-nav{padding:10px 14px;gap:8px 12px}
+ body.tfam-editorial .site-section-nav>div{flex-wrap:wrap;gap:8px 16px;justify-content:center}
  body.tfam-editorial .site-section-nav>div>a{font-size:14px;min-height:44px;padding:4px 0}
- body.tfam-editorial .site-section-nav .site-end-emblem,body.tfam-editorial .site-section-nav .site-end-emblem svg{width:30px;height:36px}
  .reading-room-header{flex-wrap:wrap;gap:10px;padding-top:max(12px,env(safe-area-inset-top))}
  .reading-room-header>span{order:-1;width:100%;justify-content:center;text-align:center}
  .reading-room-header .reading-room-music{flex-basis:100%}

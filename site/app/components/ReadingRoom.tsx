@@ -1,9 +1,11 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {ArrowLeft,Compass,Snowflake,Trophy} from 'lucide-react';
+import {ArrowLeft} from 'lucide-react';
 import StoryLibrary from './StoryLibrary';
 import {AccountMenu} from './ReaderAccount';
 import SiteFooter from './SiteFooter';
+import TfamBrandLogo from './TfamBrandLogo';
+import {CompassAtlasIcon,TrophyLaurelIcon} from './TfamIcons';
 import '../reader-room.css';
 
 export default function ReadingRoom({initialChapter}:{initialChapter:string}){
@@ -22,19 +24,16 @@ export default function ReadingRoom({initialChapter}:{initialChapter:string}){
       <span>Chronicles</span>
      </a>
      <a className="rr266-world-link" href="/#map">
-      <Compass size={15} aria-hidden="true"/>
+      <CompassAtlasIcon size={20}/>
       <span>The World</span>
      </a>
     </div>
 
-    <a className="rr266-brand" href="/#map" aria-label="Through Frost and Myth home">
-     <Snowflake size={17} aria-hidden="true"/>
-     <span>Through Frost and Myth</span>
-    </a>
+    <TfamBrandLogo variant="compact" href="/#map" className="rr266-brand" />
 
     <div className="rr266-nav-right">
      <a className="rr266-ach-link" href="/achievements" aria-label="Reading achievements">
-      <Trophy size={16} aria-hidden="true"/>
+      <TrophyLaurelIcon size={20}/>
       <span>Achievements</span>
      </a>
      <AccountMenu lang={lang}/>

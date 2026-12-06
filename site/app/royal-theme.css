@@ -1,6 +1,6 @@
 /* Royal daylight. Shared surfaces inherit one selected faction across every room. */
-:root{--royal-paper:#f5efe4;--royal-surface:#fffaf0;--royal-wash:#e8d7c8;--royal-ink:#3c3430;--royal-accent:#8b3f3c;--royal-metal:#8c713f;--royal-rule:color-mix(in srgb,var(--royal-metal) 29%,transparent);--royal-muted:color-mix(in srgb,var(--royal-ink) 72%,var(--royal-paper))}
-html{background:var(--royal-paper);color-scheme:light}
+:root{--royal-paper:#0d0914;--royal-surface:#16101fed;--royal-wash:#20172bf0;--royal-ink:#f6ebd8;--royal-accent:#e591a4;--royal-metal:#dfc28f;--royal-rule:rgb(223 194 143 / 22%);--royal-muted:#c8bacd}
+html{background:var(--royal-paper);color:var(--royal-ink);color-scheme:dark}
 body.tfam-editorial.tfam-royal{--bg:var(--royal-paper);--panel:var(--royal-surface);--line:var(--royal-rule);--gold:var(--royal-metal);--ice:var(--royal-accent);--text:var(--royal-ink);--muted:var(--royal-muted);background:var(--royal-paper);color:var(--royal-ink)}
 body.tfam-editorial.tfam-royal :is(.site-section-nav,.command-bar.command-bar-with-tools){background:var(--royal-surface)!important;color:var(--royal-ink);border-bottom:1px solid var(--royal-rule);box-shadow:0 3px 18px #69574408}
 body.tfam-editorial.tfam-royal .campaign-app .command-bar :is(nav button,.section-room-label){color:var(--royal-muted)}
@@ -50,7 +50,7 @@ body.tfam-editorial.tfam-royal .faction-gallery{background:var(--royal-paper);co
 body.tfam-editorial.tfam-royal :is(.gallery-toolbar,.gallery-index,.gallery-body,.gallery-record,.gallery-year-picker){background:var(--royal-surface);color:var(--royal-ink);border-color:var(--royal-rule)}
 body.tfam-editorial.tfam-royal .gallery-record :is(h2,h3,p,strong,small,button,.gallery-card-copy){color:var(--royal-ink)}
 body.tfam-editorial.tfam-royal .gallery-index button{color:var(--royal-accent)}
-body.tfam-editorial.tfam-royal :is(.site-footer,.legal-page){background:var(--royal-paper);color:var(--royal-muted);border-color:var(--royal-rule)}
+body.tfam-editorial.tfam-royal .site-footer{background:var(--royal-paper);color:var(--royal-muted);border-color:var(--royal-rule)}
 /* Intro and voyage retain the original art, with a light pearl environment. */
 body.tfam-editorial.tfam-royal :is(.world-entry,.boot-splash){--paper:var(--royal-ink);--bronze:var(--royal-metal);background:var(--royal-paper);color:var(--royal-ink)}
 body.tfam-editorial.tfam-royal .world-entry :is(.title-scene,.seal-scene,.voyage-scene){background:radial-gradient(ellipse at 50% 40%,var(--royal-surface),var(--royal-paper))}
@@ -60,9 +60,6 @@ body.tfam-editorial.tfam-royal .world-entry .faction-flag-frame{box-shadow:0 1px
 body.tfam-editorial.tfam-royal .world-entry .entry-grain{opacity:.035}
 body.tfam-editorial.tfam-royal .entry-snow{opacity:.2}
 @media(max-width:680px){.organization-household>div{grid-template-columns:1fr}}
-body.tfam-editorial.tfam-royal .tfam-boot{background:var(--royal-paper);color:var(--royal-ink)}
-body.tfam-editorial.tfam-royal .tfam-boot :is(h1,.boot-author,.boot-status,.boot-quote){color:var(--royal-ink)}
-body.tfam-editorial.tfam-royal .tfam-boot .boot-continue{background:var(--royal-surface);color:var(--royal-accent);border-color:var(--royal-metal)}
 /* Live QA: remove the former steel console treatment and relight the library heading. */
 body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools{border-image:none!important;box-shadow:0 4px 16px #6854340c!important}
 body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools:before,body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools:after{display:none!important}
@@ -82,13 +79,6 @@ body.tfam-editorial.tfam-royal :is(.site-tools-popover,.reader-account-popover,.
 body.tfam-editorial.tfam-royal ::selection{background:var(--royal-wash);color:var(--royal-ink)}
 @media(max-width:680px){body.tfam-editorial.tfam-royal .command-panel .lore{font-size:17px!important}}
 .dossier-connections{display:grid;gap:20px;padding:24px 0;border-bottom:1px solid var(--royal-rule)}.dossier-connections h3{margin:0 0 10px;font:italic 17px var(--reading-font),serif;color:var(--royal-accent)}.dossier-connections :is(button,a){display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;text-align:left;text-decoration:none;background:transparent;border:0;border-bottom:1px solid var(--royal-rule);color:var(--royal-ink);font:15px/1.5 var(--reading-font),serif;cursor:pointer}.dossier-connections :is(button,a):hover{color:var(--royal-accent);background:var(--royal-wash)}.dossier-connections :is(button,a)>span{flex:1}.dossier-connections :is(small,p){font:12px/1.65 var(--reading-font),serif;color:var(--royal-muted)}
-/* Opening scenes have their own art direction, independent of faction paper. */
-body.tfam-editorial.tfam-royal .tfam-boot{background:linear-gradient(180deg,#f8f4e9e8,#f8f4e9c9 56%,#eee9dded),url('/decor/frozen-plain-opening-v1.webp') center 62%/cover no-repeat #f5f0e5;color:#302d29;overflow-x:hidden}
-body.tfam-editorial.tfam-royal .tfam-boot:before{background:none;animation:none}
-body.tfam-editorial.tfam-royal .tfam-boot :is(h1,.boot-author,.boot-status,.boot-quote,.boot-quote span,.boot-quote span[data-ready=true]){color:#302d29;text-shadow:none!important}
-body.tfam-editorial.tfam-royal .tfam-boot .boot-quote span{opacity:.6}
-body.tfam-editorial.tfam-royal .tfam-boot .boot-quote span[data-ready=true]{opacity:1}
-body.tfam-editorial.tfam-royal .tfam-boot .boot-continue{background:#fffcf4;color:#743d39;border:1px solid #8b754f;box-shadow:0 4px 16px #46382912}
 body.tfam-editorial.tfam-royal .world-entry{background:#f3eee3;color:#302d29;--paper:#302d29;--bronze:#77603c}
 body.tfam-editorial.tfam-royal .world-entry .title-scene{background:linear-gradient(90deg,#f9f5ecef,#f9f5ece8),url('/decor/cartographers-desk-v2.webp') center/cover no-repeat #f5efe3;isolation:isolate}
 body.tfam-editorial.tfam-royal .world-entry .seal-scene{background:linear-gradient(#f6f2e8e8,#edf1eee0),url('/decor/arctic-instruments.webp') center/cover no-repeat #f3eee3}
@@ -125,19 +115,9 @@ body.tfam-editorial.tfam-royal :is(.archive-current-faction,.archive-current-fac
 body.tfam-editorial.tfam-royal .entry-globe .entry-topline{position:relative!important;inset:auto!important;min-height:60px;padding:10px 24px;background:var(--royal-surface)!important;justify-content:flex-end}
 body.tfam-editorial.tfam-royal .entry-globe .entry-topline>span{display:none}
 body.tfam-editorial.tfam-royal .entry-author{display:none!important}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a::before,body.tfam-editorial.tfam-royal .archive-sections button::before{content:'';display:inline-block;flex:0 0 32px;width:32px;height:32px;background:center/contain no-repeat;vertical-align:middle}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a>svg,body.tfam-editorial.tfam-royal .archive-sections button>svg{display:none}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a:nth-child(1)::before{background-image:url('/art/interface/crimson/compass.webp')}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a:nth-child(2)::before{background-image:url('/art/interface/crimson/relic.webp')}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a:nth-child(3)::before{background-image:url('/art/interface/crimson/book.webp')}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a:nth-child(4)::before{display:none}
-body.tfam-editorial.tfam-royal .site-section-nav>div>a:nth-child(4)>svg{display:inline-block;width:20px;height:20px;color:var(--royal-accent);flex-shrink:0}
-body.tfam-editorial.tfam-royal .archive-sections button:nth-child(1)::before{background-image:url('/art/interface/crimson/portrait.webp')}
-body.tfam-editorial.tfam-royal .archive-sections button:nth-child(2)::before{background-image:url('/art/interface/crimson/swords.webp')}
-body.tfam-editorial.tfam-royal .archive-sections button:nth-child(3)::before{background-image:url('/art/interface/crimson/palace.webp')}
 body.tfam-editorial.tfam-royal .archive-sections button{display:flex;align-items:center;justify-content:center;gap:12px}
 body.tfam-editorial.tfam-royal :is(.gear-toggle,.reader-account-button,.faction-selector-button,.music-console button) svg{color:var(--royal-accent)!important;opacity:1;stroke-width:1.8}
-@media(max-width:680px){body.tfam-editorial.tfam-royal .site-section-nav>div>a::before{width:25px;height:25px;flex-basis:25px}body.tfam-editorial.tfam-royal .archive-sections button{flex-direction:column;gap:5px}body.tfam-editorial.tfam-royal .entry-globe .entry-topline{min-height:54px;padding-inline:12px}}
+@media(max-width:680px){body.tfam-editorial.tfam-royal .archive-sections button{flex-direction:column;gap:5px}body.tfam-editorial.tfam-royal .entry-globe .entry-topline{min-height:54px;padding-inline:12px}}
 /* Layout repair: atlas, chronicle, traits and linked dossier plates. */
 body.tfam-editorial.tfam-royal .world-entry .departure-scene{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100dvh;padding:0 24px 28px;gap:20px;background:var(--royal-paper);overflow:visible}
 body.tfam-editorial.tfam-royal .world-entry .departure-world{position:relative!important;inset:auto!important;z-index:0!important;min-width:0;width:100%;height:auto;animation:none!important;background:var(--royal-surface)!important}
@@ -196,19 +176,26 @@ body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme=cream] :is(.ey
 body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme=cream] .chapter-heading{padding-block:40px 30px;border-color:#785e3745}
 body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme=cream] .chapter-heading h1{font-weight:400;line-height:1.3;text-wrap:balance}
 @media(max-width:640px){body.tfam-editorial.tfam-royal .static-atlas{padding:10px}.atlas-symbol-legend{font-size:12px;gap:12px}}
-/* Unified atmosphere pass: fix component-specific dark furniture. */
-body.tfam-editorial.tfam-royal .campaign-workspace .map-panel .map-heading.map-heading-ice{background:linear-gradient(110deg,#f9f2e4,#ead8bc)!important;background-image:linear-gradient(110deg,#f9f2e4,#ead8bc)!important;border-color:#785e3750!important;box-shadow:none!important}
-body.tfam-editorial.tfam-royal .map-heading-ice :is(h2,span,label){color:#211b1b!important;background:transparent!important;text-shadow:none!important}
-body.tfam-editorial.tfam-royal .map-heading-ice svg{color:#8d1538!important}
+/* Unified atmosphere pass: obsidian dark furniture alignment. */
+body.tfam-editorial.tfam-royal .campaign-workspace .map-panel .map-heading.map-heading-ice{background:var(--world-surface,#16101fed)!important;background-image:none!important;border-color:var(--world-line,rgb(223 194 143 / 22%))!important;box-shadow:none!important}
+body.tfam-editorial.tfam-royal .map-heading-ice :is(h2,span,label){color:var(--world-ink,#f6ebd8)!important;background:transparent!important;text-shadow:none!important}
+body.tfam-editorial.tfam-royal .map-heading-ice svg{color:var(--world-metal,#dfc28f)!important}
 body.tfam-editorial.tfam-royal .map-heading-ice::before,body.tfam-editorial.tfam-royal .map-heading-ice::after{display:none!important}
 body.tfam-editorial.tfam-royal .chronicle-gallery>.panorama-scene{height:clamp(290px,40vw,520px);overflow:visible}
-body.tfam-editorial.tfam-royal .chronicle-gallery>.panorama-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#fffaf04d 72%,#fffaf0);pointer-events:none}
-body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview{background:radial-gradient(ellipse at 85% 0,#c4935740,transparent 60%),linear-gradient(125deg,#fffaf0,#eddfca 55%,#fffaf0)!important;margin-top:-45px;padding-top:58px;isolation:isolate;overflow:hidden}
+body.tfam-editorial.tfam-royal .chronicle-gallery>.panorama-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgb(13 9 20 / 42%) 72%,var(--world-ground,#0d0914));pointer-events:none}
+body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview{background:radial-gradient(ellipse at 85% 0,rgba(226,196,143,.12),transparent 60%),var(--world-surface,#16101fed)!important;margin-top:-45px;padding-top:58px;isolation:isolate;overflow:hidden}
 body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview::after{content:'';position:absolute;right:6%;top:15%;width:210px;height:210px;opacity:.07;background:url('/decor/frost-compass-3d-v1.webp') center/contain no-repeat;pointer-events:none;z-index:-1}
-body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-title-row h2{font-size:clamp(36px,4.5vw,65px);letter-spacing:-.03em;color:#71112e!important;line-height:1.2}
-body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-emblem{filter:drop-shadow(0 4px 8px #39241925)}
-body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-lore{background:linear-gradient(180deg,#fffaf0,#f5eddf)!important;border-top:1px solid #785e3735}
+body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-title-row h2{font-size:clamp(36px,4.5vw,65px);letter-spacing:-.03em;color:var(--world-ink,#f6ebd8)!important;line-height:1.2}
+body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-emblem{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-lore{background:var(--world-ground,#0d0914)!important;border-top:1px solid var(--world-line,rgb(223 194 143 / 22%))}
 @media(max-width:640px){body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview{margin-top:-25px;padding-top:40px}}
+
+.tfam-route-loading,.vest-loading{display:grid;place-items:center;background:var(--royal-paper,#0d0914);color:var(--royal-ink,#f6ebd8)}
+.tfam-route-loading{position:fixed;inset:0;z-index:1000}
+.vest-loading{min-block-size:100svh;gap:14px;align-content:center}
+.tfam-route-loading__pulse{inline-size:.6rem;block-size:.6rem;border-radius:50%;background:var(--royal-metal,#dfc28f);box-shadow:0 0 18px rgba(223,194,143,.45);animation:tfam-route-pulse 1.2s ease-in-out infinite alternate}
+@keyframes tfam-route-pulse{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.tfam-route-loading__pulse{animation:none}}
 
 /* Eight exhibition ranks: dark readable pigment, separate luminous wash. */
 /* Animated high-rank pigment: retain the iridescence with dark, readable stops. */

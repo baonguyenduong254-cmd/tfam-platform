@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import SiteFooter from '../components/SiteFooter';
+import TfamBrandLogo from '../components/TfamBrandLogo';
 
 export const metadata: Metadata = {
   title: 'Legal & Attributions | Through Frost and Myth',
@@ -8,15 +10,17 @@ export const metadata: Metadata = {
 
 export default function Legal() {
   return (
-    <main className="legal-page">
-      <nav className="legal-nav" aria-label="Legal navigation">
-        <a className="legal-back" href="/">
-          Return to Through Frost and Myth
-        </a>
-      </nav>
+    <>
+      <main className="legal-page" data-tfam211="">
+        <nav className="legal-nav" aria-label="Legal navigation">
+          <a className="legal-back" href="/">
+            Return to Through Frost and Myth
+          </a>
+        </nav>
 
-      <header className="legal-header">
-        <p className="legal-kicker">Through Frost and Myth · Archival Notice</p>
+        <header className="legal-header">
+          <TfamBrandLogo variant="lockup" href="/" className="tfam-brand--legal" />
+          <p className="legal-kicker">Through Frost and Myth · Archival Notice</p>
         <h1>Legal Information &amp; Attributions</h1>
         <p>
           © 2026 Leonardo Ravenna. All rights reserved for the original literary work, lore,
@@ -279,7 +283,9 @@ export default function Legal() {
           capitals, the selected territory, and faction borders.
         </p>
       </section>
-    </main>
+      </main>
+      <SiteFooter variant="compact" />
+    </>
   );
 }
 
