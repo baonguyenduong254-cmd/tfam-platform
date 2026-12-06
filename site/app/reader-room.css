@@ -1161,40 +1161,6 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .
   color:var(--muted)!important;
 }
 
-/* Sanctuary Footer */
-.rr266-footer{
-  max-width:1280px;
-  margin:12px auto 0;
-  padding:20px clamp(16px,3.4vw,48px) 8px;
-  border-top:1px solid rgba(226,196,143,.16);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px 24px;
-  color:#a89bb5;
-  font-family:system-ui,-apple-system,sans-serif;
-  font-size:12px;
-}
-.rr266-footer p{margin:0}
-.rr266-footer-links{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px 18px;
-}
-.rr266-footer-links a{
-  display:inline-flex;
-  align-items:center;
-  min-height:40px;
-  text-decoration:none;
-  color:#e2c896;
-  font-size:11.5px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-.rr266-footer-links a:hover{color:#fff4df}
-
 /* =====================================================================
    RESPONSIVE BREAKPOINTS & STRICT 390px DISCIPLINE
    ===================================================================== */
@@ -1267,8 +1233,6 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .
   body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .reader266-mark-btn{
     flex:1;
   }
-  .rr266-footer{justify-content:center;text-align:center}
-  .rr266-footer-links{justify-content:center}
 }
 
 @media(prefers-reduced-motion:reduce){

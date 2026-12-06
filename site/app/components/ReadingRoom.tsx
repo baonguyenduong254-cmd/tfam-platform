@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import {ArrowLeft,Compass,Snowflake,Trophy} from 'lucide-react';
 import StoryLibrary from './StoryLibrary';
 import {AccountMenu} from './ReaderAccount';
+import SiteFooter from './SiteFooter';
 import '../reader-room.css';
 
 export default function ReadingRoom({initialChapter}:{initialChapter:string}){
@@ -52,15 +53,7 @@ export default function ReadingRoom({initialChapter}:{initialChapter:string}){
     onCloseEdit={()=>{}}
    />
 
-   <footer className="rr266-footer">
-    <p>© Leonardo Ravenna · All rights reserved.</p>
-    <div className="rr266-footer-links">
-     <a href="/chronicles">The Chronicles</a>
-     <a href="/achievements">Achievements</a>
-     <a href="/vestigium">Maison Vestigium</a>
-     <a href="/#map">The World</a>
-    </div>
-   </footer>
+   <SiteFooter variant="compact" />
   </main>
  );
 }

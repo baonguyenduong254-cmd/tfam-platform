@@ -857,13 +857,6 @@ main[data-tfam211] .empire-v255-screens .screen-force-arch-plaque b{font-weight:
   outline:2px solid #ffe8ba;
   outline-offset:3px;
 }
-main[data-tfam211].v250-headerless-stage .copyright-footer.decorated-footer{
-  max-width:1360px;
-  width:min(calc(100% - 32px),1360px);
-  margin:0 auto 24px;
-  padding:22px 24px;
-  min-height:0;
-}
 
 /* =====================================================================
    TABLET & MOBILE (390px Strict Discipline)

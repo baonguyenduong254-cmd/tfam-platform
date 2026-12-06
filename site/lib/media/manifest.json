@@ -14551,6 +14551,11 @@
       "bytes": 20162,
       "sha256": "0b350c18731699ec1907f39005928c359e4cc0dc833a0ea54c158b374e52e9d0",
       "etag": "50b7fa1c690cc14b2e51cdb5c10d8e15"
+    },
+    "/leonardo-studio-crest.webp": {
+      "key": "images/brand/leonardo-studio-crest.webp",
+      "bytes": 26508,
+      "sha256": "526c579ba4e64a9abae8675dec59c4dac658ceb70fda731ddfa60b45b2f34dc7"
     }
   }
 }

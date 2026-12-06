@@ -63,9 +63,6 @@ body.tfam-editorial.tfam-royal .entry-snow{opacity:.2}
 body.tfam-editorial.tfam-royal .tfam-boot{background:var(--royal-paper);color:var(--royal-ink)}
 body.tfam-editorial.tfam-royal .tfam-boot :is(h1,.boot-author,.boot-status,.boot-quote){color:var(--royal-ink)}
 body.tfam-editorial.tfam-royal .tfam-boot .boot-continue{background:var(--royal-surface);color:var(--royal-accent);border-color:var(--royal-metal)}
-body.tfam-editorial.tfam-royal .copyright-footer{background:var(--royal-paper);color:var(--royal-muted);border-color:var(--royal-rule)}
-body.tfam-editorial.tfam-royal .copyright-copy :is(p,a){color:var(--royal-muted)}
-body.tfam-editorial.tfam-royal .copyright-footer img{mix-blend-mode:multiply;opacity:.65}
 /* Live QA: remove the former steel console treatment and relight the library heading. */
 body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools{border-image:none!important;box-shadow:0 4px 16px #6854340c!important}
 body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools:before,body.tfam-editorial.tfam-royal .command-bar.command-bar-with-tools:after{display:none!important}
@@ -140,11 +137,6 @@ body.tfam-editorial.tfam-royal .archive-sections button:nth-child(2)::before{bac
 body.tfam-editorial.tfam-royal .archive-sections button:nth-child(3)::before{background-image:url('/art/interface/crimson/palace.webp')}
 body.tfam-editorial.tfam-royal .archive-sections button{display:flex;align-items:center;justify-content:center;gap:12px}
 body.tfam-editorial.tfam-royal :is(.gear-toggle,.reader-account-button,.faction-selector-button,.music-console button) svg{color:var(--royal-accent)!important;opacity:1;stroke-width:1.8}
-body.tfam-editorial.tfam-royal .copyright-footer{position:relative;border-top:3px double var(--royal-metal);padding-block:40px 32px;background:var(--royal-surface)!important;outline:1px solid var(--royal-rule);outline-offset:-10px}
-body.tfam-editorial.tfam-royal .copyright-footer .footer-royal-flourish{display:block;width:min(380px,75vw);height:110px;object-fit:contain;margin:0 auto 18px;mix-blend-mode:normal;opacity:1}
-body.tfam-editorial.tfam-royal .copyright-copy :is(p,a){color:var(--royal-ink)!important}
-body.tfam-editorial.tfam-royal .copyright-copy a{color:var(--royal-accent)!important;text-underline-offset:5px}
-body.tfam-editorial.tfam-royal .copyright-footer :is(.footer-instruments,.footer-maritime){opacity:.25;mix-blend-mode:multiply}
 @media(max-width:680px){body.tfam-editorial.tfam-royal .site-section-nav>div>a::before{width:25px;height:25px;flex-basis:25px}body.tfam-editorial.tfam-royal .archive-sections button{flex-direction:column;gap:5px}body.tfam-editorial.tfam-royal .entry-globe .entry-topline{min-height:54px;padding-inline:12px}}
 /* Layout repair: atlas, chronicle, traits and linked dossier plates. */
 body.tfam-editorial.tfam-royal .world-entry .departure-scene{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100dvh;padding:0 24px 28px;gap:20px;background:var(--royal-paper);overflow:visible}
@@ -216,13 +208,7 @@ body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview::after{cont
 body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-title-row h2{font-size:clamp(36px,4.5vw,65px);letter-spacing:-.03em;color:#71112e!important;line-height:1.2}
 body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-emblem{filter:drop-shadow(0 4px 8px #39241925)}
 body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-lore{background:linear-gradient(180deg,#fffaf0,#f5eddf)!important;border-top:1px solid #785e3735}
-body.tfam-editorial.tfam-royal .copyright-footer.decorated-footer{display:flex!important;flex-direction:column;justify-content:center;align-items:center;position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:35px 24px!important;background:radial-gradient(ellipse at center,#fffaf0,#ede0cb)!important}
-body.tfam-editorial.tfam-royal .copyright-footer .copyright-copy{position:relative;z-index:2;padding:10px 25px;background:radial-gradient(ellipse,#fffaf0f2,transparent 75%);min-width:min(80%,320px)}
-body.tfam-editorial.tfam-royal .copyright-footer :is(.footer-instruments,.footer-maritime){position:absolute!important;bottom:15px!important;width:clamp(130px,24vw,310px)!important;height:160px;object-fit:contain;z-index:0;opacity:.32!important;mix-blend-mode:multiply;pointer-events:none}
-body.tfam-editorial.tfam-royal .copyright-footer .footer-instruments{left:3%!important}
-body.tfam-editorial.tfam-royal .copyright-footer .footer-maritime{right:3%!important}
-body.tfam-editorial.tfam-royal .copyright-footer .footer-royal-flourish{width:min(430px,75vw);height:100px;margin:0 auto 12px}
-@media(max-width:640px){body.tfam-editorial.tfam-royal .copyright-footer :is(.footer-instruments,.footer-maritime){opacity:.14!important;bottom:25px!important;width:150px!important}body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview{margin-top:-25px;padding-top:40px}}
+@media(max-width:640px){body.tfam-editorial.tfam-royal .chronicle-gallery .panorama-overview{margin-top:-25px;padding-top:40px}}
 
 /* Eight exhibition ranks: dark readable pigment, separate luminous wash. */
 /* Animated high-rank pigment: retain the iridescence with dark, readable stops. */
