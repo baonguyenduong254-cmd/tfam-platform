@@ -1,0 +1,79 @@
+.newsletter-signup {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #e2c48f66;
+  background: #0d0914;
+  color: #c6e5f5;
+  font-family: var(--reading-font, Georgia), serif;
+}
+
+.newsletter-signup h2 {
+  margin: 0;
+  color: #e2c48f;
+}
+
+.newsletter-signup p { margin: .5rem 0 1rem; }
+.newsletter-signup label { display: block; margin-bottom: .4rem; }
+
+.newsletter-signup-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.newsletter-signup input,
+.newsletter-signup button {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  font: inherit;
+}
+
+.newsletter-signup input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  border: 1px solid #e2c48f80;
+  background: #0d0914;
+  color: #c6e5f5;
+}
+
+.newsletter-signup button {
+  border: 1px solid #e2c48f80;
+  background: #8b1e3f;
+  color: #fff4df;
+  cursor: pointer;
+}
+
+.newsletter-signup button:disabled { opacity: .7; cursor: wait; }
+.newsletter-signup :is(input, button):focus-visible { outline: 2px solid #e2c48f; outline-offset: 3px; }
+.newsletter-signup .newsletter-signup-status { margin: .75rem 0 0; color: #e2c48f; }
+.newsletter-signup .newsletter-signup-status:empty { margin: 0; }
+
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup {
+  border-color: #c8b28c;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #faf4e8, #f3ead8);
+  color: #211b1b;
+  box-shadow: 0 6px 24px rgb(92 67 37 / 8%);
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup h2 {
+  color: #211b1b;
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup :is(p, label) {
+  color: #514242;
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup input {
+  border-color: #bca37a;
+  background: #fffdf9;
+  color: #211b1b;
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup button {
+  border-color: #74102d;
+  background: #8d1538;
+  color: #fffaf0;
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup button:hover:not(:disabled) {
+  background: #6f102c;
+}
+body.tfam-editorial.tfam-royal .enhanced-reader[data-reader-theme="cream"] .newsletter-signup .newsletter-signup-status {
+  color: #7a1432;
+}

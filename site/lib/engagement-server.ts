@@ -33,15 +33,29 @@ export async function readerLimit(req:Request,kind:string,limit:number,seconds:n
  if(!row||row.attempts>limit)return authReply({code:'RATE_LIMIT',error:'Thao tác quá nhanh. Vui lòng thử lại sau.'},429,{'Retry-After':String(Math.max(1,(row?.reset_at||now+seconds)-now))});
  await db.prepare('DELETE FROM reader_rate_limits WHERE bucket IN (SELECT bucket FROM reader_rate_limits WHERE reset_at<=? LIMIT 100)').bind(now).run();return null;
 }
+const extensions=new WeakMap<ReturnType<typeof storyDatabase>,Promise<unknown>>();
+export async function ensureEngagementExtensions(db:ReturnType<typeof storyDatabase>){
+ let pending=extensions.get(db);
+ if(!pending){
+  pending=db.batch([
+   db.prepare("CREATE TABLE IF NOT EXISTS chapter_ratings (chapter_id TEXT NOT NULL, visitor_hash TEXT NOT NULL, account_id TEXT, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), updated_at INTEGER NOT NULL, PRIMARY KEY(chapter_id, visitor_hash))"),
+   db.prepare("CREATE TABLE IF NOT EXISTS newsletter_subscribers (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, source TEXT NOT NULL DEFAULT 'reader', created_at INTEGER NOT NULL)")
+  ]).catch(error=>{extensions.delete(db);throw error;});
+  extensions.set(db,pending);
+ }
+ await pending;
+}
 export async function engagementStats(id:string,visitor:string){
- const db=storyDatabase();const result=await db.batch<Record<string,number>>([
+ const db=storyDatabase();await ensureEngagementExtensions(db);
+ const result=await db.batch<Record<string,number>>([
  db.prepare('SELECT COALESCE(SUM(views),0) AS views FROM chapter_visits WHERE chapter_id=?').bind(id),
  db.prepare('SELECT COALESCE(SUM(value=1),0) AS likes,COALESCE(SUM(value=-1),0) AS dislikes FROM chapter_reactions WHERE chapter_id=?').bind(id),
- db.prepare('SELECT COUNT(*) AS comments FROM chapter_comments WHERE chapter_id=?').bind(id)
+ db.prepare('SELECT COUNT(*) AS comments FROM chapter_comments WHERE chapter_id=?').bind(id),
+ db.prepare('SELECT COALESCE(ROUND(AVG(rating),1),0) AS ratingAvg,COUNT(*) AS ratingCount,COALESCE(MAX(CASE WHEN visitor_hash=? THEN rating END),0) AS myRating FROM chapter_ratings WHERE chapter_id=?').bind(visitor,id)
  ]);
  // A reader has at most one current reaction per chapter.
  const mine=await db.prepare('SELECT value FROM chapter_reactions WHERE chapter_id=? AND visitor_hash=?').bind(id,visitor).first<{value:number}>();
- return {...result[0].results[0],...result[1].results[0],...result[2].results[0],reaction:mine?.value||0};
+ return {...result[0].results[0],...result[1].results[0],...result[2].results[0],...result[3].results[0],reaction:mine?.value||0};
 }
 export async function commentPage(req:Request,id:string,visitor:string,before:number|null){
  const admin=Boolean(await adminSession(req)),db=storyDatabase();

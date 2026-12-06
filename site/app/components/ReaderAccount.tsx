@@ -166,6 +166,7 @@ export function AccountMenu({lang}:{lang:string}){
        <button aria-pressed={section==='profile'} onClick={()=>setSection('profile')}>{t('Hồ sơ','Profile')}</button>
        <button disabled={!profile} aria-pressed={section==='favorites'} onClick={()=>setSection('favorites')}><Heart size={15}/>{t('Yêu thích','Favourites')}</button>
        <button disabled={!profile} aria-pressed={section==='later'} onClick={()=>setSection('later')}><Bookmark size={15}/>{t('Đọc sau','Read later')}</button>
+       <button type="button" aria-pressed={section==='comments'} onClick={()=>setSection('comments')}>My Comments</button>
       </nav>
 
       {section==='profile'?(
@@ -195,7 +196,7 @@ export function AccountMenu({lang}:{lang:string}){
         {profile&&<section className="account-import"><h3>{t('Dữ liệu đã có trên thiết bị','Existing device data')}</h3><p>{t('Nhận tiến trình khách, bình luận và phản ứng từ trình duyệt này. Tiến trình tài khoản mới hơn sẽ được giữ.','Import guest progress, comments and reactions from this browser. Newer account progress is preserved.')}</p><button disabled={busy} onClick={claim}>{t('Nhận dữ liệu vào tài khoản','Import into account')}</button></section>}
        </>
       ):(
-       <div className="account-shelf">
+       section==='comments'?<MyComments key={profile?.id}/>:<div className="account-shelf">
         {shelf.map(p=>{const c=storyIndex.find(c=>c.id===p.chapterId);return c&&<a key={c.id} href={chapterPath(c.id)}><BookIcon kind={section}/><span>{vi?c.title_vi:c.title_en||c.title_vi}</span></a>;})}
         {!shelf.length&&<p>{t('Chưa có chương trong mục này. Dùng nút ở cuối chương để thêm vào.','No chapters here yet. Use the buttons at the end of a chapter to add one.')}</p>}
        </div>
@@ -209,6 +210,98 @@ export function AccountMenu({lang}:{lang:string}){
    document.body
   )}
  </>;
+}
+
+type ReaderComment = {
+ id: number;
+ chapter_id: string;
+ chapterTitle: string;
+ body: string;
+ created_at: number;
+};
+
+function MyComments() {
+ const [items, setItems] = useState<ReaderComment[] | null>(null);
+ const [loadFailed, setLoadFailed] = useState(false);
+ const [attempt, setAttempt] = useState(0);
+ const [deletingId, setDeletingId] = useState<number | null>(null);
+ const [message, setMessage] = useState('');
+
+ useEffect(() => {
+  const controller = new AbortController();
+
+  async function load() {
+   try {
+    const response = await fetch('/api/engagement/my-comments', { cache: 'no-store', signal: controller.signal });
+    if (!response.ok) throw new Error('Comments unavailable');
+    const { items } = await response.json() as { items: ReaderComment[] };
+    if (!controller.signal.aborted) setItems(items);
+   } catch {
+    if (!controller.signal.aborted) setLoadFailed(true);
+   }
+  }
+
+  void load();
+  return () => controller.abort();
+ }, [attempt]);
+
+ async function deleteComment(comment: ReaderComment) {
+  if (deletingId !== null) return;
+  setDeletingId(comment.id);
+  setMessage('');
+
+  try {
+   const endpoint = `/api/engagement/${encodeURIComponent(comment.chapter_id)}`;
+   const engagement = await fetch(endpoint, { cache: 'no-store' });
+   if (!engagement.ok) throw new Error('Engagement unavailable');
+   const { csrf } = (await engagement.json()) as { csrf?: unknown };
+   if (typeof csrf !== 'string' || !csrf) throw new Error('Missing reader CSRF token');
+
+   const response = await fetch(`${endpoint}?comment=${comment.id}`, {
+    method: 'DELETE',
+    headers: { 'X-Reader-CSRF': csrf },
+   });
+   if (!response.ok) throw new Error('Delete failed');
+   setItems(current => current?.filter(item => item.id !== comment.id) ?? null);
+   setMessage('Comment deleted.');
+  } catch {
+   setMessage('Could not delete the comment here. Open the chapter discussion to manage it.');
+  } finally {
+   setDeletingId(null);
+  }
+ }
+
+ return (
+  <section className="account-comments" aria-label="My Comments">
+   {loadFailed ? (
+    <>
+     <p role="status">Could not load your comments.</p>
+     <button type="button" onClick={() => { setLoadFailed(false); setAttempt(value => value + 1); }}>Try again</button>
+    </>
+   ) : items === null ? <p role="status">Loading your comments…</p> : items.length === 0 ? (
+    <p>You haven’t posted any comments yet.</p>
+   ) : (
+    <ul>
+     {items.map(comment => {
+      const date = new Date(comment.created_at < 1e12 ? comment.created_at * 1000 : comment.created_at);
+      const body = comment.body.trim();
+      const snippet = body.length > 180 ? `${body.slice(0, 180).trimEnd()}…` : body;
+      return (
+       <li key={comment.id}>
+        <a href={`/read/${encodeURIComponent(comment.chapter_id)}#discussion`}>{comment.chapterTitle}</a>
+        <time dateTime={date.toISOString()}>{date.toLocaleString()}</time>
+        <p>{snippet}</p>
+        <button type="button" disabled={deletingId !== null} onClick={() => void deleteComment(comment)}>
+         {deletingId === comment.id ? 'Deleting…' : 'Delete'}
+        </button>
+       </li>
+      );
+     })}
+    </ul>
+   )}
+   <p className="account-notice" role="status">{message}</p>
+  </section>
+ );
 }
 
 function BookIcon({kind}:{kind:string}){return kind==='favorites'?<Heart size={17}/>:<Bookmark size={17}/>;}

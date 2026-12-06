@@ -1,23 +1,204 @@
 'use client';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {DISCOVERY_EVENT} from '../../lib/discovery';
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
-import {ArrowUpRight,BookOpen,Check,ChevronLeft,ChevronRight,Clock,Download,Eye,Maximize2,Minimize2,Pencil,RotateCcw,Save,Search,Sparkles,Trophy,X} from 'lucide-react';
+import {useEffect,useRef,useState,type CSSProperties,type FormEvent} from 'react';
+import {ArrowUpRight,BookOpen,Check,ChevronLeft,ChevronRight,Clock,Download,Eye,Maximize2,MessageCircle,Minimize2,Pencil,Quote,RefreshCw,RotateCcw,Save,Search,Send,Sparkles,Star,ThumbsDown,ThumbsUp,Trash2,Trophy,X} from 'lucide-react';
 import {storyIndex,editionIndex,isArchivedEnglishChapter,type Chapter,type ChapterMeta} from '../../lib/story';
 import useModalFocus from '../hooks/useModalFocus';
 import ReadingProgress from './ReadingProgress';
 import ReaderWorldContext from './ReaderWorldContext';
 import {useReaderAccount,AccountBookmarks} from './ReaderAccount';
 import {scopedReaderKey,mergeAccountHistory} from '../../lib/accounts';
-import ChapterDiscussion from './ChapterDiscussion';
+import LoreTooltipText from './LoreTooltipText';
+import MediaImage from './MediaImage';
+import NewsletterSignup from './NewsletterSignup';
 import ReaderSettings from './ReaderSettings';
+import ShareCardModal from './ShareCardModal';
 import {READER_PREFS_KEY,READING_HISTORY_KEY,defaultReaderPreferences,parseReaderPreferences,parseReadingHistory,recordReadingVisit,searchChapter,chapterPath,type ReadingVisit} from '../../lib/reader-state';
 import '../reader-room.css';
+import '../discussion.css';
 
 type Entry=ChapterMeta&{complete?:boolean};
 export type StoryLibraryProps={initialChapter?:string;standalone?:boolean;lang:string;onLanguage?:(language:string)=>void;font:number;setFont:(n:number)=>void;editMode:boolean;onEdit:()=>void;onCloseEdit:()=>void;admin:{username:string;csrf:string}|null};
 const draftKey=(id:string)=>'tfam-story-draft-v1:'+id;
-function Prose({text}:{text:string}){return <div className="story-prose">{text.split(/\n\s*\n/).filter(p=>p.trim()).map((p,i)=>p.trim()==='***'?<hr key={i}/>:<p key={i}>{p}</p>)}</div>;}
+function Prose({text,language}:{text:string;language?:'en'|'vi'}){
+ return <div className="story-prose">
+  {text.split(/\n\s*\n/).filter(p=>p.trim()).map((paragraph,i)=>paragraph.trim()==='***'
+   ? <hr key={i}/>
+   : <p key={i}>{language?<LoreTooltipText text={paragraph} language={language}/>:paragraph}</p>)}
+ </div>;
+}
+
+type EngagementStats={views:number;likes:number;dislikes:number;reaction:number;comments:number;ratingAvg:number;ratingCount:number;myRating:number};
+type DiscussionComment={avatar?:string|null;id:number;display_name:string;body:string;created_at:number;canDelete:boolean};
+type CommentPage={items:DiscussionComment[];next:number|null};
+type EngagementPayload={stats:EngagementStats;comments?:CommentPage;csrf?:string;code?:string};
+type EngagementAction={action:'reaction'|'rating';value:number}|{action:'comment';body:string}|{action:'delete';id:number};
+const formatCount=new Intl.NumberFormat('en-US');
+const formatCommentDate=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short'});
+
+async function readEngagement(response:Response):Promise<EngagementPayload>{
+ const payload=await response.json() as EngagementPayload;
+ if(!response.ok)throw Error(payload.code||'UNAVAILABLE');
+ return payload;
+}
+
+function ChapterDiscussion({chapterId,enabled,onViews}:{chapterId:string;enabled:boolean;onViews:(id:string,views:number)=>void}){
+ const {data,ready,epoch}=useReaderAccount();
+ const profile=data?.profile;
+ const [stats,setStats]=useState<EngagementStats|null>(null);
+ const [page,setPage]=useState<CommentPage>({items:[],next:null});
+ const [csrf,setCsrf]=useState('');
+ const [loading,setLoading]=useState(true);
+ const [busy,setBusy]=useState(false);
+ const [error,setError]=useState('');
+ const [notice,setNotice]=useState('');
+ const [attempt,setAttempt]=useState(0);
+ const [body,setBody]=useState('');
+ const session=useRef<AbortController|null>(null);
+ const commentInput=useRef<HTMLTextAreaElement>(null);
+ const accountButton=useRef<HTMLButtonElement>(null);
+ const reportViews=useRef(onViews);
+ reportViews.current=onViews;
+ const api='/api/engagement/'+encodeURIComponent(chapterId);
+ const unavailable=!csrf||busy||!enabled;
+ const signInCopy=data?.authenticated?'Create a Reader Account profile to comment.':'Sign in with Google through Reader Account to comment.';
+ const errorCopy:Record<string,string>={
+  SIGN_IN:signInCopy,
+  PROFILE_REQUIRED:signInCopy,
+  RATE_LIMIT:'Too many requests. Please wait a while and try again.',
+  SESSION:'Your reading session changed. Reload this panel and try again. Your draft is kept.',
+  INVALID:'Use 2 to 2,000 characters for your comment.',
+ };
+
+ useEffect(()=>{
+  if(!ready)return;
+  const controller=new AbortController();
+  session.current=controller;
+  const {signal}=controller;
+  setCsrf('');
+  setBusy(false);
+  setLoading(true);
+  setError('');
+  setNotice('');
+  fetch(api,{cache:'no-store',signal}).then(readEngagement).then(payload=>{
+   if(signal.aborted)return;
+   setStats(payload.stats);
+   if(payload.comments)setPage(payload.comments);
+   setCsrf(payload.csrf||'');
+   reportViews.current(chapterId,payload.stats.views);
+  }).catch(e=>{if(!signal.aborted)setError(e.message);})
+   .finally(()=>{if(!signal.aborted)setLoading(false);});
+  return ()=>controller.abort();
+ },[api,chapterId,ready,epoch,profile?.id,attempt]);
+
+ useEffect(()=>{
+  if(!csrf||!enabled)return;
+  const controller=new AbortController();
+  const {signal}=controller;
+  let elapsed=0;
+  const timer=window.setInterval(()=>{
+   if(document.visibilityState!=='visible'||++elapsed<10)return;
+   window.clearInterval(timer);
+   fetch(api,{method:'POST',headers:{'Content-Type':'application/json','x-reader-csrf':csrf},body:JSON.stringify({action:'view'}),signal})
+    .then(readEngagement).then(({stats:{views}})=>{
+     if(signal.aborted)return;
+     setStats(current=>current?{...current,views:Math.max(current.views,views)}:null);
+     reportViews.current(chapterId,views);
+    }).catch(e=>{if(!signal.aborted)setError(e.message);});
+  },1000);
+  return ()=>{controller.abort();window.clearInterval(timer);};
+ },[api,chapterId,csrf,enabled,attempt]);
+
+ async function write(action:EngagementAction){
+  const signal=session.current?.signal;
+  if(unavailable||!signal||signal.aborted)return;
+  setBusy(true);
+  setError('');
+  setNotice('');
+  try{
+   const deleting=action.action==='delete';
+   const payload=await readEngagement(await fetch(deleting?api+'?comment='+action.id:api,{
+    method:deleting?'DELETE':'POST',signal,
+    headers:{'Content-Type':'application/json','x-reader-csrf':csrf},
+    body:deleting?undefined:JSON.stringify(action),
+   }));
+   if(signal.aborted)return;
+   setStats(current=>({...payload.stats,views:Math.max(current?.views||0,payload.stats.views)}));
+   if(payload.comments)setPage(payload.comments);
+   reportViews.current(chapterId,payload.stats.views);
+   if(action.action==='comment'){
+    setBody('');
+    setNotice('Comment posted.');
+   }else if(action.action==='delete')setNotice('Comment deleted.');
+   else if(action.action==='rating')setNotice(action.value===0?'Rating cleared.':'Rating saved.');
+  }catch(e){if(!signal.aborted)setError((e as Error).message);}
+  finally{if(!signal.aborted)setBusy(false);}
+ }
+
+ async function loadOlder(){
+  const signal=session.current?.signal;
+  if(!page.next||busy||!signal||signal.aborted)return;
+  setBusy(true);
+  setError('');
+  try{
+   const {comments}=await readEngagement(await fetch(api+'?before='+page.next,{cache:'no-store',signal}));
+   if(comments&&!signal.aborted)setPage(current=>({...comments,items:[...current.items,...comments.items.filter(comment=>!current.items.some(item=>item.id===comment.id))]}));
+  }catch(e){if(!signal.aborted)setError((e as Error).message);}
+  finally{if(!signal.aborted)setBusy(false);}
+ }
+
+ function submit(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  void write({action:'comment',body});
+ }
+
+ const myRating=stats?.myRating??0;
+ return <section className="chapter-discussion" aria-labelledby={'discussion-'+chapterId}>
+  <div className="chapter-reactions">
+   <span><Eye size={18} aria-hidden="true"/>{stats?formatCount.format(stats.views):'…'} views</span>
+   <button type="button" disabled={unavailable} aria-pressed={stats?.reaction===1} onClick={()=>write({action:'reaction',value:stats?.reaction===1?0:1})}><ThumbsUp size={18} aria-hidden="true"/>Like <b>{stats?formatCount.format(stats.likes):'…'}</b></button>
+   <button type="button" disabled={unavailable} aria-pressed={stats?.reaction===-1} onClick={()=>write({action:'reaction',value:stats?.reaction===-1?0:-1})}><ThumbsDown size={18} aria-hidden="true"/>Dislike <b>{stats?formatCount.format(stats.dislikes):'…'}</b></button>
+   <button type="button" onClick={()=> (commentInput.current||accountButton.current)?.focus()}><MessageCircle size={18} aria-hidden="true"/>Comment {stats?formatCount.format(stats.comments):''}</button>
+  </div>
+  <div className="chapter-rating" role="group" aria-labelledby={'rating-'+chapterId} aria-describedby={'rating-help-'+chapterId}>
+   <span id={'rating-'+chapterId}>Rate this chapter</span>
+   <span id={'rating-help-'+chapterId} className="sr-only">Activate your current rating again to clear it.</span>
+   <div className="chapter-rating-stars">
+    {[1,2,3,4,5].map(value=> <button key={value} type="button" disabled={!csrf||!enabled} aria-disabled={busy}
+     aria-label={value===1?'1 star':`${value} stars`} aria-pressed={myRating===value} data-filled={myRating>=value}
+     onClick={()=>write({action:'rating',value:myRating===value?0:value})}>
+     <Star size={19} aria-hidden="true"/>
+    </button>)}
+   </div>
+   {stats&&stats.ratingCount>0&&<span className="chapter-rating-summary">{stats.ratingAvg.toFixed(1)} / 5 · {formatCount.format(stats.ratingCount)} {stats.ratingCount===1?'vote':'votes'}</span>}
+  </div>
+  <header><h3 id={'discussion-'+chapterId}>Comments</h3><small>May contain spoilers.</small></header>
+  {error&&<div className="discussion-feedback" role="alert"><p>{errorCopy[error]||'The discussion is unavailable. Please try again.'}</p><button type="button" disabled={busy} onClick={()=>setAttempt(n=>n+1)}><RefreshCw size={15} aria-hidden="true"/>Reload</button></div>}
+  <div role="status">{notice&&<p className="discussion-feedback">{notice}</p>}</div>
+  {profile?<form onSubmit={submit}>
+   <strong className="comment-author">{profile.name}</strong>
+   <label>Your comment<textarea ref={commentInput} value={body} onChange={e=>setBody(e.target.value)} required minLength={2} maxLength={2000} rows={3} placeholder="A detail, a character, a lingering thought…"/></label>
+   <div className="discussion-submit"><small>{body.length}/2,000 · Comments are public.</small><button disabled={unavailable||body.trim().length<2} type="submit"><Send size={16} aria-hidden="true"/>Post comment</button></div>
+  </form>:<div className="discussion-signin">
+   <p>{signInCopy}</p>
+   <button ref={accountButton} type="button" onClick={()=>window.dispatchEvent(new Event('tfam-open-account'))}>{data?.authenticated?'Create reader profile':'Sign in with Google'}</button>
+  </div>}
+  {loading?<p role="status">Loading discussion…</p>:<div className="discussion-comments">
+   {page.items.map(comment=> <article key={comment.id}>
+    <div className="discussion-comment-heading">
+     {comment.avatar&&<MediaImage className="discussion-comment-avatar" src={comment.avatar} alt="" loading="lazy"/>}
+     <strong>{comment.display_name}</strong>
+     <time dateTime={new Date(comment.created_at*1000).toISOString()}>{formatCommentDate.format(comment.created_at*1000)}</time>
+     {comment.canDelete&&<button type="button" disabled={unavailable} onClick={()=>{if(confirm('Delete this comment?'))void write({action:'delete',id:comment.id});}} aria-label="Delete comment"><Trash2 size={16} aria-hidden="true"/></button>}
+    </div>
+    <p>{comment.body}</p>
+   </article>)}
+   {!page.items.length&&!error&&<p className="discussion-empty">No comments yet. Leave the first thought.</p>}
+   {page.next&&<button type="button" className="discussion-load" disabled={busy} onClick={loadOlder}>Load older comments</button>}
+  </div>}
+ </section>;
+}
 
 export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,admin,initialChapter='en_book1_final_001',standalone=false}:StoryLibraryProps){
  const account=useReaderAccount(),historyKey=scopedReaderKey(READING_HISTORY_KEY,account.data?.profile?.id);
@@ -30,9 +211,11 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
  const entries=catalog.filter(c=>c.id.startsWith('en_book')&&!isArchivedEnglishChapter(c.id));
  const [focused,setFocused]=useState(false);
  const [reachedEnd,setReachedEnd]=useState('');
+ const [shareChapterId,setShareChapterId]=useState('');
+ const completedCount=visits.filter(visit=>visit.status==='read').length;
 
  useEffect(()=>{setReachedEnd('');if(loading||editMode||!chapter?.complete)return;const sentinel=reader.current?.querySelector('.chapter-end-credit');if(!sentinel)return;const check=()=>{const prose=reader.current?.querySelector('.story-prose');if(prose&&prose.getBoundingClientRect().bottom<=window.innerHeight-16)setReachedEnd(id);};const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))setReachedEnd(id);},{threshold:.6});observer.observe(sentinel);window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);check();return()=>{observer.disconnect();window.removeEventListener('scroll',check);window.removeEventListener('resize',check);};},[id,loading,editMode,chapter?.revision,lang]);
- useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){if(contentsOpen)setContentsOpen(false);else setFocused(false);}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[contentsOpen]);
+ useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.defaultPrevented){if(contentsOpen)setContentsOpen(false);else setFocused(false);}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[contentsOpen]);
  useEffect(()=>{try{for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&(key.startsWith('tfam-listening-v1:')||key.startsWith('tfam-speech-prefs-v1:')))localStorage.removeItem(key);}}catch{}},[]);
 
  const [viewCounts,setViewCounts]=useState<Record<string,number>|null>(null),[viewStatus,setViewStatus]=useState('loading');
@@ -66,12 +249,14 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
  function keepDraft(){if(dirty&&draft)try{localStorage.setItem(draftKey(draft.id),JSON.stringify(draft));}catch{}}
  function close(){if(saving)return;if(dirty&&!confirm('Not saved to the website. Close and keep the device draft?'))return;keepDraft();setDirty(false);onCloseEdit();}
  useModalFocus(modal,close,editMode);
- function select(next:string,restore=false,push=true){if(saving||!next.startsWith('en_book'))return;if(dirty&&!confirm('Keep the unsaved device draft and switch chapters?'))return;keepDraft();setDirty(false);setDraft(null);setRecovery(null);setPreview(false);setId(next);setContentsOpen(false);if(push&&next!==id)window.history.pushState({...history.state},'',standalone?chapterPath(next):'#reader/'+next);if(!editMode&&!restore)requestAnimationFrame(()=>{reader.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});});}
+ function select(next:string,restore=false,push=true){if(saving||!next.startsWith('en_book'))return;if(dirty&&!confirm('Keep the unsaved device draft and switch chapters?'))return;keepDraft();setDirty(false);setDraft(null);setRecovery(null);setPreview(false);setShareChapterId('');setId(next);setContentsOpen(false);if(push&&next!==id)window.history.pushState({...history.state},'',standalone?chapterPath(next):'#reader/'+next);if(!editMode&&!restore)requestAnimationFrame(()=>{reader.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});});}
  function update(k:keyof Chapter,v:string|boolean){setDraft(d=>d?{...d,[k]:v}:d);setDirty(true);setSaved(false);}
  async function save(){if(!draft||!admin||saving)return;setSaving(true);setError('');keepDraft();try{const r=await fetch('/api/story/'+draft.id,{method:'PUT',headers:{'Content-Type':'application/json','X-CSRF-Token':admin.csrf},body:JSON.stringify({chapter:draft,revision:draft.revision})});const x=await r.json() as {error?:string;chapters:Entry[];chapter:Chapter};if(!r.ok)throw Error(x.error||'Unable to load or save the chapter.');setChapter(x.chapter);setDraft(x.chapter);setDirty(false);setSaved(true);setRecovery(null);setEntries(list=>list.map(c=>c.id===draft.id?{...c,title_vi:draft.title_vi,title_en:draft.title_en,complete:draft.complete}:c));try{localStorage.removeItem(draftKey(draft.id));}catch{}}catch(e){setError((e as Error).message);}finally{setSaving(false);}}
  function download(){if(!draft)return;const text=editLang==='vi'?draft.text_vi:draft.text_en,title=editLang==='vi'?draft.title_vi:draft.title_en;const url=URL.createObjectURL(new Blob([title+'\n\n'+text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=draft.id+'-'+editLang+'-draft.txt';a.click();URL.revokeObjectURL(url);}
 
  const displayText=presentationPunctuation(lang==='en'?(chapter?.text_en||''):(chapter?.text_vi||''));
+ const hasChapterText=chapter?.id===id&&!loading&&Boolean(displayText.trim());
+ const shareOpen=hasChapterText&&!editMode&&shareChapterId===id;
  const displayTitle=presentationPunctuation((lang==='en'&&chapter?.title_en?chapter.title_en:chapter?.title_vi||meta?.title_vi)||'');
  const readMinutes=displayText?Math.max(1,Math.ceil(displayText.trim().split(/\s+/).length/220)):0;
  const filtered=entries.filter(c=>searchChapter(c.title_vi+' '+c.title_en+' Arc '+c.arc+' '+c.number).includes(searchChapter(query)));
@@ -134,6 +319,7 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
  return <>
   <section
    className={'story-library reader-layout enhanced-reader reader-v266 '+(standalone?'standalone-reader ':'')+(contentsOpen?'contents-open ':'')}
+   inert={shareOpen}
    data-reader-theme={pagePrefs.theme}
    data-reader-focus={focused}
    data-reader-font={pagePrefs.fontFamily||'serif'}
@@ -224,7 +410,7 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
        {!chapter?.complete&&<p className="notice">This chapter is being added.</p>}
        {displayText?(
         <div className="reader266-prose-frame" style={{fontSize:font}} lang="en">
-         <Prose text={displayText}/>
+         <Prose text={displayText} language={lang}/>
         </div>
        ):(
         <p className="archive-pending">Chapter text is not available yet.</p>
@@ -270,6 +456,10 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
 
      <AccountBookmarks chapterId={id} lang={lang}/>
 
+     {hasChapterText&&!editMode&&<button type="button" className="chapter-share-quote" aria-haspopup="dialog" onClick={()=>setShareChapterId(id)}>
+      <Quote size={16} aria-hidden="true"/>Share Quote
+     </button>}
+
      <nav className="story-pagination reader266-pagination" aria-label="Chapter navigation">
       <button type="button" className="reader266-page-card is-prev" disabled={!prevEntry} onClick={()=>prevEntry&&select(prevEntry.id)}>
        <span className="reader266-page-dir"><ChevronLeft size={15} aria-hidden="true"/>Previous Chapter</span>
@@ -281,10 +471,25 @@ export default function StoryLibrary({font,setFont,editMode,onEdit,onCloseEdit,a
       </button>
      </nav>
 
-     {chapter&&!loading&&displayText&&<ChapterDiscussion key={id} chapterId={id} lang={lang} enabled={!editMode} onViews={updateViews}/>}
+     {hasChapterText&&!editMode&&completedCount>=2&&<aside className="chapter-patronage" aria-label="Support Through Frost and Myth">
+      <p>Support the next chapters of Through Frost and Myth.</p>
+      <a href="/subscribe">Explore Imperial Tier <ArrowUpRight size={14} aria-hidden="true"/></a>
+     </aside>}
+
+     {hasChapterText&&<ChapterDiscussion key={'discussion-'+id} chapterId={id} enabled={!editMode} onViews={updateViews}/>}
+     {hasChapterText&&!editMode&&<NewsletterSignup key={'newsletter-'+id} source="chapter-end"/>}
     </div>
    </article>
   </section>
+
+  {chapter&&hasChapterText&&<ShareCardModal
+   key={chapter.id}
+   open={shareOpen}
+   onClose={()=>setShareChapterId('')}
+   initialKind="quote"
+   title={chapter.title_en}
+   targetUrl={`https://through-frost-and-myth.tfamatlas.workers.dev/read/${chapter.id}`}
+  />}
 
   {editMode&&<div className="modal-backdrop story-editor-backdrop" ref={modal}><section className="story-editor frost-shell" role="dialog" aria-modal="true" aria-labelledby="story-editor-title"><header><div><span className="eyebrow">{admin?.username}</span><h2 id="story-editor-title">Story editor</h2></div><button type="button" aria-label="Close editor" disabled={saving} onClick={close}><X/></button></header><div className="story-editor-body"><aside className="story-contents">{contents}</aside><div className="story-editor-fields"><label>Editing chapter<select disabled={saving} value={id} onChange={e=>select(e.target.value)}>{entries.map(c=><option key={c.id} value={c.id}>{c.id.startsWith('en_book')?'Book I':'Arc '+c.arc} · {presentationPunctuation(lang==='en'&&c.title_en?c.title_en:c.title_vi)}</option>)}</select></label>{loading?<p role="status">Loading text…</p>:draft?<><div className="story-editor-toolbar"><div></div><button type="button" aria-pressed={preview} onClick={()=>setPreview(v=>!v)}><Eye size={17}/>{preview?'Back to editing':'Preview'}</button><button type="button" onClick={download}><Download size={17}/>Download draft</button></div>{recovery&&<div className="story-recovery"><p>An unsaved device draft is available.</p><button type="button" onClick={()=>{setDraft({...recovery,revision:chapter?.revision??recovery.revision});setDirty(true);setRecovery(null);}}><RotateCcw size={17}/>Restore draft</button><button type="button" onClick={()=>{try{localStorage.removeItem(draftKey(id));}catch{}setRecovery(null);}}>Discard draft</button></div>}{preview?<article className="story-preview" lang={editLang}><h2>{draft[editLang==='vi'?'title_vi':'title_en']}</h2><Prose text={draft[editLang==='vi'?'text_vi':'text_en']}/></article>:<><label>Chapter title · {editLang.toUpperCase()}<input disabled={saving} value={draft[editLang==='vi'?'title_vi':'title_en']} onChange={e=>update(('title_'+editLang) as keyof Chapter,e.target.value)}/></label><label>Chapter text · {editLang.toUpperCase()}<textarea className="story-text-input" disabled={saving} lang={editLang} value={draft[editLang==='vi'?'text_vi':'text_en']} onChange={e=>update(('text_'+editLang) as keyof Chapter,e.target.value)} placeholder="Paste the full chapter here. Leave a blank line between paragraphs."/></label></>}<label className="story-complete"><input type="checkbox" disabled={saving} checked={draft.complete} onChange={e=>update('complete',e.target.checked)}/>Full chapter text is present</label><p className="story-editor-note">Saving updates the reader’s website version. The original Doc stays unchanged.</p></>:<button type="button" className="story-action" onClick={()=>setAttempt(n=>n+1)}>Reload chapter</button>}</div></div><footer><div role="status">{saved?'Saved to the website.':dirty?'Unsaved · Device draft available':'Choose a chapter, edit or paste text, then save.'}{draftWarning&&<p>{draftWarning}</p>}{error&&<><p role="alert" className="save-error">{error}</p><button type="button" disabled={saving} onClick={()=>{keepDraft();setDirty(false);setDraft(null);setAttempt(n=>n+1);}}>Load saved version to compare</button></>}</div><button type="button" className="save" disabled={!dirty||saving||loading||!draft||!admin} onClick={save}><Save size={18}/>{saving?'Saving…':'Save chapter'}</button></footer></section></div>}
  </>;

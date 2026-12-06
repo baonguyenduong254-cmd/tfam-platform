@@ -363,7 +363,22 @@ body.tfam-editorial.tfam-royal .achievement-v265 .ach265-primary-cta:hover{
   color:#b8abc4;
   font-variant-numeric:tabular-nums;
 }
+.achievement-v265 .ach241-share{
+  min-height:36px;
+  max-width:100%;
+  padding:5px 12px;
+  border:1px solid #a68254;
+  border-radius:4px;
+  background:#2b1420;
+  color:#f6db9f;
+  font:600 12px/1.3 system-ui,sans-serif;
+  cursor:pointer;
+}
+.achievement-v265 .ach241-share:hover{background:#492031}
+.achievement-v265 .ach241-share:focus-visible{outline:2px solid #f6db9f;outline-offset:3px}
 .ach265-realms{
+  min-width:0;
+  overflow-wrap:anywhere;
   font-family:Spectral,'Cormorant Garamond',Georgia,serif;
   font-size:14px;
   color:#e8cfa0;

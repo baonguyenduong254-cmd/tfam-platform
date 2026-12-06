@@ -1,0 +1,127 @@
+.tfam-share-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(8 5 12 / 78%);
+}
+
+.tfam-share-dialog {
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.8rem;
+  width: min(100%, 34rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.85rem, 4vw, 1.4rem);
+  border: 1px solid #9d8055;
+  border-radius: 0.5rem;
+  background: #0d0914;
+  color: #e2c48f;
+  color-scheme: dark;
+}
+
+.tfam-share-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tfam-share-header h2 {
+  margin: 0;
+  font: 1.65rem Georgia, serif;
+}
+
+.tfam-share-dialog button,
+.tfam-share-dialog select {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #9d8055;
+  border-radius: 0.25rem;
+  background: #1d1224;
+  color: inherit;
+  font: inherit;
+}
+
+.tfam-share-dialog button {
+  cursor: pointer;
+}
+
+.tfam-share-dialog button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.tfam-share-dialog button[aria-pressed='true'],
+.tfam-share-actions button:first-child {
+  background: #6f1a2d;
+  border-color: #e2c48f;
+}
+
+.tfam-share-dialog :focus-visible {
+  outline: 2px solid #e2c48f;
+  outline-offset: 3px;
+}
+
+.tfam-share-quote {
+  display: grid;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.tfam-share-quote select {
+  width: 100%;
+}
+
+.tfam-share-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tfam-share-formats legend {
+  margin-bottom: 0.3rem;
+  padding: 0;
+}
+
+.tfam-share-formats button {
+  flex: 1 1 8rem;
+}
+
+.tfam-share-formats small {
+  display: block;
+}
+
+.tfam-share-preview {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(43dvh, 27rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.tfam-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tfam-share-actions button {
+  flex: 1 1 auto;
+}
+
+.tfam-share-status {
+  min-height: 1.3em;
+  margin: 0;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,144 @@
+.start-page {
+  --start-gold: #dfc18d;
+  --start-line: #75634a;
+  background: #101014;
+  color: #f3eadb;
+}
+
+.start-page .site-section-nav > div {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.start-page .start-hero {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: clamp(40px, 8vw, 100px) clamp(20px, 5vw, 64px);
+}
+
+.start-genre {
+  color: var(--start-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.start-copy h1 {
+  margin: 0.25em 0;
+  font-family: var(--reading-font, Georgia, serif);
+  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.start-hook {
+  max-width: 38ch;
+  color: #d4c9b9;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.start-stats,
+.start-actions,
+.start-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.start-stats {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-stats li {
+  padding: 6px 11px;
+  border: 1px solid var(--start-line);
+  border-radius: 999px;
+  color: #d4c9b9;
+  font-size: 0.85rem;
+}
+
+.start-stats strong {
+  color: var(--start-gold);
+}
+
+.start-actions a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--start-gold);
+  border-radius: 4px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.start-actions .start-primary {
+  background: var(--start-gold);
+  color: #17130e;
+}
+
+.start-actions .start-continue,
+.start-links a {
+  color: var(--start-gold);
+}
+
+.start-links {
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.start-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.start-actions a:hover,
+.start-links a:hover {
+  text-decoration: underline;
+}
+
+.start-page a:focus-visible {
+  outline: 2px solid var(--start-gold);
+  outline-offset: 4px;
+}
+
+.start-poster {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .start-page .start-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .start-poster {
+    justify-self: center;
+    max-width: 320px;
+  }
+}

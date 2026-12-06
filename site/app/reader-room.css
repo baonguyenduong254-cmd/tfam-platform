@@ -1134,31 +1134,9 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .
 }
 
 body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion{
-  max-width:none;
-  margin:32px 0 0;
-  padding:28px 0 0;
-  border-top:1px solid var(--rule);
-  color:var(--ink);
-}
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion button,
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .discussion-signin,
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion form{
-  border-color:var(--rule)!important;
-  background:var(--panel)!important;
-  color:var(--ink)!important;
-  border-radius:0!important;
-}
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion button:hover:not(:disabled){
-  border-color:var(--rule-strong)!important;
-}
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion textarea{
-  background:var(--paper)!important;
-  color:var(--ink)!important;
-  border-color:var(--rule)!important;
-  border-radius:0!important;
-}
-body.tfam-editorial.tfam-royal main[data-tfam211] .enhanced-reader.reader-v266 .chapter-discussion>header small{
-  color:var(--muted)!important;
+  margin-top:32px;
+  padding-top:28px;
+  border-top-width:1px;
 }
 
 /* =====================================================================

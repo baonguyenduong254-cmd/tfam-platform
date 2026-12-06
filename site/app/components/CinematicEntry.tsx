@@ -14,14 +14,23 @@ import {artSlugs} from '../../lib/campaign-art';
 import {factionCapital} from '../../lib/faction-content';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {playBrassClick} from '../../lib/tactile-sfx';
+import {scopedReaderKey} from '../../lib/accounts';
+import {assetUrl} from '../../lib/media/asset-url';
+import {parseReadingPosition,READING_POSITION_KEY} from '../../lib/reading-position';
+import {editionIndex} from '../../lib/story';
 import standards from '../../public/heraldry/manifest.json';
 import {useDiscovery} from './DiscoveryProgress';
+import {useReaderAccount} from './ReaderAccount';
 import '../opening-moonfall.css';
 import '../faction-depth.css';
 
 type R=Record<string,any>;
 type Props={contentSettled:boolean;data:R;geo:R[];provinces:R[];lang:string;year:string;replay:boolean;onLanguage:(lang:string)=>void;onPrepare:()=>void;onEnter:(index:number,tab?:string)=>void};
 const flags=standards.flags as Record<string,string>;
+const chapterIds=editionIndex('en').map(({id})=>id);
+const celestialPosterSrcSet=[320,480,680]
+ .map(width=>`${assetUrl(`/brand/tfam-poster-celestial-${width}.webp`)} ${width}w`)
+ .join(', ');
 
 function resolveStageBackdrop(id:string,f:R|undefined){
  if(id==='castilian_empire')return '/overview223/castilian-arrival.webp';
@@ -44,6 +53,26 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const tilt=useRef<{frame:number;crest:HTMLElement|null;card:HTMLElement|null;x:number;y:number}>({frame:0,crest:null,card:null,x:0,y:0});
  const stageRef=useRef<HTMLElement>(null);
  const discovery=useDiscovery();
+ const account=useReaderAccount();
+ const positionKey=scopedReaderKey(READING_POSITION_KEY,account.data?.profile?.id);
+ const [continueId,setContinueId]=useState<string|null>(null);
+
+ useEffect(()=>{
+  if(!account.ready)return;
+  const readCheckpoint=()=>{
+   try{
+    setContinueId(parseReadingPosition(localStorage.getItem(positionKey),chapterIds)?.chapterId??null);
+   }catch{
+    setContinueId(null);
+   }
+  };
+  const sync=(event:StorageEvent)=>{
+   if(event.key===positionKey||event.key===null)readCheckpoint();
+  };
+  readCheckpoint();
+  window.addEventListener('storage',sync);
+  return()=>window.removeEventListener('storage',sync);
+ },[account.ready,account.epoch,positionKey,choose]);
 
  const allRealmIds=useMemo(()=>factionGroups.flatMap(g=>g.ids),[]);
  const findRecord=useCallback((id:string):(R&{id:string;subtitle?:string})|undefined=>data.factions.find((row:R)=>row.id===id)||revoltSlots.find(row=>row.id===id),[data.factions]);
@@ -197,6 +226,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
 
   <AnimatePresence mode="wait" initial={false}>
    {!choose?<motion.section key="opening" className="opening-title astral-opening-hero" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
+    <div className="opening-hero-copy">
     <div className="opening-work-title">
      <span className="opening-crest-rule" aria-hidden="true"/>
      <h1><span>Through Frost</span><em>and Myth<sup aria-label="copyright">©</sup></em></h1>
@@ -223,6 +253,13 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
       </ImperialPhysicalCard>
      </div>
     </div>
+    {continueId&&<a className="opening-continue" href={`/read/${encodeURIComponent(continueId)}`}>Continue Reading</a>}
+    </div>
+    <a className="opening-poster" href="/chronicles" aria-label="Explore The Chronicles">
+     <img src={assetUrl('/brand/tfam-poster-celestial-480.webp')} srcSet={celestialPosterSrcSet}
+      sizes="(max-width: 760px) 180px, (max-width: 941px) 160px, (max-width: 1647px) 17vw, 280px"
+      width={480} height={720} alt="" decoding="async"/>
+    </a>
    </motion.section>:<motion.section key="banners" className="faction-selection faction-depth astral-portal-grid" aria-labelledby="horizon-title" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
     <header className="horizon-intro astral-intro">
      <h1 id="horizon-title">Choose Your Realm</h1>

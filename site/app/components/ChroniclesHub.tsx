@@ -2,9 +2,12 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,BookOpen,Search,Sparkles,X} from 'lucide-react';
 import englishIndex from '../../lib/story/english-arc1-final-index.json';
+import {assetUrl} from '../../lib/media/asset-url';
+import {parseReadingPosition,READING_POSITION_KEY} from '../../lib/reading-position';
 import ImperialSectionHeader from './ImperialSectionHeader';
 import ImperialAmbientShader from './ImperialAmbientShader';
 import ImperialPhysicalCard from './ImperialPhysicalCard';
+import NewsletterSignup from './NewsletterSignup';
 import '../chronicles-211.css';
 
 const fallbackArtwork = '/art/evelyne-monodica-moonfall-205-1920.webp';
@@ -28,15 +31,72 @@ const sixArcs = [
 
 type ArcEdition = (typeof sixArcs)[number];
 const publishedChapters = englishIndex as EnglishChapter[];
+const publishedChapterIds = publishedChapters.map(chapter => chapter.id);
+const firstArcChapter = publishedChapters.find(chapter => chapter.arc === 1);
+const estimatedWords = publishedChapters.length * 2500;
+const numberFormat = new Intl.NumberFormat('en');
+const posters = [
+  {name: 'Naval', slug: 'naval'},
+  {name: 'Celestial', slug: 'celestial'},
+].map(({name, slug}) => {
+  const sources = [320, 480, 680].map(width => ({
+    width,
+    url: assetUrl(`/brand/tfam-poster-${slug}-${width}.webp`),
+  }));
+  return {
+    name,
+    thumbnail: sources[1].url,
+    fullSize: sources[2].url,
+    srcSet: sources.map(({url, width}) => `${url} ${width}w`).join(', '),
+  };
+});
+
+type Engagement = {
+  total?: number;
+  totalViews?: number;
+  ratingAvg?: number;
+  ratingCount?: number;
+  averageRating?: number;
+};
 
 export default function ChroniclesHub(){
   const [selectedArc, setSelectedArc] = useState<ArcEdition | null>(null);
   const [chapterQuery, setChapterQuery] = useState('');
+  const [selectedPoster, setSelectedPoster] = useState<(typeof posters)[number] | null>(null);
+  const [resumeChapterId, setResumeChapterId] = useState<string>();
+  const [engagement, setEngagement] = useState<Engagement | null>(null);
+  const totalViews = engagement?.total ?? engagement?.totalViews;
+  const averageRating = engagement?.ratingAvg ?? engagement?.averageRating;
 
   const dialog = useRef<HTMLDialogElement>(null);
+  const posterDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (selectedArc) dialog.current?.showModal();
   }, [selectedArc]);
+
+  useEffect(() => {
+    if (selectedPoster) posterDialog.current?.showModal();
+  }, [selectedPoster]);
+
+  useEffect(() => {
+    try {
+      const position = parseReadingPosition(localStorage.getItem(READING_POSITION_KEY), publishedChapterIds);
+      if (position?.lang === 'en') setResumeChapterId(position.chapterId);
+    } catch {
+      // Storage can be unavailable in the browser.
+    }
+
+    const controller = new AbortController();
+    fetch('/api/engagement', {signal: controller.signal, cache: 'no-store'})
+      .then(async response => response.ok ? (await response.json()) as Engagement : null)
+      .then(data => {
+        if (!controller.signal.aborted) setEngagement(data);
+      })
+      .catch(() => {
+        // The library remains usable without engagement data.
+      });
+    return () => controller.abort();
+  }, []);
 
   const arcChapters = useMemo(
     () => (selectedArc ? publishedChapters.filter(ch => ch.arc === selectedArc.arc) : []),
@@ -69,7 +129,7 @@ export default function ChroniclesHub(){
     setChapterQuery('');
   }
 
-  const firstPublishedHref = publishedChapters.length > 0 ? `/read/${publishedChapters[0].id}` : null;
+  const readingChapterId = resumeChapterId ?? firstArcChapter?.id;
 
   return (
     <section className="chronicle211 chronicles-v250-shelf chronicles-v265 tfam-section-ambient" aria-labelledby="library250-title">
@@ -79,17 +139,49 @@ export default function ChroniclesHub(){
         title="The Chronicles"
         subtitle="Six collector volumes tracing the frozen war of 1715–1716."
         titleId="library250-title"
-        countValue={publishedChapters.length}
-        countLabel="published chapters"
-        rightControls={
-          firstPublishedHref ? (
-            <a className="chr265-hero-cta" href={firstPublishedHref}>
-              <span>Begin Arc I</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          ) : undefined
-        }
       />
+
+      <div className="chr265-diptych" role="group" aria-label="Collector Diptych">
+        {posters.map(poster => (
+          <ImperialPhysicalCard
+            as="button"
+            type="button"
+            key={poster.name}
+            className="chr265-poster"
+            aria-label={`Enlarge ${poster.name} poster`}
+            aria-haspopup="dialog"
+            onClick={() => setSelectedPoster(poster)}
+          >
+            <img
+              src={poster.thumbnail}
+              srcSet={poster.srcSet}
+              sizes="(max-width: 680px) 50vw, 320px"
+              width={480}
+              height={720}
+              alt=""
+            />
+          </ImperialPhysicalCard>
+        ))}
+      </div>
+
+      <div className="chr265-book-stats">
+        <ul aria-label="Book statistics">
+          <li>{numberFormat.format(publishedChapters.length)} published English chapters</li>
+          <li title="Estimated at 2,500 words per chapter">≈ {numberFormat.format(estimatedWords)} words</li>
+          {typeof totalViews === 'number' && (
+            <li>{numberFormat.format(totalViews)} total views</li>
+          )}
+          {(engagement?.ratingCount ?? 0) > 0 && typeof averageRating === 'number' && (
+            <li><span aria-hidden="true">★ </span>{averageRating.toFixed(1)} / 5 rating</li>
+          )}
+        </ul>
+        {readingChapterId && (
+          <a className="chr265-hero-cta" href={`/read/${readingChapterId}`}>
+            <span>{resumeChapterId ? 'Continue Reading' : 'Begin Arc I'}</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </div>
 
       <div className="v250-arcs-grid" role="group" aria-label="Chronicles volumes">
         {sixArcs.map(arc => {
@@ -145,6 +237,30 @@ export default function ChroniclesHub(){
           );
         })}
       </div>
+
+      <NewsletterSignup source="chronicles" />
+
+      {selectedPoster && (
+        <dialog
+          ref={posterDialog}
+          className="chr265-poster-dialog"
+          aria-label={`${selectedPoster.name} poster`}
+          onClose={() => setSelectedPoster(null)}
+          onClick={event => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          <img src={selectedPoster.fullSize} alt={`${selectedPoster.name} collector poster`} />
+          <button
+            type="button"
+            className="v250-arc-close"
+            aria-label="Close poster"
+            onClick={() => posterDialog.current?.close()}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </dialog>
+      )}
 
       {selectedArc && (
         <dialog

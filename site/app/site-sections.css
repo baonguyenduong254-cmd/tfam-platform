@@ -32,4 +32,33 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .site-section-nav>div{
  gap:.25rem 1.25rem;
  overflow:visible;
 }
+@media(min-width:701px){
+ body.tfam-editorial .site-section-nav{
+  display:flex !important;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 24px;
+ }
+ body.tfam-editorial .site-section-nav > .tfam-brand--section-nav,
+ body.tfam-editorial .site-section-nav > .site-section-brand{
+  flex:0 0 auto;
+  white-space:nowrap;
+ }
+ .site-section-nav>div,
+ body.tfam-editorial .site-section-nav>div,
+ body.tfam-editorial.tfam-royal main[data-tfam211] .site-section-nav>div{
+  display:flex !important;
+  flex:1 1 auto;
+  width:auto !important;
+  flex-wrap:wrap;
+  gap:.65rem 1.25rem;
+  justify-content:flex-end;
+  overflow:visible;
+ }
+ body.tfam-editorial .site-section-nav>div>a{
+  flex:0 0 auto;
+  white-space:nowrap;
+ }
+}
 .site-section-nav a:focus-visible{outline:2px solid #ffe8ba;outline-offset:3px}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-11-22T15:24:45.419Z",
+  "verifiedAt": "2026-12-06T17:47:07.494Z",
   "assets": {
     "/military/art/add_f11_04.thumb.webp": {
       "key": "images/military/thumbs/add_f11_04.thumb.webp",
@@ -14556,6 +14556,41 @@
       "key": "images/brand/leonardo-studio-crest.webp",
       "bytes": 26508,
       "sha256": "526c579ba4e64a9abae8675dec59c4dac658ceb70fda731ddfa60b45b2f34dc7"
+    },
+    "/brand/tfam-poster-celestial-320.webp": {
+      "key": "images/brand/tfam-poster-celestial-320.webp",
+      "bytes": 61592,
+      "sha256": "2bc62fa4d6fea2278619d692ed50881979e76a2a90bd3b1e016066fc58c2a802"
+    },
+    "/brand/tfam-poster-celestial-480.webp": {
+      "key": "images/brand/tfam-poster-celestial-480.webp",
+      "bytes": 119850,
+      "sha256": "f77c4481b226b1a8a8410a2af02aa907e8d342bedb9da0d0b18b3354a16f5c9d"
+    },
+    "/brand/tfam-poster-celestial-680.webp": {
+      "key": "images/brand/tfam-poster-celestial-680.webp",
+      "bytes": 216198,
+      "sha256": "af7f5a83b72a2662e7512310b214d2da57db5205b0d994ebdc60927ef112dc58"
+    },
+    "/brand/tfam-poster-naval-320.webp": {
+      "key": "images/brand/tfam-poster-naval-320.webp",
+      "bytes": 51268,
+      "sha256": "3cd871f6b9b28a9399d36badc4e2649ed23323f41be00583bb6263bf7404ab86"
+    },
+    "/brand/tfam-poster-naval-480.webp": {
+      "key": "images/brand/tfam-poster-naval-480.webp",
+      "bytes": 98504,
+      "sha256": "b58fe4e2538bb971250616aca4a147a799bea92396aead6133fc28083fdb94dd"
+    },
+    "/brand/tfam-poster-naval-680.webp": {
+      "key": "images/brand/tfam-poster-naval-680.webp",
+      "bytes": 173324,
+      "sha256": "8dd026422f0d9b4bea9d9573d6ff5b5a94a248d3b4f6a25a0134a6235b8f5e25"
+    },
+    "/brand/og-tfam-posters.jpg": {
+      "key": "images/brand/og-tfam-posters.jpg",
+      "bytes": 191509,
+      "sha256": "733f4ebd3962e50b000a258d19511b7c463d54e76c355f9c9643576b1ceceb0b"
     }
   }
 }

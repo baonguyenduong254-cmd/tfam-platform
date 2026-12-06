@@ -24,3 +24,33 @@
 .account-tier-card.is-imperial .account-tier-pill{color:#f2ce85}
 .account-tier-desc{margin:0;font-size:14px;line-height:1.55;color:#c7d3d8}
 .account-tier-actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
+
+.account-comments ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-comments li {
+  padding: 14px;
+  border: 1px solid #e2c48f38;
+  background: #0d0914;
+  overflow-wrap: anywhere;
+}
+
+.reader-account-dialog .account-comments li a {
+  justify-content: flex-start;
+  text-align: left;
+  color: #e2c48f;
+}
+
+.account-comments time {
+  display: block;
+  margin-top: 6px;
+  color: #c6e5f5;
+  font-size: 14px;
+}
+
+.account-comments li p { margin: .5rem 0; white-space: pre-wrap; }

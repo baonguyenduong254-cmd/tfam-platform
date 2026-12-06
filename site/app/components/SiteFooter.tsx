@@ -11,6 +11,7 @@ type SiteFooterProps = {
 
 const footerLinks = [
   { href: '/chronicles', label: 'The Chronicles' },
+  { href: '/timeline', label: 'Timeline' },
   { href: '/vestigium', label: 'Maison Vestigium' },
   { href: '/achievements', label: 'Achievements' },
   { href: '/legal', label: 'Legal & Attributions' },
@@ -56,7 +57,11 @@ export default function SiteFooter({
           ))}
         </nav>
 
-        <div className="tfam-studio-plate">
+        <a
+          href="/showcase"
+          className="tfam-studio-plate"
+          aria-label="LeonardoStudio — Custom Author Platforms & Case Study"
+        >
           <img
             src={assetUrl('/leonardo-studio-crest.webp')}
             alt="LeonardoStudio crest"
@@ -71,7 +76,7 @@ export default function SiteFooter({
               LeonardoStudio<sup className="tfam-studio-tm">™</sup>
             </p>
           </div>
-        </div>
+        </a>
       </div>
     </footer>
   );
