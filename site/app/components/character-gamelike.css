@@ -82,6 +82,7 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
 
 /* ---------- STAGE 1: UNIFIED IMPERIAL ROSTER HERO & COLLECTOR HALL ---------- */
 .roster-hall{
+  position:relative;
   --rh-ink:#f6ebd8;
   --rh-subtle:#cdc0d4;
   --rh-muted:#9f92aa;
@@ -97,6 +98,54 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
 .roster-hall button{cursor:pointer;border:0;background:none;border-radius:0}
 .roster-hall a{color:inherit;text-decoration:none}
 .roster-hall :is(button,input,select,a):focus-visible{outline:2px solid #f0d29b;outline-offset:3px}
+
+.char-vfx-canvas{
+  position:absolute;
+  pointer-events:none;
+  z-index:8;
+  mix-blend-mode:screen;
+}
+
+.roster-hall :is(.roster-card,.roster-spotlight):is(:hover,:focus-visible){
+  border-color:var(--char-border,var(--card-from,#e6c78f));
+}
+
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .roster-hall .char-name-gradient{
+    background-image:linear-gradient(108deg,var(--char-g1),var(--char-g2),var(--char-g3),var(--char-g4),var(--char-g1));
+    background-size:260% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 2px 10px var(--char-glow));
+  }
+}
+
+@keyframes tfam-char-name-flow{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
+.roster-hall .char-name-gradient{
+  animation:tfam-char-name-flow 5.6s ease-in-out infinite alternate;
+}
+.roster-hall :is(.roster-card,.roster-spotlight):is(:hover,:focus-visible) .char-name-gradient{
+  animation:tfam-char-name-flow 2.2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 2px 14px var(--char-glow));
+}
+@media (prefers-reduced-motion:reduce){
+  .roster-hall .char-name-gradient{
+    animation-duration:10s;
+  }
+  .roster-hall :is(.roster-card,.roster-spotlight):is(:hover,:focus-visible) .char-name-gradient{
+    animation-duration:6s;
+  }
+}
+
+@media (forced-colors:active){
+  .roster-hall .char-name-gradient{color:LinkText;background:none;filter:none}
+  .char-vfx-canvas{display:none}
+}
 
 /* Unified Atmospheric Hero Header (replaces 3 stacked bars with 1 cohesive frame) */
 .roster-hero{

@@ -1,16 +1,18 @@
 'use client';
 import {MotionConfig,motion} from 'motion/react';
-import {useEffect,useMemo,useState,type CSSProperties} from 'react';
+import {useCallback,useEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
 import {characterArtwork,hasFullBleedRosterPortrait} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {characterHref,resolveCharacterId} from '../../lib/character-slug';
 import {courtGroup} from '../../lib/character-attributes';
 import {characterRating,RATING_AXES} from '../../lib/character-rating';
+import {characterNameGradientStyle,resolveCharacterVfx,type CharacterVfxProfile} from '../../lib/character-vfx';
 import {assetUrl} from '../../lib/media/asset-url';
 import {playBrassClick} from '../../lib/tactile-sfx';
 import {AXIS_PALETTE} from './CharacterRadar';
 import CharacterRosterIcon, {rosterIconPath} from './CharacterRosterIcon';
+import CharacterCardVfxOverlay,{type CharacterVfxTarget} from './CharacterCardVfxOverlay';
 import './character-gamelike.css';
 
 type Row=Record<string,any>;
@@ -46,6 +48,109 @@ function RosterCardArt({character,full=false,eager=false}:{character:Row;full?:b
  return <img src={assetUrl(src)} className={cls} alt="" loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>;
 }
 
+type VfxCard={element:HTMLAnchorElement;vfx:CharacterVfxProfile};
+type HoveredVfxCard=VfxCard&{x:number;y:number};
+const clampUnit=(value:number)=>Math.max(0,Math.min(1,value));
+
+function useRosterVfx(){
+ const hallRef=useRef<HTMLElement>(null);
+ const hovered=useRef<HoveredVfxCard|null>(null);
+ const focused=useRef<VfxCard|null>(null);
+ const frame=useRef(0);
+ const measureUntil=useRef(0);
+ const [target,setTarget]=useState<CharacterVfxTarget|null>(null);
+
+ const schedule=useCallback(function scheduleMeasurement(){
+  if(frame.current||document.hidden)return;
+  frame.current=requestAnimationFrame(now=>{
+   frame.current=0;
+   const hall=hallRef.current;
+   if(!hall?.contains(hovered.current?.element??null))hovered.current=null;
+   if(!hall?.contains(focused.current?.element??null))focused.current=null;
+   const pointer=hovered.current;
+   const card=pointer??focused.current;
+   if(!hall||!card){
+    setTarget(null);
+    return;
+   }
+   const rect=card.element.getBoundingClientRect();
+   if(!rect.width||!rect.height){
+    setTarget(null);
+    return;
+   }
+   const bounds=hall.getBoundingClientRect();
+   const next={
+    left:rect.left-bounds.left-hall.clientLeft+hall.scrollLeft,
+    top:rect.top-bounds.top-hall.clientTop+hall.scrollTop,
+    width:rect.width,
+    height:rect.height,
+    radius:Number.parseFloat(getComputedStyle(card.element).borderTopLeftRadius)||0,
+    vfx:card.vfx,
+    pointerX:pointer?clampUnit((pointer.x-rect.left)/rect.width):0.5,
+    pointerY:pointer?clampUnit((pointer.y-rect.top)/rect.height):0.5,
+   };
+   setTarget(previous=>previous&&previous.vfx===next.vfx&&previous.left===next.left&&
+     previous.top===next.top&&previous.width===next.width&&previous.height===next.height&&
+     previous.radius===next.radius&&previous.pointerX===next.pointerX&&previous.pointerY===next.pointerY
+     ?previous:next);
+   if(now<measureUntil.current)scheduleMeasurement();
+  });
+ },[]);
+
+ useEffect(()=>{
+  const hall=hallRef.current;
+  if(!hall)return;
+  const resize=new ResizeObserver(schedule);
+  resize.observe(hall);
+  const cards=new MutationObserver(schedule);
+  cards.observe(hall,{childList:true,subtree:true});
+  window.addEventListener('scroll',schedule,{capture:true,passive:true});
+  document.addEventListener('visibilitychange',schedule);
+  return ()=>{
+   cancelAnimationFrame(frame.current);
+   frame.current=0;
+   resize.disconnect();
+   cards.disconnect();
+   window.removeEventListener('scroll',schedule,true);
+   document.removeEventListener('visibilitychange',schedule);
+  };
+ },[schedule]);
+
+ function bind(vfx:CharacterVfxProfile){
+  function trackPointer(event:PointerEvent<HTMLAnchorElement>){
+   if(event.pointerType==='touch')return;
+   if(hovered.current?.element!==event.currentTarget){
+    // Follow the card while its CSS hover translation settles.
+    measureUntil.current=performance.now()+300;
+   }
+   hovered.current={element:event.currentTarget,vfx,x:event.clientX,y:event.clientY};
+   schedule();
+  }
+  return {
+   onPointerEnter:trackPointer,
+   onPointerMove:trackPointer,
+   onPointerLeave:(event:PointerEvent<HTMLAnchorElement>)=>{
+    if(hovered.current?.element!==event.currentTarget)return;
+    hovered.current=null;
+    measureUntil.current=focused.current?.element===event.currentTarget?performance.now()+300:0;
+    schedule();
+   },
+   onFocus:(event:React.FocusEvent<HTMLAnchorElement>)=>{
+    if(!event.currentTarget.matches(':focus-visible'))return;
+    focused.current={element:event.currentTarget,vfx};
+    schedule();
+   },
+   onBlur:(event:React.FocusEvent<HTMLAnchorElement>)=>{
+    if(focused.current?.element!==event.currentTarget)return;
+    focused.current=null;
+    schedule();
+   },
+  };
+ }
+
+ return {hallRef,target,bind};
+}
+
 /**
  * TFAM v275 Castilian Character Register:
  * Every card links directly to the dedicated full-page dossier at /characters/<id>.
@@ -66,6 +171,8 @@ export default function CharacterShowcase({
  const deduped=useMemo(()=>canonicalCharacters(characters),[characters]);
  const [query,setQuery]=useState('');
  const [group,setGroup]=useState<string>('all');
+ const {hallRef,target:vfxTarget,bind:bindVfx}=useRosterVfx();
+ const vfxProfiles=useMemo(()=>new Map(deduped.map(c=>[c,resolveCharacterVfx(c)] as const)),[deduped]);
 
  const visible=useMemo(()=>deduped.filter(c=>(group==='all'||courtGroup(c)===group)&&matchesQuery(c,query)),[deduped,group,query]);
  const showSpotlight=group==='all'&&!query.trim();
@@ -89,8 +196,9 @@ export default function CharacterShowcase({
  const featuredRating=useMemo(()=>featuredCrown?characterRating(featuredCrown):null,[featuredCrown]);
  const featuredTopAxis=featuredRating?featuredRating.topAxes[0]:'presence';
  const featuredPal=AXIS_PALETTE[featuredTopAxis];
+ const featuredVfx=featuredCrown&&vfxProfiles.get(featuredCrown);
 
- return <MotionConfig reducedMotion="never"><section className="roster-hall" aria-labelledby="archive-title">
+ return <MotionConfig reducedMotion="never"><section ref={hallRef} className="roster-hall" aria-labelledby="archive-title">
   {/* UNIFIED IMPERIAL ROSTER HERO HEADER */}
   <header className="roster-hero">
    <div className="roster-hero-aura" aria-hidden="true"/>
@@ -143,7 +251,7 @@ export default function CharacterShowcase({
 
   {/* FEATURED SOVEREIGN SPOTLIGHT + 4-COLUMN COLLECTOR HALL */}
   {visible.length>0?<>
-   {featuredCrown&&<a
+   {featuredCrown&&featuredVfx&&<a
     href={characterHref(featuredCrown.id)}
     className="roster-spotlight"
     style={{
@@ -151,7 +259,10 @@ export default function CharacterShowcase({
      '--card-to':featuredPal.to,
      '--card-glow':featuredPal.glow,
      '--card-tint':featuredPal.tint,
+     ...characterNameGradientStyle(featuredVfx),
+     '--char-border':featuredVfx.primaryHex,
     } as CSSProperties}
+    {...bindVfx(featuredVfx)}
     onClick={handleCardClick}
     aria-label={'Inspect sovereign '+(featuredCrown.name_en||featuredCrown.name||'')}
    >
@@ -161,7 +272,7 @@ export default function CharacterShowcase({
     </span>
     <span className="roster-spotlight-body">
      <span className="roster-spotlight-kicker"><Crown size={14} aria-hidden="true"/>{canonicalCharacterRole(featuredCrown)||'Sovereign'}</span>
-     <strong>{featuredCrown.name_en||featuredCrown.name||''}</strong>
+     <strong className="char-name-gradient">{featuredCrown.name_en||featuredCrown.name||''}</strong>
      {featuredRating&&<span className="roster-spotlight-stats">
       <span className="roster-spotlight-grade"><em>{featuredRating.overallGrade}</em><small>{featuredRating.overallScore}</small></span>
       <span className="roster-spotlight-arch">
@@ -175,6 +286,7 @@ export default function CharacterShowcase({
 
    {gridCharacters.length>0&&<div className="roster-hall-grid">
     {gridCharacters.map((c,idx)=>{
+     const vfx=vfxProfiles.get(c)??resolveCharacterVfx(c);
      const guardNum=c.guard_number?String(c.guard_number).padStart(2,'0'):'';
      const isCrown=courtGroup(c)==='crown';
      const role=canonicalCharacterRole(c);
@@ -191,7 +303,10 @@ export default function CharacterShowcase({
        '--card-to':pal.to,
        '--card-glow':pal.glow,
        '--card-tint':pal.tint,
+       ...characterNameGradientStyle(vfx),
+       '--char-border':vfx.primaryHex,
       } as CSSProperties}
+      {...bindVfx(vfx)}
       onClick={handleCardClick}
       aria-label={'Inspect '+(c.name_en||c.name||'')+(guardNum?', Guard '+guardNum:'')}
      >
@@ -206,7 +321,7 @@ export default function CharacterShowcase({
       <span className="roster-card-scrim" aria-hidden="true"/>
       <span className="roster-card-copy">
        <small>{subtitle}</small>
-       <strong>{c.name_en||c.name||''}</strong>
+       <strong className="char-name-gradient">{c.name_en||c.name||''}</strong>
       </span>
       <span className="roster-card-beam" aria-hidden="true"/>
      </a>;
@@ -216,5 +331,6 @@ export default function CharacterShowcase({
    <p>No matching characters found.</p>
    <button type="button" onClick={()=>{playBrassClick();setQuery('');setGroup('all');}}>Reset filters</button>
   </div>}
+  <CharacterCardVfxOverlay target={vfxTarget}/>
  </section></MotionConfig>;
 }

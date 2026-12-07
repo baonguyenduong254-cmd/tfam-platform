@@ -349,6 +349,29 @@
   text-shadow:0 4px 24px rgba(0,0,0,.65);
   text-wrap:balance;
 }
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .char-page-intro-col h1.char-name-gradient{
+    background-image:linear-gradient(108deg,var(--char-g1),var(--char-g2),var(--char-g3),var(--char-g4),var(--char-g1));
+    background-size:260% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 4px 18px var(--char-glow,rgba(226,196,143,.42)));
+  }
+}
+@keyframes tfam-profile-name-flow{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
+.char-page-intro-col h1.char-name-gradient{
+  animation:tfam-profile-name-flow 5.6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion:reduce){
+  .char-page-intro-col h1.char-name-gradient{
+    animation-duration:10s;
+  }
+}
 .char-page-office{
   display:inline-flex;
   align-items:center;

@@ -26,7 +26,10 @@ import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} fr
 import {dossierBonds,dossierExhibits,isPublicDossierBond,isSpectralDossier} from '../../lib/castilian-dossiers-sync';
 import {characterArtwork,characterCutout} from '../../lib/character-artwork';
 import {isRemovedRosterCharacter,withCharacterPortraits} from '../../lib/character-portraits';
+import {upgradeAtlas} from '../../lib/atlas-upgrade';
+import {upgradeCastilianDossiers} from '../../lib/castilian-dossier-upgrade';
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
+import {characterNameGradientStyle,resolveCharacterVfx} from '../../lib/character-vfx';
 import {orderCharacters} from '../../lib/character-order';
 import {assetUrl} from '../../lib/media/asset-url';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
@@ -146,7 +149,7 @@ function BondMotif({tier}:{tier:BondTier}){
  }
 }
 
-const INITIAL_DATA=withCharacterPortraits(seed);
+const INITIAL_DATA=withCharacterPortraits(upgradeCastilianDossiers(upgradeAtlas(seed)));
 
 export default function CharacterProfilePage({initialId}:{initialId:string}){
  const discovery=useDiscovery();
@@ -307,7 +310,8 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const rawGroup=courtGroup(safeCharacter);
  const archetypeGroup=rawGroup==='crown'||rawGroup==='guard'?rawGroup:'official';
  const rating=characterRating(safeCharacter);
- const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:'rgba(226, 178, 108, 0.28)';
+ const heroVfx=resolveCharacterVfx(safeCharacter);
+ const primaryAura=rating?AXIS_AURA[rating.topAxes[0]]:heroVfx.nameGlow;
 
  const stageCutout=activeSkin.id==='uniform'&&!activeLook?characterCutout(safeCharacter,false,true):undefined;
  const portrait=activeLook?.src||(activeSkin.id==='uniform'?(stageCutout||canonicalCharacterArtwork(safeCharacter)):undefined);
@@ -462,7 +466,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       <span className="char-page-kicker">{safeCharacter.id==='isabella_testarossa_de_aragon'&&<Crown size={14} aria-hidden="true"/>}{displayRole}</span>
      </div>
 
-     <h1>{name}</h1>
+     <h1 className="char-name-gradient" style={characterNameGradientStyle(heroVfx) as CSSProperties}>{name}</h1>
 
      {office&&<p className="char-page-office"><Shield size={15} aria-hidden="true"/><span>{office}</span></p>}
 
