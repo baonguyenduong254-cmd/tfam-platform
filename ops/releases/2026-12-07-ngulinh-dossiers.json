@@ -1,0 +1,13 @@
+{
+  "release": "Ngũ Linh Nhẫn Cổ",
+  "canonSource": "TFAM - POWER, editorial revision dated 2026-12-07",
+  "target": "https://through-frost-and-myth.tfamatlas.workers.dev",
+  "d1Database": "tfam-content",
+  "atlasDossierRevision": 9,
+  "guardSeats": [15, 16, 17, 19, 20],
+  "r2AssetPrefix": "images/portraits/ngulinh-v1/",
+  "checks": [
+    "Existing production roster checked before release: 41 characters, revision 42, dossier revision 8, all five seats vacant.",
+    "Production pipeline must verify R2 artwork hashes before deploy and verify the five persisted dossiers directly in D1 after deploy."
+  ]
+}

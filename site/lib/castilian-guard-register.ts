@@ -1,5 +1,6 @@
 import {castilianCanonRating} from './character-rating';
 import {newCastilianGuard} from './castilian-dossier-art';
+import ngulinh from './ngulinh-dossiers.json';
 
 type Character = Record<string, any>;
 
@@ -35,6 +36,7 @@ export const castilianGuardRegister = new Map<string, {number: number; name?: st
   ['robert_salcedo', {number: 99, name: 'Robert Salcedo'}],
   ['leonardo_razen', {number: 100}],
   ...newCastilianGuard.map(({id, number, name}): [string, {number: number; name: string}] => [id, {number, name}]),
+  ...Object.values(ngulinh).map(({id, guard_number}): [string, {number: number}] => [id, {number: guard_number}]),
 ]);
 
 export function restoreMissingGuardEntries(characters: Character[]): Character[] {

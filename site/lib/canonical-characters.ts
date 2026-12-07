@@ -2,6 +2,7 @@ import {newCastilianGuard} from './castilian-dossier-art';
 import wardrobe from './wardrobe-manifest.json';
 import {characterArtwork} from './character-artwork';
 import {orderCharacters} from './character-order';
+import ngulinh from './ngulinh-dossiers.json';
 
 type Row = Record<string, any>;
 const art = wardrobe as Record<string, Record<string, string>>;
@@ -15,6 +16,7 @@ const guardNames: Record<number, string> = {
   70: 'Setenta', 88: 'Ochenta y ocho', 89: 'Ochenta y nueve', 90: 'Noventa',
   97: 'Noventa y siete', 99: 'Noventa y nueve', 100: 'Cien',
   ...Object.fromEntries(newCastilianGuard.map(({number, title}) => [number, title])),
+  ...Object.fromEntries(Object.values(ngulinh).map(({guard_number, guard_title}) => [guard_number, guard_title])),
 };
 
 function normalizeAsset(src?: string): string {

@@ -1,0 +1,197 @@
+{
+  "la_llorona": {
+    "id": "la_llorona",
+    "name": "La Llorona",
+    "name_en": "La Llorona",
+    "name_vi": "La Llorona",
+    "guard_number": 15,
+    "guard_title": "Quince",
+    "faction_id": "castilian_empire",
+    "castilian_branch": "guard",
+    "canon_arcs": "VII",
+    "role_en": "The Mother by the Water",
+    "role_vi": "Người mẹ bên dòng nước",
+    "public_lore_en": "La Llorona leads the Five Wraiths of the Ancient Ring.",
+    "public_lore_vi": "La Llorona đứng đầu Ngũ Linh Nhẫn Cổ.",
+    "lore_en": "In 1701, a Spanish soldier returning from the Americas presented a cursed ring to harm Isabella. Isabella won over its three hostile spirits. La Llorona, the first to relent, had once mourned her children by a river. She now leads the ring’s five guardians.",
+    "lore_vi": "Năm 1701, một người lính Tây Ban Nha từ châu Mỹ trở về dâng chiếc nhẫn nguyền để hại Isabella. La Llorona, oán linh khóc con bên sông, là người đầu tiên trong ba ác linh được cô bé cảm hóa. Nàng trở thành người đứng đầu Ngũ Linh Nhẫn Cổ.",
+    "traits_en": [
+      "Tall and slender, she wears a sodden mourning veil that drips black water. A thorn-ring helm hides her eyes."
+    ],
+    "traits_vi": [
+      "La Llorona cao gầy, khoác tấm khăn tang ướt sũng nhỏ từng giọt nước đen không dứt xuống nền đá. Chiếc mũ trụ sắt chạm hình vòng gai mờ che kín từ sống mũi trở lên, để lộ đôi môi nhợt nhạt luôn khẽ mở như đang ngân một khúc khóc dài không thành lời."
+    ],
+    "skills_en": [
+      "Lament of Black Water · Río de Lágrimas. She draws black water from nearby sources. Her lament smothers the flames of supernatural powers and breaks concentration. Hands rise from the flood to seize her enemies and pull them under.",
+      "She can pass through stone walls."
+    ],
+    "skills_vi": [
+      "LỆ THỦY TRẦM LUÂN · RÍO DE LÁGRIMAS. La Llorona kéo dòng nước đen từ các con kênh và nguồn nước xung quanh dâng tràn lên phố thành một mặt gương sâu không đáy. Tiếng khóc than thoát ra từ phần miệng hở sau lớp giáp sắt làm tắt lịm ngọn lửa quyền năng, phá vỡ nhịp tập trung và khiến kẻ nghe lâu bị rỉ máu tai. Dưới mặt nước đen, vô số bàn tay nước trồi lên siết chặt cổ chân kẻ địch, kéo chìm hàng loạt đối thủ xuống đáy không gian nước câm lặng.",
+      "Ở dạng Wraith, nàng có thể lướt xuyên qua tường đá."
+    ],
+    "portrait_asset": "/portraits/ngulinh-v1/la-llorona-portrait.webp",
+    "portrait_thumbnail": "/portraits/ngulinh-v1/la-llorona-portrait-thumb.webp",
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ]
+  },
+  "la_sayona": {
+    "id": "la_sayona",
+    "name": "La Sayona",
+    "name_en": "La Sayona",
+    "name_vi": "La Sayona",
+    "guard_number": 16,
+    "guard_title": "Dieciséis",
+    "faction_id": "castilian_empire",
+    "castilian_branch": "guard",
+    "canon_arcs": "VII",
+    "role_en": "The Shadow of Betrayal",
+    "role_vi": "Bóng nữ phản trắc",
+    "public_lore_en": "La Sayona is the second of the Five Wraiths of the Ancient Ring.",
+    "public_lore_vi": "La Sayona là vị thứ hai của Ngũ Linh Nhẫn Cổ.",
+    "lore_en": "A South American spirit who punishes betrayal, La Sayona was the most openly hostile of the three spirits imprisoned in the ring. Isabella earned her trust in 1701, and her blade has guarded the girl ever since.",
+    "lore_vi": "Oán linh Nam Mỹ chuyên trừng phạt kẻ phản bội, La Sayona mang sát khí nặng nhất trong ba ác linh bị giam trong nhẫn. Năm 1701, lòng tin của Isabella cảm hóa nàng. Từ đó, lưỡi kiếm của nàng quay về phía những kẻ muốn hại cô bé.",
+    "traits_en": [
+      "She is unnaturally tall, with a shredded black cloak and a half-formed longsword of smoke and steel."
+    ],
+    "traits_vi": [
+      "La Sayona có vóc dáng cao lêu nghêu dị thường, khoác áo choàng đen xé dọc như những dải lụa tang phất phơ trong gió lạnh. Dưới vành giáp che mặt để lộ hàm răng trắng lạnh lẽo; trên tay nàng luôn lơ lửng một thanh trường kiếm rỉ máu nửa thực nửa hư."
+    ],
+    "skills_en": [
+      "Judgment of Betrayal · Juicio de la Sayona. Her sword passes through physical armor. The deeper the target’s murderous intent and past crimes, the worse the wounds become. Those struck see the faces of the people they have killed.",
+      "She can pass through stone walls."
+    ],
+    "skills_vi": [
+      "HUYẾT THỆ PHẢN TRẮC · JUICIO DE LA SAYONA. Thanh trường kiếm khói thép của La Sayona có khả năng chém xuyên qua lớp giáp vật lý để đánh thẳng vào bản chất kẻ mang sát tâm. Sát ý và tội ác của đối thủ càng nặng, vết thương trên cơ thể chúng tự rách rộng và đau đớn gấp nhiều lần, đồng thời ép kẻ dính đòn phải nhìn thấy gương mặt những người chúng từng sát hại hiện lên ngay trước mắt. Quyền năng đạt sức uy hiếp cao nhất khi đối đầu những kẻ phản bội hoặc sát thủ khát máu.",
+      "Ở dạng Wraith, nàng có thể lướt xuyên qua tường đá."
+    ],
+    "portrait_asset": "/portraits/ngulinh-v1/la-sayona-portrait.webp",
+    "portrait_thumbnail": "/portraits/ngulinh-v1/la-sayona-portrait-thumb.webp",
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ]
+  },
+  "la_lechuza": {
+    "id": "la_lechuza",
+    "name": "La Lechuza",
+    "name_en": "La Lechuza",
+    "name_vi": "La Lechuza",
+    "guard_number": 17,
+    "guard_title": "Diecisiete",
+    "faction_id": "castilian_empire",
+    "castilian_branch": "guard",
+    "canon_arcs": "VII",
+    "role_en": "The Owl of the Rooftops",
+    "role_vi": "Cú đêm mái vòm",
+    "public_lore_en": "La Lechuza is the third of the Five Wraiths of the Ancient Ring.",
+    "public_lore_vi": "La Lechuza là vị thứ ba của Ngũ Linh Nhẫn Cổ.",
+    "lore_en": "An owl spirit from New Spain, La Lechuza guarded Isabella from the palace roofs after Isabella won her over in 1701. The five spirits fell dormant when Testarossa took his place beside Isabella. They wake only when he is absent and Isabella is near death.",
+    "lore_vi": "La Lechuza là ác linh cú đêm của Tân Tây Ban Nha. Sau khi được Isabella cảm hóa năm 1701, nàng canh mái cung điện cho cô bé. Từ khi Testarossa ở bên Isabella, cả năm Linh Nhẫn ngủ sâu, chỉ thức tỉnh khi Testarossa vắng mặt và Isabella cận kề cái chết.",
+    "traits_en": [
+      "Compact beside the other Wraiths, she carries immense wings of black smoke. Her voice softens to a lullaby when she speaks to Isabella."
+    ],
+    "traits_vi": [
+      "La Lechuza mang vóc dáng thấp gọn hơn bốn bóng Wraith còn lại, nhưng từ hai bờ vai giáp mọc ra đôi cánh lông vũ khói đen khổng lồ ẩn hiện theo từng đợt gió đêm. Như bốn Linh Nhẫn còn lại, nàng hiện thân nửa thực nửa hư trong áo choàng rách và giáp khói thép, với mũ trụ sắt che mắt, để hở miệng. Khi nói với Isabella, giọng nàng dịu như lời ru."
+    ],
+    "skills_en": [
+      "Wings of the Night Hunt · Alas de la Lechuza. She scatters shadow feathers across rooftops and passageways. The moment an enemy crosses a feather’s shadow, she dives from a blind spot, clearing elevated ambush posts and cutting off escape.",
+      "She moves in silence and can pass through roof tiles and brick walls."
+    ],
+    "skills_vi": [
+      "DẠ DỰC SĂN ĐÊM · ALAS DE LA LECHUZA. La Lechuza gieo những chiếc lông vũ bóng tối lặng lẽ xuống các mái vòm, hành lang và ngã tư chiến địa. Hễ kẻ địch bước qua vùng bóng của một chiếc lông vũ, đôi cánh khói đen lập tức bổ xuống từ điểm mù với tốc độ xé gió, càn quét toàn bộ các điểm phục kích trên cao và cắt đứt đường rút của đối phương trong bóng tối.",
+      "Nàng di chuyển hoàn toàn không phát ra tiếng động, lướt xuyên qua mái ngói và tường gạch như một vệt bóng đen."
+    ],
+    "portrait_asset": "/portraits/ngulinh-v1/la-lechuza-portrait.webp",
+    "portrait_thumbnail": "/portraits/ngulinh-v1/la-lechuza-portrait-thumb.webp",
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ]
+  },
+  "la_dama_blanca": {
+    "id": "la_dama_blanca",
+    "name": "La Dama Blanca",
+    "name_en": "La Dama Blanca",
+    "name_vi": "La Dama Blanca",
+    "guard_number": 19,
+    "guard_title": "Diecinueve",
+    "faction_id": "castilian_empire",
+    "castilian_branch": "guard",
+    "canon_arcs": "VII",
+    "role_en": "The White Lady",
+    "role_vi": "Bạch y phu nhân",
+    "public_lore_en": "La Dama Blanca is the fourth of the Five Wraiths of the Ancient Ring.",
+    "public_lore_vi": "La Dama Blanca là vị thứ tư của Ngũ Linh Nhẫn Cổ.",
+    "lore_en": "Isabella’s late aunt helped steer the royal house through upheaval before Isabella took the throne. She entered the ring in 1701 to shield her niece. Only her title may be spoken in the world of the living. Her former name would bring the Archangel Michael down to purge her.",
+    "lore_vi": "Người dì quá cố từng gánh vác những biến động hoàng tộc trước khi Isabella lên ngôi. Sau khi mất, bà nhập vào nhẫn để che chở cháu gái. Bà dùng danh xưng La Dama Blanca vì nếu tên thật bị xướng ở dương gian, Tổng lãnh thiên thần Michael sẽ giáng xuống thanh tẩy.",
+    "traits_en": [
+      "She stands in seventeenth-century ceremonial armor of white and silver smoke-steel and carries an ash-silver double-bladed polearm."
+    ],
+    "traits_vi": [
+      "La Dama Blanca khoác bộ giáp nghi lễ cổ thế kỷ XVII bằng khói thép trắng bạc, lưng thẳng nghiêm nghị như một vị nữ tướng cung đình. Dưới vành mũ trụ hở miệng là đường cằm cứng cỏi và đôi môi khép chặt; tay nàng giữ một ngọn kích dài hai lưỡi mờ ảo màu tro bạc."
+    ],
+    "skills_en": [
+      "Guard of the Royal Tomb · Guardia del Sepulcro. Planting her polearm draws an ash-silver boundary around those she protects. Nameless spectral knights intercept attacks and strike back. Enemies cannot cross until they break the polearm at its center.",
+      "She can pass through stone walls."
+    ],
+    "skills_vi": [
+      "THIẾT GIÁP VƯƠNG MỘ · GUARDIA DEL SEPULCRO. Khi La Dama Blanca cắm ngọn kích hai lưỡi xuống nền đá, một ranh giới tử địa màu tro bạc lập tức khép vòng quanh vị trí nàng bảo vệ. Mọi đòn tấn công từ bên ngoài đánh vào ranh giới đều bị những bóng giáp kỵ sĩ vô danh trồi lên từ mặt đất đỡ trọn và tung nhát chém phản đòn ngược lại. Trong phạm vi tử địa, không một kẻ thù nào có thể bước qua nếu chưa bẻ gãy được ngọn kích trung tâm.",
+      "Ở dạng Wraith, nàng có thể lướt xuyên qua tường đá."
+    ],
+    "portrait_asset": "/portraits/ngulinh-v1/la-dama-blanca-portrait.webp",
+    "portrait_thumbnail": "/portraits/ngulinh-v1/la-dama-blanca-portrait-thumb.webp",
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ]
+  },
+  "la_mortaja": {
+    "id": "la_mortaja",
+    "name": "La Mortaja",
+    "name_en": "La Mortaja",
+    "name_vi": "La Mortaja",
+    "guard_number": 20,
+    "guard_title": "Veinte",
+    "faction_id": "castilian_empire",
+    "castilian_branch": "guard",
+    "canon_arcs": "VII",
+    "role_en": "The White Shroud",
+    "role_vi": "Bóng vải liệm trắng",
+    "public_lore_en": "La Mortaja is the fifth of the Five Wraiths of the Ancient Ring.",
+    "public_lore_vi": "La Mortaja là vị thứ năm của Ngũ Linh Nhẫn Cổ.",
+    "lore_en": "Isabella’s mother lingered at the threshold of death to protect her daughter. She entered the ring in 1701 and slept for seventeen years under the name La Mortaja. Speaking her former name among the living would summon the Archangel Michael to purge her.",
+    "lore_vi": "Mất khi Isabella còn nhỏ, mẹ ruột nàng nán lại bên ranh giới sinh tử rồi nhập vào nhẫn để giữ mạng con. Bà ngủ yên suốt mười bảy năm dưới danh xưng La Mortaja. Nếu tên thật của bà bị xướng ở dương gian, Tổng lãnh thiên thần Michael sẽ giáng xuống thanh tẩy.",
+    "traits_en": [
+      "She wears a silver-white mantle like drifting snow ash. A broken crown-helm hides her eyes and leaves her gentle smile visible."
+    ],
+    "traits_vi": [
+      "La Mortaja khoác tấm áo choàng trắng bạc phất phơ như tro tuyết, dài quét nền đá. Chiếc mũ trụ mang dáng vương miện vỡ nửa che kín hoàn toàn đôi mắt và vầng trán, chỉ để lộ đôi môi luôn mỉm cười hiền hậu mỗi khi cất giọng gọi con gái."
+    ],
+    "skills_en": [
+      "Mantle of the Queen · Manto de la Reina. Her mantle holds Isabella and her dying companions at the threshold of death, arresting mortal wounds for the duration of the battle. It takes Isabella’s pain and sends it back in waves that drive enemies away.",
+      "She can pass through stone walls."
+    ],
+    "skills_vi": [
+      "ÁO CHOÀNG GIỮ HỒN · MANTO DE LA REINA. La Mortaja phủ tấm choàng sương trắng bạc lên cơ thể Isabella và những người thân cận đang hấp hối để tạm thời khóa chặt linh hồn họ ở ranh giới sinh tử, đóng băng mọi vết thương chí mạng và ngăn cái chết cướp đi mạng sống suốt thời gian trận chiến diễn ra. Đồng thời, toàn bộ nỗi đau thể xác mà Isabella đang gánh chịu được tấm choàng hấp thụ rồi phóng ngược thành những đợt sóng đẩy linh hồn cực mạnh, hất văng bất kỳ kẻ thù nào dám tiến lại gần.",
+      "Ở dạng Wraith, nàng có thể lướt xuyên qua tường đá."
+    ],
+    "portrait_asset": "/portraits/ngulinh-v1/la-mortaja-portrait.webp",
+    "portrait_thumbnail": "/portraits/ngulinh-v1/la-mortaja-portrait-thumb.webp",
+    "specialBonds": [
+      {
+        "id": "isabella_testarossa_de_aragon",
+        "kind": "special"
+      }
+    ]
+  }
+}

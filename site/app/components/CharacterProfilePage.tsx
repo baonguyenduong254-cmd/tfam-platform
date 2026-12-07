@@ -320,7 +320,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const skills:string[]=(Array.isArray(localText('skills'))?localText('skills'):[]).filter((v:unknown)=>typeof v==='string'&&v.trim());
  const bonds=dossierBonds(safeCharacter).flatMap(link=>{
   const person=safeRoster.find(c=>c.id===link.id);
-  return person&&(isPublicDossierBond(safeCharacter.id,link,discovery.covered)||canRevealBond(safeCharacter.id,link.id,discovery.covered))?[{...link,person}]:[];
+  return person&&((safeCharacter.guard_title && !safeCharacter.presentation_limited)||isPublicDossierBond(safeCharacter.id,link,discovery.covered)||canRevealBond(safeCharacter.id,link.id,discovery.covered))?[{...link,person}]:[];
  });
  const items=dossierExhibits(safeCharacter).filter(item=>canRevealExhibit(item.id,discovery.covered));
  const showWardrobeSection=availableSkins.length>1||looks.length>1;
