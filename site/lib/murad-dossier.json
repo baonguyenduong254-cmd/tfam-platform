@@ -1,0 +1,61 @@
+{
+  "id": "murad_al_fassi",
+  "name": "Murad al-Fassi",
+  "name_en": "Murad al-Fassi",
+  "name_vi": "Murad al-Fassi",
+  "guard_number": 14,
+  "guard_title": "Catorce",
+  "faction_id": "castilian_empire",
+  "castilian_branch": "guard",
+  "age": 20,
+  "age_year": 1718,
+  "office_en": "Moorish Coalition Commander · North Africa",
+  "office_vi": "Chỉ huy liên quân Moor tại Bắc Phi",
+  "role_en": "Moorish Coalition Commander",
+  "role_vi": "Chỉ huy liên quân Moor",
+  "portrait_asset": "/portraits/murad-v1/murad-al-fassi-portrait.webp",
+  "portrait_thumbnail": "/portraits/murad-v1/murad-al-fassi-portrait-thumb.webp",
+  "lore_en": "Murad al-Fassi is a twenty-year-old officer of the Moroccan House al-Fassi in 1718 and the younger brother of Nahla and Samira. While his sisters advanced into the Sahara, he led the Moorish coalition through five successive campaigns to contain and breach the fortress of Tunis. He then helped found Nhemora at Tunis in preparation for the landing in Sicily.",
+  "lore_vi": "Murad al-Fassi là sĩ quan hai mươi tuổi của gia tộc al-Fassi tại Maroc vào năm 1718, em trai ruột của Nahla và Samira. Khi hai chị tiến sâu vào Sahara, Murad dẫn dắt liên quân Moor kiềm chế và công phá pháo đài Tunis qua năm chiến dịch liên tiếp. Sau đó, ông cùng dựng cờ Nhemora tại Tunis để chuẩn bị đổ bộ Sicily.",
+  "traits_vi": [
+    "Tóc sẫm buộc gọn sau gáy. Nhiều mùa hành quân để lại hai vệt da không đều màu ở cổ tay, nơi găng giáp thường cọ sát.",
+    "Gương mặt góc cạnh, ánh mắt nâu sâu bình tĩnh. Murad giấu dây chuyền Catorce dưới cổ áo.",
+    "Murad nhớ tên từng hạ sĩ và chọn rút quân để giữ mạng lính khi cái giá của việc tiến lên trở nên vô nghĩa. Trước hai người chị, đôi khi ông vẫn lúng túng như cậu em út."
+  ],
+  "traits_en": [
+    "He ties his dark hair at the nape. Seasons on the march have left uneven bands of sun-darkened skin where his gauntlets rub his wrists.",
+    "Angular features and steady brown eyes give little away. He keeps the Catorce pendant beneath his collar.",
+    "He knows every corporal by name and will withdraw to preserve his soldiers when an advance would waste their lives. Around his sisters, the youngest son's awkwardness still shows."
+  ],
+  "skills_vi": [
+    "Murad chỉ huy liên quân đa ngôn ngữ, tổ chức hậu cần sa mạc và đọc bản đồ giếng nước cùng tuyến tiếp tế trước khi bày trận.",
+    "Murad kết hợp cận chiến cơ động với khả năng phân rã cơ thể thành dòng cát thép, lách qua khe hở phòng tuyến hoặc áp sát ở cự ly gần và trung bình."
+  ],
+  "skills_en": [
+    "He commands a multilingual coalition, organizes desert logistics, and maps wells and supply routes before committing troops.",
+    "He combines mobile close combat with the ability to dissolve into steel sand, passing through gaps in a defensive line or closing on opponents at short and medium range."
+  ],
+  "specialBonds": [
+    {
+      "id": "nahla_al_fassi",
+      "kind": "bloodline",
+      "label_en": "Elder Sister (House al-Fassi)",
+      "summary_en": "The elder sister bound to Reliquiario is the family anchor who brings out the younger brother behind the field commander."
+    },
+    {
+      "id": "samira_al_fassi",
+      "kind": "bloodline",
+      "label_en": "Elder Sister (House al-Fassi)",
+      "summary_en": "They grew up together in Morocco and met again on the battlefield at Tunis."
+    },
+    {
+      "id": "leonardo_razen",
+      "kind": "vanguard",
+      "label_en": "Tactical Counterpart (Tunis & Nhemora)",
+      "summary_en": "An uneasy ally after the Unscored broke through the siege lines at Tunis."
+    }
+  ],
+  "vestigiumIds": [
+    "armament-filo-del-samum"
+  ]
+}

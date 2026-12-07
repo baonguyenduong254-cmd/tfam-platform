@@ -10,8 +10,8 @@ const module={exports:{}};
 const code=ts.transpileModule(fs.readFileSync('lib/character-artwork.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true,target:ts.ScriptTarget.ES2022}}).outputText;
 vm.runInNewContext(code,{module,exports:module.exports,URL,require:id=>{assert.equal(id,'./character-cutouts.json');return cutouts;}});
 const {characterCutout,characterArtwork,hasFullBleedRosterPortrait}=module.exports;
-test('all five Ngũ Linh portraits fill roster cards without changing other or replacement art',()=>{
- const ids=['la_dama_blanca','la_lechuza','la_llorona','la_mortaja','la_sayona'];
+test('approved character portraits fill their roster cards without changing other or replacement art',()=>{
+ const ids=['la_dama_blanca','la_lechuza','la_llorona','la_mortaja','la_sayona','murad_al_fassi'];
  for(const [id,record] of Object.entries(cutouts)){
   const character={id,portrait_asset:record.source};
   assert.equal(hasFullBleedRosterPortrait(character),ids.includes(id),id);
@@ -43,8 +43,8 @@ test('later custom portraits and missing portraits retain their authored behavio
  assert.equal(characterArtwork({id},true),undefined);
  assert.equal(characterArtwork({id,portrait_asset:null}),null);
 });
-test('all 30 mappings retain originals and have full/320px alpha WebP exports',()=>{
- assert.equal(Object.keys(cutouts).length,30);
+test('all 31 mappings retain originals and have full/320px alpha WebP exports',()=>{
+ assert.equal(Object.keys(cutouts).length,31);
  const outputs=new Set();
  for(const record of Object.values(cutouts)){
   assert.ok(fs.existsSync(path.join('public',record.source)),record.source);

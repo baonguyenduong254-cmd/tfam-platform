@@ -98,5 +98,25 @@
       "presence": 97,
       "resolve": 99
     }
+  },
+  "murad_al_fassi": {
+    "overallScore": 91,
+    "archetype": "Desert Vanguard Commander",
+    "scores": {
+      "martial": 89,
+      "vestigium": 93,
+      "tactics": 92,
+      "statecraft": 86,
+      "presence": 88,
+      "resolve": 92
+    },
+    "notes": {
+      "martial": "Mobile in close combat, he moves easily between siege formations and rocky desert ground.",
+      "vestigium": "Samūm dissolves into steel sand and melds with his body, approaching the form of a Vestigium phenomenon.",
+      "tactics": "He reads siege terrain, sustains desert supply lines, and led five campaigns against Tunis.",
+      "statecraft": "He coordinates a Moorish coalition of several tribes, speaks plainly in negotiation, and helped lay the foundations of Nhemora.",
+      "presence": "His authority comes from field service. He remembers each corporal by name and makes only promises he can keep.",
+      "resolve": "He held the North African front for five siege campaigns without letting his troops lose heart."
+    }
   }
 }

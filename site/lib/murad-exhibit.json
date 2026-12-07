@@ -1,0 +1,40 @@
+{
+  "id": "armament-filo-del-samum",
+  "category": "armament",
+  "rarity": 5,
+  "name_en": "Filo del Samūm",
+  "name_vi": "Sa Nhẫn · Samūm",
+  "form_en": "Sabre Catorce dissolving into fine steel sand",
+  "form_vi": "Sabre Catorce hóa thành cát thép mịn",
+  "origin": "canon",
+  "canon_register": "TFAM - POWER",
+  "classification_status": "editorial",
+  "rarity_note_en": "Provisional Maison Vestigium display tier, separate from character rank.",
+  "rarity_note_vi": "Bậc trưng bày đề xuất của Maison Vestigium, tách biệt với hạng nhân vật.",
+  "lore_en": "When the Catorce pendant awakens, the sabre dissolves into fine steel sand and merges with Murad's body. His principle is simple: “My body is sand, and the sand is blades.”",
+  "lore_vi": "Khi dây chuyền Catorce thức tỉnh, Sabre Catorce tan thành dòng cát thép mịn hòa vào thân thể Murad. Nguyên lý của ông là “Cơ thể ta là cát, và cát là những lưỡi dao.”",
+  "use_en": "Murad can dissolve parts of his body into flowing sand to evade a direct blow or slip through a defensive line. He can also gather the sand into blades that sweep across short and medium range.",
+  "use_vi": "Murad có thể phân rã từng phần thân thể thành cát chảy để né đòn trực diện hoặc xuyên phòng tuyến. Ông cũng kết cát thành vô số lưỡi dao quét qua cự ly gần và trung bình.",
+  "limits_en": "The power is strongest in dry desert ground. Water, extreme heat that fuses the grains, and the suppressive pressure of major Dragon Song fortresses can limit it.",
+  "limits_vi": "Quyền năng mạnh nhất trên địa hình sa mạc khô ráo. Nước, nhiệt độ cực cao gây nung kết hạt cát và áp lực triệt tiêu từ các pháo đài Tàn Khúc cỡ lớn đều hạn chế khả năng này.",
+  "behavior_vi": "",
+  "behavior_en": "",
+  "owner_vi": "Murad al-Fassi",
+  "owner_en": "Murad al-Fassi",
+  "boundCharacterId": "murad_al_fassi",
+  "ownerDisplayName": "Murad al-Fassi",
+  "skills": [],
+  "traits": [],
+  "applications": [],
+  "sources": [],
+  "quantity": {
+    "kind": "singleton",
+    "count": 1
+  },
+  "royal_guard": {
+    "relation": "deployment",
+    "number": 14,
+    "label": "Catorce",
+    "parent_id": "device-003"
+  }
+}

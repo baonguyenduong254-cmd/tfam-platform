@@ -85,7 +85,7 @@ function countMatches(text:string,re:RegExp){
  return m?m.length:0;
 }
 
-type CanonRating = {overallScore:number;archetype:string;scores:Record<RatingAxisKey,number>;name?:string};
+type CanonRating = {overallScore:number;archetype:string;scores:Record<RatingAxisKey,number>;name?:string;notes?:Partial<Record<RatingAxisKey,string>>};
 const canonById = new Map<string,CanonRating>(Object.entries(canonRatings));
 
 export function castilianCanonRating(id:string):CanonRating|undefined{return canonById.get(id);}
@@ -103,7 +103,8 @@ export function characterRating(character:Record<string,any>):RatingBreakdown|nu
  if(canon){
   const scores={...canon.scores};
   for(const {key} of RATING_AXES){const value=authored?.[key];if(typeof value==='number'&&Number.isFinite(value))scores[key]=clamp(value);}
-  return ratingBreakdown(scores,canon.overallScore,canon.archetype,vestItems,base?.rationale_en,courtGroup(character));
+  const result=ratingBreakdown(scores,canon.overallScore,canon.archetype,vestItems,base?.rationale_en,courtGroup(character));
+  return canon.notes?{...result,notes:{...result.notes,...canon.notes}}:result;
  }
  if(!base)return null;
 
