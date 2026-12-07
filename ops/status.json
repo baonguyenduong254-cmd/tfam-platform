@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-07",
   "phase": "cloudflare-workers-live",
   "sourceImport": "verified",
   "production": {
     "hosting": "cloudflare-workers",
     "workerName": "through-frost-and-myth",
     "url": "https://through-frost-and-myth.tfamatlas.workers.dev",
-    "githubCommit": "73acecb1ade26d4324dbeda3a50b17a78c4600b8",
-    "versionId": "3a7bd842-ed91-402f-9131-37239f32860c",
+    "githubCommit": "9c94c06166ecf9e0669551c6ec318359183b57a3",
+    "versionId": "eed3aae0-76b5-4f70-be1a-afb7871caf63",
     "verified": true,
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-07T09:21:01Z",
     "legacyChatgptSites": {
       "status": "deprecated-non-primary",
       "url": "https://throughfrostandmyth.baonguyenduong254.chatgpt.site",
@@ -46,11 +46,16 @@
     "binding": "DB",
     "hosting": "cloudflare-d1",
     "databaseName": "tfam-content",
-    "contentRevision": 40,
+    "contentRevision": 43,
     "atlasRevision": 25,
-    "castilianDossierRevision": 6,
+    "castilianDossierRevision": 9,
     "presentationRevision": 34,
-    "characters": 41,
+    "characters": 46,
     "characterRosterScope": "castilian-empire-only (non-Castilian characters cleared for future rebuild)"
+  },
+  "latestRosterRelease": {
+    "versionId": "eed3aae0-76b5-4f70-be1a-afb7871caf63",
+    "workflow": "https://github.com/baonguyenduong254-cmd/tfam-platform/actions/runs/47788627174",
+    "reference": "ops/releases/2026-12-07-ngulinh-dossiers.json"
   }
 }
