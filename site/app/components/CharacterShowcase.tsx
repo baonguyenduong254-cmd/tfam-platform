@@ -44,7 +44,8 @@ function RosterCardArt({character,full=false,eager=false}:{character:Row;full?:b
   ?(canonical||characterArtwork(character,false))
   :(icon||canonical||characterArtwork(character,true));
  if(!src||failed)return <div className="roster-card-fallback"><CharacterRosterIcon character={character} lang="en"/></div>;
- const cls=icon?'is-roster-icon':undefined;
+ const bustCrop=icon==='/portraits/castilian-dossiers-v1/martinez-portrait.webp';
+ const cls=icon?'is-roster-icon'+(bustCrop?' is-hd-bust-crop':''):undefined;
  return <img src={assetUrl(src)} className={cls} alt="" loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>;
 }
 

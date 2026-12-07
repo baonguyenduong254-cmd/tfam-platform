@@ -642,14 +642,15 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
   filter:none;
 }
 .roster-card-media img.is-hd-bust-crop{
-  object-fit:cover;
-  object-position:50% 6%;
-  transform:scale(1.22);
-  transform-origin:50% 8%;
-  filter:contrast(1.04);
+  position:absolute;
+  width:128%;
+  max-width:none;
+  height:128%;
+  left:-14%;
+  top:-8%;
+  transform-origin:50% 24%;
 }
 .roster-card:hover .roster-card-media img{transform:scale(1.05)}
-.roster-card:hover .roster-card-media img.is-hd-bust-crop{transform:scale(1.28)}
 .roster-card-fallback{
   width:100%;
   height:100%;
