@@ -1,5 +1,4 @@
 import { editionIndex } from '../../lib/story';
-import { readChapter } from '../../lib/story-server';
 
 const origin = 'https://through-frost-and-myth.tfamatlas.workers.dev';
 
@@ -13,16 +12,14 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const chapters = await Promise.all(editionIndex('en').map(({ id }) => readChapter(id)));
-  const items = chapters.flatMap(chapter => {
-    if (!chapter?.complete || !chapter.text_en.trim()) return [];
+  const items = editionIndex('en').map(chapter => {
     const url = escapeXml(origin + '/read/' + encodeURIComponent(chapter.id));
-    const title = escapeXml(chapter.title_en.trim() || chapter.title_vi);
-    return [`    <item>
+    const title = escapeXml((chapter.title_en || chapter.title_vi).trim());
+    return `    <item>
       <title>${title}</title>
       <link>${url}</link>
       <guid>${url}</guid>
-    </item>`];
+    </item>`;
   }).join('\n');
 
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
@@ -34,5 +31,10 @@ export async function GET() {
     <language>en</language>
 ${items}
   </channel>
-</rss>`, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
+</rss>`, {
+    headers: {
+      'Content-Type': 'application/rss+xml; charset=utf-8',
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+    },
+  });
 }

@@ -28,6 +28,19 @@
   color: #d1c4d4;
   font: 1.1rem/1.55 Spectral, Georgia, serif;
 }
+.imperial-timeline__reveal-btn {
+  margin-top: .85rem;
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--timeline-gold);
+  background: #18111f;
+  color: #f6ebd8;
+  font: 500 .9rem/1.2 Cinzel, Georgia, serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.imperial-timeline__reveal-btn:hover { background: #261b30; }
 
 .imperial-timeline__controls {
   display: flex;

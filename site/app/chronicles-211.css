@@ -155,62 +155,6 @@ body.tfam-editorial.tfam-royal main[data-tfam211][data-active-tab="reader"] .com
   transform:translateY(-1px);
 }
 
-.chronicles-v265 .chr265-diptych{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(10px,2vw,24px);
-  width:min(100%,664px);
-  margin:0 auto clamp(24px,4vw,40px);
-}
-.chronicles-v265 .chr265-poster{
-  display:block;
-  position:relative;
-  width:100%;
-  min-width:0;
-  padding:0;
-  border:0;
-  background:transparent;
-  cursor:zoom-in;
-}
-.chr265-poster img{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:2 / 3;
-  object-fit:contain;
-}
-.chr265-poster .tfam-phys-glare{display:none}
-.chr265-poster:focus-visible,
-.chr265-poster-dialog button:focus-visible{
-  outline:2px solid #f0d29b;
-  outline-offset:4px;
-}
-@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
-  .chronicles-v265 .chr265-poster{
-    transform:none!important;
-    transition:none!important;
-  }
-}
-.chr265-poster-dialog{
-  position:fixed;
-  inset:0;
-  width:fit-content;
-  max-width:calc(100vw - 2rem);
-  max-height:calc(100dvh - 2rem);
-  margin:auto;
-  padding:0;
-  border:0;
-  background:transparent;
-}
-.chr265-poster-dialog::backdrop{background:rgba(7,4,12,.9)}
-.chr265-poster-dialog img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:calc(100vw - 2rem);
-  max-height:calc(100dvh - 2rem);
-  object-fit:contain;
-}
 .chr265-book-stats{
   display:flex;
   flex-wrap:wrap;

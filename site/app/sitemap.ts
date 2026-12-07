@@ -5,12 +5,11 @@ import { withCharacterPortraits } from '../lib/character-portraits';
 import { characterHref } from '../lib/character-slug';
 import seed from '../lib/seed.json';
 import { editionIndex } from '../lib/story';
-import { readChapter } from '../lib/story-server';
 
 const origin = 'https://through-frost-and-myth.tfamatlas.workers.dev';
 const publicPaths = [
-  '/', '/start', '/chronicles', '/timeline', '/vestigium',
-  '/achievements', '/subscribe', '/showcase', '/legal',
+  '/', '/chronicles', '/timeline', '/vestigium',
+  '/achievements', '/subscribe', '/legal',
 ];
 
 export const dynamic = 'force-dynamic';
@@ -33,13 +32,8 @@ async function dossierPaths(): Promise<string[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [chapters, characterPaths] = await Promise.all([
-    Promise.all(editionIndex('en').map(({ id }) => readChapter(id))),
-    dossierPaths(),
-  ]);
-  const chapterPaths = chapters.flatMap(chapter =>
-    chapter?.complete && chapter.text_en.trim() ? ['/read/' + encodeURIComponent(chapter.id)] : [],
-  );
+  const characterPaths = await dossierPaths();
+  const chapterPaths = editionIndex('en').map(({ id }) => '/read/' + encodeURIComponent(id));
 
   return [...new Set([...publicPaths, ...chapterPaths, ...characterPaths])]
     .map(path => ({ url: new URL(path, origin).href }));

@@ -57,26 +57,23 @@ export default function SiteFooter({
           ))}
         </nav>
 
-        <a
-          href="/showcase"
-          className="tfam-studio-plate"
-          aria-label="LeonardoStudio — Custom Author Platforms & Case Study"
-        >
+        <div className="tfam-studio-plate is-quiet">
           <img
             src={assetUrl('/leonardo-studio-crest.webp')}
-            alt="LeonardoStudio crest"
-            width={54}
-            height={52}
+            alt=""
+            aria-hidden="true"
+            width={28}
+            height={27}
             className="tfam-studio-mark"
             decoding="async"
           />
-          <div className="tfam-studio-copy">
-            <p className="tfam-studio-byline">Designed by</p>
-            <p className="tfam-studio-wordmark">
+          <p className="tfam-studio-credit">
+            <span>Crafted by </span>
+            <strong className="tfam-studio-wordmark">
               LeonardoStudio<sup className="tfam-studio-tm">™</sup>
-            </p>
-          </div>
-        </a>
+            </strong>
+          </p>
+        </div>
       </div>
     </footer>
   );
