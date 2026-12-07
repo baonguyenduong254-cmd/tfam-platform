@@ -34,8 +34,44 @@
     "specialBonds": [
       {
         "id": "isabella_testarossa_de_aragon",
-        "kind": "special"
+        "kind": "sovereign",
+        "label_en": "Ward & Tamer (1701)",
+        "summary_en": "As a child, Isabella was the first to reach the wraith through genuine affection."
+      },
+      {
+        "id": "testarossa_uno",
+        "kind": "special",
+        "label_en": "Silent Successor",
+        "summary_en": "She slept within the ring while Testarossa guarded Isabella in the living world.",
+        "revealArc": 7
+      },
+      {
+        "id": "la_sayona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_lechuza",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_dama_blanca",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_mortaja",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
       }
+    ],
+    "vestigiumIds": [
+      "phenomenon-rio-de-lagrimas"
     ]
   },
   "la_sayona": {
@@ -73,8 +109,37 @@
     "specialBonds": [
       {
         "id": "isabella_testarossa_de_aragon",
-        "kind": "special"
+        "kind": "sovereign",
+        "label_en": "Ward & Tamer (1701)",
+        "summary_en": "Isabella turned the blade of judgment to her defense."
+      },
+      {
+        "id": "la_llorona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_lechuza",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_dama_blanca",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_mortaja",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
       }
+    ],
+    "vestigiumIds": [
+      "phenomenon-juicio-de-la-sayona"
     ]
   },
   "la_lechuza": {
@@ -112,8 +177,37 @@
     "specialBonds": [
       {
         "id": "isabella_testarossa_de_aragon",
-        "kind": "special"
+        "kind": "sovereign",
+        "label_en": "Ward & Tamer (1701)",
+        "summary_en": "La Lechuza watched the night skies around the palace while Isabella was a child."
+      },
+      {
+        "id": "la_llorona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_sayona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_dama_blanca",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_mortaja",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
       }
+    ],
+    "vestigiumIds": [
+      "phenomenon-alas-de-la-lechuza"
     ]
   },
   "la_dama_blanca": {
@@ -151,8 +245,43 @@
     "specialBonds": [
       {
         "id": "isabella_testarossa_de_aragon",
-        "kind": "special"
+        "kind": "bloodline",
+        "label_en": "Blood Kin (Forbidden True Name)",
+        "summary_en": "Her late aunt conceals her mortal identity to escape Michael's purge.",
+        "revealArc": 7
+      },
+      {
+        "id": "la_llorona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_sayona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_lechuza",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_mortaja",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring.",
+        "arc7": {
+          "kind": "special",
+          "label_en": "Sworn Sister in Death",
+          "summary_en": "Together they uphold their vow to guard the royal bloodline from beyond death."
+        }
       }
+    ],
+    "vestigiumIds": [
+      "phenomenon-guardia-del-sepulcro"
     ]
   },
   "la_mortaja": {
@@ -190,8 +319,45 @@
     "specialBonds": [
       {
         "id": "isabella_testarossa_de_aragon",
-        "kind": "special"
+        "kind": "bloodline",
+        "label_en": "Mother Beyond Death (Forbidden True Name)",
+        "summary_en": "Isabella's mother hid her true name to escape Michael's purge. She slept for seventeen years, waiting for the night her daughter needed saving.",
+        "revealArc": 7
+      },
+      {
+        "id": "testarossa_uno",
+        "kind": "special",
+        "label_en": "Silent Gratitude",
+        "summary_en": "She entrusted Isabella to Testarossa's protection for many years.",
+        "revealArc": 7
+      },
+      {
+        "id": "la_llorona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_sayona",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_lechuza",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
+      },
+      {
+        "id": "la_dama_blanca",
+        "kind": "companion",
+        "label_en": "Covenant of the 1701 Ring",
+        "summary_en": "Fellow guardian of the Ancient Ring."
       }
+    ],
+    "vestigiumIds": [
+      "phenomenon-manto-de-la-reina"
     ]
   }
 }

@@ -23,24 +23,27 @@ function load(file) {
 
 const base = name => load(resolve('lib', name));
 const {upgradeCastilianDossiers} = base('castilian-dossier-upgrade.ts');
-const {presentCharacter} = base('revelation.ts');
+const {presentCharacter, canRevealExhibit} = base('revelation.ts');
+const {dossierBonds, dossierExhibits, isPublicDossierBond} = base('castilian-dossiers-sync.ts');
+const {characterRating, gradeForScore} = base('character-rating.ts');
 const {canonicalCharacterRole} = base('canonical-characters.ts');
 const {characterArtwork, characterCutout} = base('character-artwork.ts');
 const {castilianGuardRegister} = base('castilian-guard-register.ts');
 const wraiths = Object.values(base('ngulinh-dossiers.json'));
 
-test('v9 appends precisely five canonical guards without rewriting existing D1 content', () => {
+test('v10 appends or updates precisely five canonical guards without rewriting existing D1 content', () => {
   const data = {castilianDossierRevision: 8, characters: [{id: 'existing', lore_en: 'author edit'}], custom: {keep: true}};
   const upgraded = upgradeCastilianDossiers(data);
-  assert.equal(upgraded.castilianDossierRevision, 9);
+  assert.equal(upgraded.castilianDossierRevision, 10);
   assert.deepEqual(upgraded.custom, data.custom);
   assert.equal(upgraded.characters[0], data.characters[0]);
   assert.deepEqual(upgraded.characters.slice(1).map(c => c.guard_number), [15, 16, 17, 19, 20]);
   assert.equal(upgradeCastilianDossiers(upgraded), upgraded);
   assert.equal(data.characters.length, 1);
   const imported = {...wraiths[0], lore_en: 'newer author edit'};
-  const withImport = upgradeCastilianDossiers({...data, characters: [imported]});
-  assert.equal(withImport.characters[0], imported);
+  const withImport = upgradeCastilianDossiers({...data, castilianDossierRevision: 9, characters: [imported]});
+  assert.equal(withImport.characters[0].lore_en, imported.lore_en);
+  assert.equal(withImport.characters[0].portrait_asset, imported.portrait_asset);
   assert.equal(withImport.characters.length, 5);
   assert.throws(() => upgradeCastilianDossiers({...data, characters: [{id:'different',guard_number:15}]}), /Occupied Royal Guard seat/);
 });
@@ -53,7 +56,8 @@ test('profiles separate public teasers and Arc VII lore, portrait and transparen
     assert.equal(guest.presentation_visible, true);
     assert.equal(guest.lore_en, row.public_lore_en);
     assert.deepEqual(guest.skills_en, [row.skills_en[0].split('. ')[0]]);
-    assert.deepEqual(guest.specialBonds, []);
+    assert.ok(guest.specialBonds.length >= 4);
+    assert.ok(guest.specialBonds.every(bond => !bond.revealArc && !bond.arc7 && isPublicDossierBond(row.id, bond, new Set())));
     const unlocked = presentCharacter(row, new Set(['arc-7']));
     assert.equal(unlocked.lore_en, row.lore_en);
     assert.deepEqual(unlocked.skills_en, row.skills_en);
@@ -63,4 +67,38 @@ test('profiles separate public teasers and Arc VII lore, portrait and transparen
       assert.ok(path && existsSync('public' + path), path);
     }
   }
+});
+
+test('spec scores use the shared site grades and one reciprocal exhibit per Ringwraith', () => {
+  const expected = {
+    la_llorona: ['S+',94,'Weeping Sovereign Wraith',88,97,85,68,96,96],
+    la_sayona: ['S+',92,'Vengeful Executioner',94,95,84,62,93,94],
+    la_lechuza: ['S',90,'Nocturnal Sky Stalker',89,93,92,60,88,91],
+    la_dama_blanca: ['S+',93,'Sepulchral Warden',92,94,91,90,94,96],
+    la_mortaja: ['EX',95,'Shrouded Matriarch',78,98,88,92,97,99],
+  };
+  const records = base('ngulinh-exhibits.json');
+  const {characters} = upgradeCastilianDossiers({characters:wraiths,castilianDossierRevision:9});
+  for (const row of characters) {
+    const rating=characterRating(row), [item] = dossierExhibits(row);
+    assert.deepEqual([rating.overallGrade,rating.overallScore,rating.archetype,...Object.values(rating.scores)],expected[row.id]);
+    assert.deepEqual(Object.fromEntries(Object.entries(rating.scores).map(([key,score])=>[key,gradeForScore(score)])),rating.grades);
+    assert.deepEqual(row.vestigiumIds,[item.id]);
+    const record=records.find(record=>record.id===item.id);
+    assert.equal(record.boundCharacterId,row.id);
+    assert.equal(record.royal_guard.number,row.guard_number);
+    assert.equal(item.href,'/vestigium#vestigium/'+record.category+'/'+record.id);
+    assert.ok(canRevealExhibit(record.id,new Set()));
+    assert.equal(new Set(row.specialBonds.map(b=>b.id)).size,row.specialBonds.length);
+  }
+});
+
+test('kinship and the oath beyond death follow the existing Arc VII spoiler boundary',()=>{
+  const row=wraiths.find(row=>row.id==='la_dama_blanca');
+  const guest=dossierBonds(presentCharacter(row,new Set()));
+  const revealed=dossierBonds(presentCharacter(row,new Set(['arc-7'])));
+  assert.ok(guest.every(b=>b.id!=='isabella_testarossa_de_aragon'));
+  assert.equal(guest.find(b=>b.id==='la_mortaja').label_en,'Covenant of the 1701 Ring');
+  assert.equal(revealed.find(b=>b.id==='la_mortaja').label_en,'Sworn Sister in Death');
+  assert.equal(revealed.find(b=>b.id==='isabella_testarossa_de_aragon').label_en,'Blood Kin (Forbidden True Name)');
 });

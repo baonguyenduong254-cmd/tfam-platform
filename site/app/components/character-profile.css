@@ -918,6 +918,18 @@
   overflow:hidden;
   text-overflow:ellipsis;
 }
+.char-bond-tier.is-authored{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.char-bond-summary{
+  color:#e3d5e6;
+  font:400 .875rem/1.35 system-ui,sans-serif;
+}
+.char-relic-symbol{
+  position:relative;
+  color:var(--cp-gold-hi,#f6dfa9);
+}
 .char-bond-chevron{
   flex-shrink:0;
   color:var(--bn-accent);
