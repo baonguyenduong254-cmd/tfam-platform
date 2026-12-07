@@ -19,36 +19,6 @@
   margin-bottom:24px;
 }
 
-.subscribe-posters{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  width:min(100%,300px);
-  margin:0 auto 26px;
-}
-
-.subscribe-posters img{
-  display:block;
-  box-sizing:border-box;
-  width:100%;
-  height:auto;
-  aspect-ratio:2 / 3;
-  object-fit:contain;
-  border:1px solid #e2c17d66;
-  background:#1a1224;
-}
-
-@media(min-width:769px){
-  .subscribe-main{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,29%);
-    column-gap:18px;
-  }
-  .subscribe-hero{grid-area:1 / 1}
-  .subscribe-posters{grid-area:1 / 2;align-self:center;margin:0 auto 24px}
-  .subscribe-tiers,.subscribe-checkout{grid-column:1 / -1}
-}
-
 .subscribe-hero-top{
   display:flex;
   align-items:center;

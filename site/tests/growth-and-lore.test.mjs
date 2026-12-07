@@ -84,11 +84,17 @@ test('timeline filtering respects era, unlock thresholds and spoiler visibility'
     ['morocco-campaign', 'palermo-treaty', 'western-caliphate', 'vestigium-requiem']);
 });
 
+test('English lore glossary summaries contain no Vietnamese diacritics', async () => {
+  const { loreGlossary } = await import('../lib/lore-glossary.ts');
+  const viPattern = /[ảãạăắằẳẵặấầẩẫậđẻẽẹếềểễệỉĩịỏõọốồổỗộơớờởỡợủũụưứừửữựỳỷỹỵ]|kinh đô|Bắc Kinh|Thăng Long/i;
+  for (const entry of loreGlossary) {
+    assert.ok(!viPattern.test(entry.summaryEn), `${entry.id} summaryEn leaks Vietnamese text: ${entry.summaryEn}`);
+  }
+});
+
 test('growth and discovery entry points exist', () => {
   for (const path of [
-    'app/start/page.tsx',
     'app/timeline/page.tsx',
-    'app/showcase/page.tsx',
     'app/robots.ts',
     'app/sitemap.ts',
     'app/feed.xml/route.ts',
@@ -97,6 +103,9 @@ test('growth and discovery entry points exist', () => {
     'app/api/newsletter/route.ts',
   ]) {
     assert.ok(statSync(new URL(path, site), { throwIfNoEntry: false })?.isFile(), path);
+  }
+  for (const removed of ['app/start/page.tsx', 'app/showcase/page.tsx']) {
+    assert.equal(statSync(new URL(removed, site), { throwIfNoEntry: false }), undefined, `${removed} should be removed`);
   }
 });
 

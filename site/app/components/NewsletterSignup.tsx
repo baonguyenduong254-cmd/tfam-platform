@@ -30,8 +30,8 @@ export default function NewsletterSignup({ source }: { source?: string }) {
         return;
       }
       if (!response.ok) throw new Error('Signup failed');
-      const { alreadySubscribed } = (await response.json()) as { alreadySubscribed?: boolean };
-      setMessage(alreadySubscribed ? 'This email is already subscribed.' : 'You’re subscribed to Release Dispatches.');
+      await response.json();
+      setMessage('You’re subscribed to Release Dispatches.');
       setEmail('');
     } catch {
       setMessage('Could not subscribe. Please try again.');

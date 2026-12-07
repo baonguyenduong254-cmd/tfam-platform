@@ -32,7 +32,7 @@ export default function TimelineClient() {
 
   return (
     <div className="imperial-timeline">
-      <SiteSectionNav />
+      <SiteSectionNav section="timeline" />
       <main className="imperial-timeline__main">
         <header className="imperial-timeline__heading">
           <h1>Imperial Timeline</h1>
@@ -69,14 +69,23 @@ export default function TimelineClient() {
                     <div className="imperial-timeline__links">
                       {milestone.chapterId && <a href={`/read/${encodeURIComponent(milestone.chapterId)}`}>Read chapter</a>}
                       {milestone.characterSlug && <a href={characterHref(milestone.characterSlug)}>Character dossier</a>}
-                      {milestone.factionId && <a href={`/#atlas/${encodeURIComponent(milestone.factionId)}/${milestone.eraId === '1716' ? '1716' : '1715'}`}>Open atlas</a>}
+                      {milestone.factionId && <a href={`/#map/${encodeURIComponent(milestone.factionId)}/${milestone.eraId === '1716' ? '1716' : '1715'}`}>Open atlas</a>}
                     </div>
                   </div>
                 </article>
               </li>
             ))}
           </ol>
-        ) : <p className="imperial-timeline__empty">Read more of the Chronicles or reveal locked milestones to explore this era.</p>}
+        ) : (
+          <div className="imperial-timeline__empty">
+            <p>Read more of the Chronicles or reveal locked milestones to explore this era.</p>
+            {hidden > 0 && (
+              <button type="button" className="imperial-timeline__reveal-btn" onClick={() => setShowSpoilers(true)}>
+                Reveal locked milestones ({hidden})
+              </button>
+            )}
+          </div>
+        )}
       </main>
       <SiteFooter />
     </div>

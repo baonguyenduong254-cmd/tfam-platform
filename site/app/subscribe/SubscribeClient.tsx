@@ -4,7 +4,6 @@ import {useEffect,useState} from 'react';
 import {Check,Copy,Crown,ExternalLink,Link2,LogIn,ShieldCheck} from 'lucide-react';
 import {AccountMenu,useReaderAccount} from '../components/ReaderAccount';
 import SiteSectionNav from '../components/SiteSectionNav';
-import {assetUrl} from '../../lib/media/asset-url';
 import {formatUsd,IMPERIAL_PLANS,type ImperialPlan} from '../../lib/subscriptions';
 
 type PaymentOrder={
@@ -41,14 +40,6 @@ const IMPERIAL_PERKS=[
  'Early chapter access before public release',
  'Imperial Crown badge & Roll of Honour recognition',
 ];
-
-const POSTERS=['celestial','naval'].map(theme=>({
- theme,
- src:assetUrl(`/brand/tfam-poster-${theme}-320.webp`),
- srcSet:[320,480,680]
-  .map(width=>`${assetUrl(`/brand/tfam-poster-${theme}-${width}.webp`)} ${width}w`)
-  .join(', '),
-}));
 
 export default function SubscribeClient(){
  const account=useReaderAccount();
@@ -176,13 +167,6 @@ export default function SubscribeClient(){
      </ul>
     </article>
    </section>
-
-   <div className="subscribe-posters">
-    {POSTERS.map(({theme,src,srcSet})=>(
-     <img key={theme} src={src} srcSet={srcSet} sizes="144px"
-      width={320} height={480} alt="" decoding="async"/>
-    ))}
-   </div>
 
    <section className="subscribe-checkout">
     <div className="subscribe-checkout-head">

@@ -15,7 +15,6 @@ import {factionCapital} from '../../lib/faction-content';
 import {presentationPunctuation} from '../../lib/presentation-punctuation';
 import {playBrassClick} from '../../lib/tactile-sfx';
 import {scopedReaderKey} from '../../lib/accounts';
-import {assetUrl} from '../../lib/media/asset-url';
 import {parseReadingPosition,READING_POSITION_KEY} from '../../lib/reading-position';
 import {editionIndex} from '../../lib/story';
 import standards from '../../public/heraldry/manifest.json';
@@ -28,9 +27,6 @@ type R=Record<string,any>;
 type Props={contentSettled:boolean;data:R;geo:R[];provinces:R[];lang:string;year:string;replay:boolean;onLanguage:(lang:string)=>void;onPrepare:()=>void;onEnter:(index:number,tab?:string)=>void};
 const flags=standards.flags as Record<string,string>;
 const chapterIds=editionIndex('en').map(({id})=>id);
-const celestialPosterSrcSet=[320,480,680]
- .map(width=>`${assetUrl(`/brand/tfam-poster-celestial-${width}.webp`)} ${width}w`)
- .join(', ');
 
 function resolveStageBackdrop(id:string,f:R|undefined){
  if(id==='castilian_empire')return '/overview223/castilian-arrival.webp';
@@ -220,16 +216,15 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
   <div className="astral-nebula-veil" aria-hidden="true"/>
 
   <header className="opening-toolbar astral-toolbar">
-   <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}><ImperialMaterialIcon kind="seal" size={26} interactive /><span>Through Frost and Myth <sup aria-hidden="true">©</sup></span></a>
+   <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}><ImperialMaterialIcon kind="seal" size={26} interactive /><span>Through Frost and Myth</span></a>
    {choose&&<button type="button" className="opening-return-btn" onClick={()=>returnToPortal()}><ArrowLeft size={16} aria-hidden="true"/><span>Portal</span></button>}
   </header>
 
   <AnimatePresence mode="wait" initial={false}>
    {!choose?<motion.section key="opening" className="opening-title astral-opening-hero" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
-    <div className="opening-hero-copy">
     <div className="opening-work-title">
      <span className="opening-crest-rule" aria-hidden="true"/>
-     <h1><span>Through Frost</span><em>and Myth<sup aria-label="copyright">©</sup></em></h1>
+     <h1><span>Through Frost</span><em>and Myth</em></h1>
      <p className="opening-byline">An Imperial Dark Fantasy Universe by Leonardo Ravenna</p>
     </div>
     <blockquote className="opening-quote">Who are you in a world buried beneath snow, where history itself has been bent from its true course?</blockquote>
@@ -254,12 +249,6 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
      </div>
     </div>
     {continueId&&<a className="opening-continue" href={`/read/${encodeURIComponent(continueId)}`}>Continue Reading</a>}
-    </div>
-    <a className="opening-poster" href="/chronicles" aria-label="Explore The Chronicles">
-     <img src={assetUrl('/brand/tfam-poster-celestial-480.webp')} srcSet={celestialPosterSrcSet}
-      sizes="(max-width: 760px) 180px, (max-width: 941px) 160px, (max-width: 1647px) 17vw, 280px"
-      width={480} height={720} alt="" decoding="async"/>
-    </a>
    </motion.section>:<motion.section key="banners" className="faction-selection faction-depth astral-portal-grid" aria-labelledby="horizon-title" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
     <header className="horizon-intro astral-intro">
      <h1 id="horizon-title">Choose Your Realm</h1>

@@ -156,50 +156,15 @@ body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-title{
   max-width:100%;
 }
 
-.tfam-opening-210 .opening-hero-copy{
-  display:flex;
-  min-width:0;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:inherit;
-}
-
-.tfam-opening-210 .opening-poster{
-  display:block;
-  box-sizing:content-box;
-  width:180px;
-  max-width:100%;
-  border:1px solid #dfc28f66;
-  background:#090b14;
-}
-
-.tfam-opening-210 .opening-poster img{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:2 / 3;
-  object-fit:contain;
-}
-
 .tfam-opening-210 .opening-continue{
   color:var(--horizon-ivory);
   font-size:15px;
   text-underline-offset:.25em;
 }
 
-.tfam-opening-210 :is(.opening-poster,.opening-continue):focus-visible{
+.tfam-opening-210 .opening-continue:focus-visible{
   outline:2px solid var(--horizon-gold);
   outline-offset:4px;
-}
-
-@media(min-width:761px){
-  body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing) .opening-title{
-    display:grid;
-    grid-template-columns:minmax(0,610px) auto;
-    align-items:center;
-    justify-content:start;
-  }
-  .tfam-opening-210 .opening-poster{width:clamp(160px,17vw,280px)}
 }
 
 .tfam-opening-210 .opening-crest-rule{

@@ -2,7 +2,6 @@
 import {createContext,useContext,useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {ArrowUpRight,BookOpen,ChevronDown,Cloud,CloudOff,Compass,Crown,HardDrive,Sparkles,Trophy} from 'lucide-react';
 import ImperialSectionHeader from './ImperialSectionHeader';
-import ShareCardModal from './ShareCardModal';
 import '../achievements-211.css';
 import {useReaderAccount} from './ReaderAccount';
 import {scopedReaderKey,mergeAccountHistory} from '../../lib/accounts';
@@ -43,7 +42,6 @@ const EARNED_ACCENT={from:'#ffe8a3',to:'#249a79',glow:'rgba(246, 200, 108, 0.52)
 
 export function AchievementTracker(){
  const d=useDiscovery(),account=useReaderAccount();
- const [shareMilestone,setShareMilestone]=useState<{title:string;realms:string}|null>(null);
  const published=milestones.map((m,i)=>({m,state:d.states[i]})).filter(({m})=>m.required.length>0);
  const forthcoming=milestones.filter(m=>!m.required.length);
 
@@ -56,7 +54,7 @@ export function AchievementTracker(){
  const SyncIcon=syncInfo.Icon;
  const completionPct=published.length>0?Math.round((d.earned.size/published.length)*100):0;
 
- return <><section className="achievement-tracker achievement211 achievement-v241 achievement-v265" aria-labelledby="achievements-title" inert={Boolean(shareMilestone)}>
+ return <><section className="achievement-tracker achievement211 achievement-v241 achievement-v265" aria-labelledby="achievements-title">
   <ImperialSectionHeader
    kicker="Imperial Codex · Reader Progression"
    title="Reading Achievements"
@@ -145,7 +143,6 @@ export function AchievementTracker(){
      <div className="ach241-foot">
       <small>{count} of {total} verified chapters</small>
       <span className="ach265-realms">{realms}</span>
-      {s?.earned&&<button type="button" className="ach241-share" aria-haspopup="dialog" onClick={()=>setShareMilestone({title:m.title,realms})}>Share Card</button>}
      </div>
     </article>;
    })}
@@ -168,13 +165,5 @@ export function AchievementTracker(){
    </div>
   </details>
  </section>
- <ShareCardModal
-  open={Boolean(shareMilestone)}
-  onClose={()=>setShareMilestone(null)}
-  initialKind="achievement"
-  title={shareMilestone?.title}
-  subtitle={shareMilestone?.realms}
-  targetUrl="https://through-frost-and-myth.tfamatlas.workers.dev/achievements"
- />
  </>;
 }
