@@ -2,7 +2,7 @@
 import {AnimatePresence,MotionConfig,motion,useReducedMotion,type Variants} from 'motion/react';
 import ImperialPhysicalCard from './ImperialPhysicalCard';
 import {useEffect,useId,useMemo,useRef,useState,type CSSProperties,type MouseEvent,type ReactNode,type TouchEvent,type WheelEvent} from 'react';
-import {ArrowLeft,ArrowRight,ArrowUpRight,ChevronRight} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,ChevronRight} from 'lucide-react';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {courtGroup} from '../../lib/character-attributes';
 import {characterNameGradientStyle,resolveCharacterVfx} from '../../lib/character-vfx';
@@ -80,7 +80,6 @@ const calmSlideVariants:Variants={
  center:{y:0,opacity:1},
  exit:(dir:number)=>({y:dir>0?'-3%':'3%',opacity:0}),
 };
-const zones=[['map','Overview'],['atlas','Atlas'],['characters','Characters'],['military','Military'],['monuments','Landmarks']];
 const rooms=[['/chronicles','Chronicles','The Chronicles'],['/vestigium','Vestigium','Maison Vestigium'],['/timeline','Timeline','Timeline'],['/achievements','Achievements','Achievements'],['/legal','Legal','Legal']];
 
 function ScreenBackdrop({name,children}:{name:string;children:ReactNode}){
@@ -453,17 +452,6 @@ export default function FactionOverview({faction:f,characters,units,previousFact
 
  return <MotionConfig reducedMotion="never"><div ref={deck} tabIndex={-1} className="faction-overview empire-overview empire-v255-screens" role="region" aria-label={factionName+' overview'} data-faction={f.id}
   onWheel={onWheel} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={()=>{touch.current=null;}}>
-  <nav className="overview-deck-topbar" aria-label="Explore the faction" onClickCapture={onRoomNavigation}>
-   <button type="button" className="overview-realm-picker" onClick={()=>{playBrassClick();onReturn();}}>
-    <strong>{factionName}</strong><span>Choose Realm</span>
-   </button>
-   <div className="overview-deck-zones">
-    {zones.map(([id,label])=><button type="button" key={id} aria-current={id==='map'?'page':undefined} onClick={()=>{if(id==='map')showScreen(0);else{playBrassClick();onDestination(id);}}}>{label}</button>)}
-   </div>
-   <div className="overview-deck-rooms">
-    {rooms.slice(0,3).map(([href,label])=><a key={href} href={href}>{label}</a>)}
-   </div>
-  </nav>
   <div className="overview-deck-viewport">
    <AnimatePresence mode="wait" custom={direction} initial={false}>
     <motion.div key={activeScreen} className="overview-deck-scroll" custom={direction}
@@ -473,11 +461,6 @@ export default function FactionOverview({faction:f,characters,units,previousFact
     </motion.div>
    </AnimatePresence>
   </div>
-  <nav className="overview-deck-hud" aria-label="Slide controls">
-   <button type="button" disabled={activeScreen===0} onClick={()=>showScreen(activeScreen-1)}><ArrowLeft size={16} aria-hidden="true"/> Prev</button>
-   <span aria-live="polite" aria-atomic="true">{String(activeScreen+1).padStart(2,'0')}{' / 06 · '}{SCREEN_LABELS[activeScreen]}</span>
-   <button type="button" className="overview-deck-next" disabled={activeScreen===5} onClick={()=>showScreen(activeScreen+1)}>{activeScreen===4?'Explore Realms':'Next'} <ArrowRight size={16} aria-hidden="true"/></button>
-  </nav>
   <nav className="screen-chapter-rail" aria-label="Overview chapters">
    {SCREEN_LABELS.map((label,index)=><button type="button" key={label} className={'screen-rail-dot '+(activeScreen===index?'is-active':'')} aria-current={activeScreen===index?'step':undefined} aria-label={label} title={label} onClick={()=>showScreen(index)}>
     <span className="screen-rail-pip" aria-hidden="true"/>

@@ -29,8 +29,9 @@ test('overview slide helper functions and 6-slide presentation structure are wir
   assert.match(overviewSrc, /SCREEN_LABELS\s*=\s*\['Empire',\s*'Doctrine',\s*'Court',\s*'Landmarks',\s*'Forces',\s*'Realms'\]/);
   assert.match(overviewSrc, /export function clampScreen\(index:number\)/);
   assert.match(overviewSrc, /export function overviewWheelStep\(/);
-  assert.match(overviewSrc, /overview-deck-topbar/);
-  assert.match(overviewSrc, /overview-deck-hud/);
+  assert.doesNotMatch(overviewSrc, /overview-deck-topbar/);
+  assert.doesNotMatch(overviewSrc, /overview-deck-hud/);
+  assert.match(overviewSrc, /screen-chapter-rail/);
   assert.match(overviewSrc, /screen-filter-grade/);
   assert.match(overviewSrc, /screen-film-grain/);
   assert.match(overviewSrc, /char-name-gradient/);
