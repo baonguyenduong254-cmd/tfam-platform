@@ -583,6 +583,15 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
   object-position:50% 18%;
   filter:none;
 }
+.roster-card-media.is-portrait-full-bleed{
+  inset:0;
+}
+.roster-card-media.is-portrait-full-bleed img{
+  display:block;
+  object-fit:cover;
+  object-position:50% 24%;
+  filter:none;
+}
 .roster-card-media img.is-hd-bust-crop{
   object-fit:cover;
   object-position:50% 6%;
