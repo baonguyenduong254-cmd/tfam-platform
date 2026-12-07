@@ -196,7 +196,7 @@ export default function CharacterShowcase({
       aria-label={'Inspect '+(c.name_en||c.name||'')+(guardNum?', Guard '+guardNum:'')}
      >
       <span className="roster-card-bg" aria-hidden="true"/>
-      {rating&&<span className="roster-card-grade" aria-hidden="true">{rating.overallGrade}</span>}
+      {rating&&<span className="roster-card-grade" aria-hidden="true" title={`${rating.overallGrade} (${rating.overallScore}) · ${rating.archetype}`}>{rating.overallGrade}</span>}
       <span className="roster-card-mark" aria-hidden="true">
        {isCrown?<Crown size={17}/>:guardNum?guardNum:''}
       </span>

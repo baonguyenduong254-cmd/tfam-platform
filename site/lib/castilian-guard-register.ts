@@ -1,11 +1,13 @@
 import {castilianCanonRating} from './character-rating';
 import {newCastilianGuard} from './castilian-dossier-art';
 import ngulinh from './ngulinh-dossiers.json';
+import murad from './murad-dossier.json';
 
 type Character = Record<string, any>;
 
 // Debuted identities from TFAM - POWER. This index grants no access to story fields.
 export const castilianGuardRegister = new Map<string, {number: number; name?: string}>([
+  [murad.id, {number: murad.guard_number}],
   ['testarossa_uno', {number: 1}],
   ['scarlet', {number: 2, name: castilianCanonRating('scarlet')?.name}],
   ['fredo', {number: 3, name: castilianCanonRating('fredo')?.name}],

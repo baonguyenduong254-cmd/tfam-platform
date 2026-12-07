@@ -3,6 +3,8 @@ import exhibits from './castilian-exhibit-links.json';
 import legacy from './character-connections.json';
 import ngulinh from './ngulinh-dossiers.json';
 import ngulinhExhibits from './ngulinh-exhibits.json';
+import murad from './murad-dossier.json';
+import muradExhibit from './murad-exhibit.json';
 
 type Row = Record<string, any>;
 type Bond = {id: string; kind: string; chapter?: string; label_en?: string; summary_en?: string; revealArc?: number; arc7?: {kind: string; label_en: string; summary_en: string}};
@@ -72,6 +74,7 @@ export function dossierBonds(character: Row): Bond[] {
 }
 
 export function isPublicDossierBond(characterId: string, link: Bond, covered: ReadonlySet<string>) {
+  if (characterId === murad.id) return murad.specialBonds.some(bond => bond.id === link.id);
   const spectral = spectralDossiers.get(characterId);
   if (spectral) return (spectral.specialBonds as Bond[]).some(bond => bond.id === link.id && !bond.revealArc);
   return !!entries[characterId]?.specialBonds.some(bond => bond.id === link.id)
@@ -79,6 +82,12 @@ export function isPublicDossierBond(characterId: string, link: Bond, covered: Re
 }
 
 export function dossierExhibits(character: Row): Item[] {
+  if (character.id === murad.id && character.vestigiumIds?.includes(muradExhibit.id)) {
+    const {id, name_en, name_vi, form_en, use_en, rarity, category} = muradExhibit;
+    return [{id, name_en, name_vi, form_en, rarity, category, summary_en: use_en,
+      category_label_en: 'Royal Guard Vestigium · Catorce',
+      href: '/vestigium#vestigium/' + category + '/' + id}];
+  }
   const spectral = spectralLinks.get(character.id);
   if (spectral) return character.vestigiumIds?.includes(spectral.id) ? [spectral] : [];
   return links[character.id] || legacyItems[character.id] || [];

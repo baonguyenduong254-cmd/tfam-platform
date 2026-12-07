@@ -16,6 +16,7 @@ const guardNames: Record<number, string> = {
   70: 'Setenta', 88: 'Ochenta y ocho', 89: 'Ochenta y nueve', 90: 'Noventa',
   97: 'Noventa y siete', 99: 'Noventa y nueve', 100: 'Cien',
   ...Object.fromEntries(newCastilianGuard.map(({number, title}) => [number, title])),
+  14: 'Catorce',
   ...Object.fromEntries(Object.values(ngulinh).map(({guard_number, guard_title}) => [guard_number, guard_title])),
 };
 

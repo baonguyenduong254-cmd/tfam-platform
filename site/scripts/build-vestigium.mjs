@@ -4,6 +4,7 @@ const groups=['mineral','botanical','creature','material','device','armament','p
 const artMap=fs.existsSync('content/vestigium/art-map.json')?JSON.parse(fs.readFileSync('content/vestigium/art-map.json','utf8')):{};
 const sync=JSON.parse(fs.readFileSync('content/vestigium/castilian-sync.json','utf8'));
 const ngulinh=JSON.parse(fs.readFileSync('lib/ngulinh-exhibits.json','utf8'));
+const murad=JSON.parse(fs.readFileSync('lib/murad-exhibit.json','utf8'));
 const remaining=new Map(Object.entries(sync));
 function mergeCanon(item,patch){
  const {renameOnly,artFile,publicDossier,relationshipOnly,primaryId,...data}=patch;
@@ -36,7 +37,7 @@ function mergeCanon(item,patch){
 const all=[],ids=new Set(),manifest={version:'',count:0,illustrated:0,canon:0,categories:[]};
 fs.mkdirSync('public/vestigium',{recursive:true});
 for(const category of groups){const items=JSON.parse(fs.readFileSync('content/vestigium/'+category+'.json','utf8'));const counts=Array(8).fill(0);
- items.push(...ngulinh.filter(record=>record.category===category));
+ items.push(...[...ngulinh,murad].filter(record=>record.category===category));
  for(let i=0;i<items.length;i++){
   const patch=remaining.get(items[i].id);
   if(!patch)continue;

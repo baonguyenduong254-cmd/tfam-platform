@@ -5,11 +5,21 @@ import {withCastilianPresentation} from './castilian-presentation';
 import {syncCastilianDossier} from './castilian-dossiers-sync';
 import {restoreMissingGuardEntries} from './castilian-guard-register';
 import ngulinh from './ngulinh-dossiers.json';
+import murad from './murad-dossier.json';
 
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 10;
+export const CASTILIAN_DOSSIER_REVISION = 11;
 const spectral = new Map(Object.entries(ngulinh));
+
+function addMurad(characters: Character[]) {
+  if (characters.some(character => character.id === murad.id)) return characters;
+  if (characters.some(character => Number(character.guard_number) === murad.guard_number)) {
+    throw new Error('Occupied Royal Guard seat: ' + murad.guard_number);
+  }
+  const canon = castilianCanonRating(murad.id)!;
+  return [...characters, {...structuredClone(murad), rating_axes: {...canon.scores}}];
+}
 
 function enrichNgulinh(characters: Character[]) {
   return addNgulinh(characters).map(character => {
@@ -35,8 +45,9 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;
 
   const revision = data.castilianDossierRevision || 0;
-  // The live roster is editorial data. Only update the five existing Ringwraith dossier fields.
-  if (revision >= 8) return {...data, characters: enrichNgulinh(data.characters || []), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  // V11 appends one authored dossier without rewriting existing live records.
+  if (revision === 10) return {...data, characters: addMurad(data.characters || []), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  if (revision >= 8) return {...data, characters: addMurad(enrichNgulinh(data.characters || [])), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
   const guardById = new Map(newCastilianGuard.map(guard => [guard.id, guard]));
   const presented = withCastilianPresentation(data);
   const characters = restoreMissingGuardEntries(presented.characters || []).map(character => {
@@ -64,5 +75,5 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
     const names = canon.name ? {name: canon.name, name_en: canon.name} : {};
     return {...character, ...names, role_en: canon.archetype, rating_axes: canon.scores};
   });
-  return {...presented, characters: enrichNgulinh(ratedCharacters.map(syncCastilianDossier)), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  return {...presented, characters: addMurad(enrichNgulinh(ratedCharacters.map(syncCastilianDossier))), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
 }

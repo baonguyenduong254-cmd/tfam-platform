@@ -31,20 +31,20 @@ const {characterArtwork, characterCutout} = base('character-artwork.ts');
 const {castilianGuardRegister} = base('castilian-guard-register.ts');
 const wraiths = Object.values(base('ngulinh-dossiers.json'));
 
-test('v10 appends or updates precisely five canonical guards without rewriting existing D1 content', () => {
+test('v11 from revision 8 appends the five wraiths and Murad without rewriting existing D1 content', () => {
   const data = {castilianDossierRevision: 8, characters: [{id: 'existing', lore_en: 'author edit'}], custom: {keep: true}};
   const upgraded = upgradeCastilianDossiers(data);
-  assert.equal(upgraded.castilianDossierRevision, 10);
+  assert.equal(upgraded.castilianDossierRevision, 11);
   assert.deepEqual(upgraded.custom, data.custom);
   assert.equal(upgraded.characters[0], data.characters[0]);
-  assert.deepEqual(upgraded.characters.slice(1).map(c => c.guard_number), [15, 16, 17, 19, 20]);
+  assert.deepEqual(upgraded.characters.slice(1).map(c => c.guard_number), [15, 16, 17, 19, 20, 14]);
   assert.equal(upgradeCastilianDossiers(upgraded), upgraded);
   assert.equal(data.characters.length, 1);
   const imported = {...wraiths[0], lore_en: 'newer author edit'};
   const withImport = upgradeCastilianDossiers({...data, castilianDossierRevision: 9, characters: [imported]});
   assert.equal(withImport.characters[0].lore_en, imported.lore_en);
   assert.equal(withImport.characters[0].portrait_asset, imported.portrait_asset);
-  assert.equal(withImport.characters.length, 5);
+  assert.equal(withImport.characters.length, 6);
   assert.throws(() => upgradeCastilianDossiers({...data, characters: [{id:'different',guard_number:15}]}), /Occupied Royal Guard seat/);
 });
 
@@ -80,6 +80,7 @@ test('spec scores use the shared site grades and one reciprocal exhibit per Ring
   const records = base('ngulinh-exhibits.json');
   const {characters} = upgradeCastilianDossiers({characters:wraiths,castilianDossierRevision:9});
   for (const row of characters) {
+    if (!expected[row.id]) continue;
     const rating=characterRating(row), [item] = dossierExhibits(row);
     assert.deepEqual([rating.overallGrade,rating.overallScore,rating.archetype,...Object.values(rating.scores)],expected[row.id]);
     assert.deepEqual(Object.fromEntries(Object.entries(rating.scores).map(([key,score])=>[key,gradeForScore(score)])),rating.grades);
@@ -91,6 +92,33 @@ test('spec scores use the shared site grades and one reciprocal exhibit per Ring
     assert.ok(canRevealExhibit(record.id,new Set()));
     assert.equal(new Set(row.specialBonds.map(b=>b.id)).size,row.specialBonds.length);
   }
+});
+
+test('v11 adds Catorce between Trece and Quince, with canonical scores, bonds and published artwork',()=>{
+  const murad=base('murad-dossier.json');
+  const castile='castilian_empire';
+  const mirana={id:'mirana_mendoza',name:'Mirana',guard_number:13,faction_id:castile,lore_en:'Keep my edits'};
+  const llorona={id:'la_llorona',guard_number:15,faction_id:castile};
+  const {characters}=upgradeCastilianDossiers({characters:[mirana,llorona],castilianDossierRevision:10});
+  assert.equal(characters[0],mirana);
+  assert.equal(characters[1],llorona);
+  assert.deepEqual(base('character-order.ts').orderCharacters(characters).map(row=>row.guard_number),[13,14,15]);
+  const row=characters[2];
+  assert.equal(row.id,murad.id);
+  assert.equal(canonicalCharacterRole(row),'Royal Guard · Catorce');
+  assert.equal(presentCharacter(row,new Set()).lore_en,murad.lore_en);
+  const rating=characterRating(row);
+  assert.deepEqual([rating.overallGrade,rating.overallScore,rating.archetype,...Object.values(rating.scores)],
+    ['S',91,'Desert Vanguard Commander',89,93,92,86,88,92]);
+  assert.match(rating.notes.resolve,/five siege campaigns/);
+  assert.deepEqual(dossierBonds(row).map(b=>b.id),['nahla_al_fassi','samira_al_fassi','leonardo_razen']);
+  assert.ok(dossierBonds(row).every(b=>isPublicDossierBond(row.id,b,new Set())));
+  const [item]=dossierExhibits(row);
+  assert.equal(item.href,'/vestigium#vestigium/armament/armament-filo-del-samum');
+  assert.ok(canRevealExhibit(item.id,new Set()));
+  assert.equal(characterArtwork(row),murad.portrait_asset);
+  assert.ok(existsSync('public'+characterCutout(row,false,true)));
+  assert.throws(()=>upgradeCastilianDossiers({characters:[{id:'other',guard_number:14}],castilianDossierRevision:10}),/Occupied Royal Guard seat: 14/);
 });
 
 test('kinship and the oath beyond death follow the existing Arc VII spoiler boundary',()=>{

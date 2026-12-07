@@ -160,5 +160,12 @@
     "thumbnail": "/portraits/ngulinh-v1/la-lechuza-hero-thumb.webp",
     "stageOnly": true,
     "rosterFullBleed": true
+  },
+  "murad_al_fassi": {
+    "source": "/portraits/murad-v1/murad-al-fassi-portrait.webp",
+    "full": "/portraits/murad-v1/murad-al-fassi-hero.webp",
+    "thumbnail": "/portraits/murad-v1/murad-al-fassi-hero-thumb.webp",
+    "stageOnly": true,
+    "rosterFullBleed": true
   }
 }

@@ -14,6 +14,7 @@ const {baseUrl} = await read('lib/media/config.json');
 const releases = await read('../.github/vestigium-r2-manifest.json');
 const patch = await read('content/vestigium/castilian-sync.json');
 const ngulinh = await read('lib/ngulinh-dossiers.json');
+const murad = await read('lib/murad-dossier.json');
 const cutouts = await read('lib/character-cutouts.json');
 const expectedNames = Object.values(patch).flatMap(item => item.artFile || []).sort();
 assert.equal(expectedNames.length, 40);
@@ -87,13 +88,13 @@ try {
     console.log('Stormroar keeps its verified existing artwork.');
   }
   // The new profiles must never go live with unmapped or unverified media.
-  await Promise.all(Object.values(ngulinh).map(async character => {
+  await Promise.all([...Object.values(ngulinh),murad].map(async character => {
     const {full, thumbnail} = cutouts[character.id];
     for (const [asset, requireAlpha] of [
       [character.portrait_asset, false], [character.portrait_thumbnail, false],
       [full, true], [thumbnail, true],
     ]) {
-      assert.match(asset, /^\/portraits\/ngulinh-v1\/[a-z-]+\.webp$/);
+      assert.match(asset, /^\/portraits\/(?:ngulinh|murad)-v1\/[a-z-]+\.webp$/);
       const file = 'public' + asset;
       const input = await readFile(file);
       const name = asset.split('/').at(-1);
