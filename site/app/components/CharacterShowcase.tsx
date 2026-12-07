@@ -3,7 +3,6 @@ import {MotionConfig,motion} from 'motion/react';
 import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
 import {characterArtwork,hasFullBleedRosterPortrait} from '../../lib/character-artwork';
-import {isSpectralDossier} from '../../lib/castilian-dossiers-sync';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {characterHref,resolveCharacterId} from '../../lib/character-slug';
 import {courtGroup} from '../../lib/character-attributes';
@@ -183,7 +182,6 @@ export default function CharacterShowcase({
      const rating=characterRating(c);
      const pal=AXIS_PALETTE[rating?rating.topAxes[0]:'statecraft'];
      const fullBleed=hasFullBleedRosterPortrait(c,rosterIconPath(c.id)||canonicalCharacterArtwork(c));
-     const spectralRating=isSpectralDossier(c.id)?rating:null;
      return <a
       key={c.id}
       href={characterHref(c.id)}
@@ -195,10 +193,10 @@ export default function CharacterShowcase({
        '--card-tint':pal.tint,
       } as CSSProperties}
       onClick={handleCardClick}
-      aria-label={'Inspect '+(c.name_en||c.name||'')+(guardNum?', Guard '+guardNum:'')+(spectralRating?', '+spectralRating.overallGrade+' '+spectralRating.overallScore+', '+spectralRating.archetype:'')}
+      aria-label={'Inspect '+(c.name_en||c.name||'')+(guardNum?', Guard '+guardNum:'')}
      >
       <span className="roster-card-bg" aria-hidden="true"/>
-      {rating&&<span className="roster-card-grade" aria-hidden="true">{rating.overallGrade}{spectralRating?' · '+spectralRating.overallScore:''}</span>}
+      {rating&&<span className="roster-card-grade" aria-hidden="true">{rating.overallGrade}</span>}
       <span className="roster-card-mark" aria-hidden="true">
        {isCrown?<Crown size={17}/>:guardNum?guardNum:''}
       </span>
@@ -209,7 +207,6 @@ export default function CharacterShowcase({
       <span className="roster-card-copy">
        <small>{subtitle}</small>
        <strong>{c.name_en||c.name||''}</strong>
-       {spectralRating&&<span className="roster-card-archetype">{spectralRating.archetype}</span>}
       </span>
       <span className="roster-card-beam" aria-hidden="true"/>
      </a>;
