@@ -8,7 +8,17 @@ import ngulinh from './ngulinh-dossiers.json';
 
 type Character = Record<string, any>;
 
-export const CASTILIAN_DOSSIER_REVISION = 9;
+export const CASTILIAN_DOSSIER_REVISION = 10;
+const spectral = new Map(Object.entries(ngulinh));
+
+function enrichNgulinh(characters: Character[]) {
+  return addNgulinh(characters).map(character => {
+    const dossier = spectral.get(character.id);
+    if (!dossier) return character;
+    return {...character, rating_axes: {...castilianCanonRating(character.id)!.scores},
+      vestigiumIds: [...dossier.vestigiumIds], specialBonds: structuredClone(dossier.specialBonds)};
+  });
+}
 
 function addNgulinh(characters: Character[]) {
   const existing = new Set(characters.map(character => character.id));
@@ -25,8 +35,8 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
   if ((data.castilianDossierRevision || 0) >= CASTILIAN_DOSSIER_REVISION) return data;
 
   const revision = data.castilianDossierRevision || 0;
-  // The live v8 roster is editorial data. Append only the five new dossiers.
-  if (revision === 8) return {...data, characters: addNgulinh(data.characters || []), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  // The live roster is editorial data. Only update the five existing Ringwraith dossier fields.
+  if (revision >= 8) return {...data, characters: enrichNgulinh(data.characters || []), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
   const guardById = new Map(newCastilianGuard.map(guard => [guard.id, guard]));
   const presented = withCastilianPresentation(data);
   const characters = restoreMissingGuardEntries(presented.characters || []).map(character => {
@@ -54,5 +64,5 @@ export function upgradeCastilianDossiers<T extends {characters?: Character[]; ca
     const names = canon.name ? {name: canon.name, name_en: canon.name} : {};
     return {...character, ...names, role_en: canon.archetype, rating_axes: canon.scores};
   });
-  return {...presented, characters: addNgulinh(ratedCharacters.map(syncCastilianDossier)), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
+  return {...presented, characters: enrichNgulinh(ratedCharacters.map(syncCastilianDossier)), castilianDossierRevision: CASTILIAN_DOSSIER_REVISION};
 }

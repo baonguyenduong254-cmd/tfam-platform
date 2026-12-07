@@ -23,7 +23,7 @@ import {belongsToFaction} from '../../lib/castilian-presentation';
 import {resolveBondStyle,type BondTier} from '../../lib/bond-styles';
 import {characterHref,characterSlug,resolveCharacterId} from '../../lib/character-slug';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
-import {dossierBonds,dossierExhibits,isPublicDossierBond} from '../../lib/castilian-dossiers-sync';
+import {dossierBonds,dossierExhibits,isPublicDossierBond,isSpectralDossier} from '../../lib/castilian-dossiers-sync';
 import {characterArtwork,characterCutout} from '../../lib/character-artwork';
 import {isRemovedRosterCharacter,withCharacterPortraits} from '../../lib/character-portraits';
 import {characterRating,type RatingAxisKey} from '../../lib/character-rating';
@@ -320,7 +320,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
  const skills:string[]=(Array.isArray(localText('skills'))?localText('skills'):[]).filter((v:unknown)=>typeof v==='string'&&v.trim());
  const bonds=dossierBonds(safeCharacter).flatMap(link=>{
   const person=safeRoster.find(c=>c.id===link.id);
-  return person&&((safeCharacter.guard_title && !safeCharacter.presentation_limited)||isPublicDossierBond(safeCharacter.id,link,discovery.covered)||canRevealBond(safeCharacter.id,link.id,discovery.covered))?[{...link,person}]:[];
+  return person&&((isSpectralDossier(safeCharacter.id) && !safeCharacter.presentation_limited)||isPublicDossierBond(safeCharacter.id,link,discovery.covered)||canRevealBond(safeCharacter.id,link.id,discovery.covered))?[{...link,person}]:[];
  });
  const items=dossierExhibits(safeCharacter).filter(item=>canRevealExhibit(item.id,discovery.covered));
  const showWardrobeSection=availableSkins.length>1||looks.length>1;
@@ -600,24 +600,26 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
      {bonds.length?<div className="char-bond-list">
       {bonds.map(link=>{
        const style=resolveBondStyle(safeCharacter.id,link.person.id,link.kind);
-       const TierIcon=BOND_TIER_ICON[style.tier];
+       const tier=link.kind==='bloodline'||link.kind==='special' ? (link.label_en?link.kind:style.tier) : style.tier;
+       const TierIcon=BOND_TIER_ICON[tier];
        const thumb=rosterIconPath(link.person.id)||characterArtwork(link.person,true);
        return <a
         key={link.id}
-        className={`char-bond-nameplate is-bond-${style.tier}`}
+        className={`char-bond-nameplate is-bond-${tier}`}
         href={characterHref(link.person.id)}
         onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();switchCharacter(link.person.id);}}}
        >
         <span className="char-bond-aurora" aria-hidden="true"/>
         <span className="char-bond-motes" aria-hidden="true"/>
-        <BondMotif tier={style.tier}/>
+        <BondMotif tier={tier}/>
         <span className="char-bond-avatar">
          {thumb&&<img src={assetUrl(thumb)} alt=""/>}
          <span className="char-bond-emblem" aria-hidden="true"><TierIcon size={11}/></span>
         </span>
         <span className="char-bond-copy">
-         <span className="char-bond-tier">{style.label}</span>
+         <span className={link.label_en?'char-bond-tier is-authored':'char-bond-tier'}>{link.label_en||style.label}</span>
          <strong>{presentationPunctuation(link.person.name_en||link.person.name||'')}</strong>
+         {link.summary_en&&<span className="char-bond-summary">{presentationPunctuation(link.summary_en)}</span>}
         </span>
         <ChevronRight className="char-bond-chevron" size={17} aria-hidden="true"/>
        </a>;
@@ -631,13 +633,13 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       {items.map(item=>{
        const rarity=typeof item.rarity==='number'&&item.rarity>=0&&item.rarity<=7?item.rarity:4;
        const rarityLabel=vestigiumRarities[rarity]?.en||'Vestigium';
-       const catLabel=item.category?RELIC_CAT_LABEL[item.category]||item.category:'Vestigium';
+       const catLabel=item.category_label_en||(item.category?RELIC_CAT_LABEL[item.category]||item.category:'Vestigium');
        const itemSrc=item.image||item.artwork||'';
        return <a key={item.id} className={`char-relic-card is-rarity-${rarity}`} href={item.href}>
         <span className="char-relic-sheen" aria-hidden="true"/>
         <span className="char-relic-stage">
          <span className="char-relic-halo" aria-hidden="true"/>
-         {itemSrc&&<img
+         {itemSrc?<img
           src={assetUrl(itemSrc)}
           alt={presentationPunctuation(item.name_en)}
           loading="lazy"
@@ -646,7 +648,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
            const fb=item.artwork?assetUrl(item.artwork):'';
            if(fb&&e.currentTarget.src!==fb)e.currentTarget.src=fb;
           }}
-         />}
+         />:item.category_label_en?<Sparkles size={36} className="char-relic-symbol" aria-hidden="true"/>:null}
         </span>
         <span className="char-relic-body">
          <span className="char-relic-meta">
@@ -655,6 +657,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
          </span>
          <strong>{presentationPunctuation(item.name_en)}</strong>
          {item.form_en&&<p>{presentationPunctuation(item.form_en)}</p>}
+         {item.summary_en&&<p>{presentationPunctuation(item.summary_en)}</p>}
         </span>
         <ChevronRight className="char-relic-chevron" size={17} aria-hidden="true"/>
        </a>;
