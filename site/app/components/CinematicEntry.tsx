@@ -6,6 +6,8 @@ import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Lock,Trophy} fr
 import OpeningLivingScene from './OpeningLivingScene';
 import ImperialMaterialIcon from './ImperialMaterialIcon';
 import ImperialPhysicalCard from './ImperialPhysicalCard';
+import FactionFlagCloth from './FactionFlagCloth';
+import FactionLivingBackdrop from './FactionLivingBackdrop';
 import MediaImage from './MediaImage';
 import {factionGroups,revoltSlots} from '../../lib/discovery';
 import {factionSelectionTagline} from '../../lib/faction-selection-taglines';
@@ -260,7 +262,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
      <div className="horizon-stage-backdrop" aria-hidden="true">
       <AnimatePresence mode="sync" initial={false}>
        <motion.div key={activeBackdrop} className="horizon-stage-media" initial={{opacity:0,scale:1.03}} animate={{opacity:1,scale:1}} exit={{opacity:0}} transition={{duration:.42,ease:[0.2,0,0,1]}}>
-        <MediaImage src={activeBackdrop} alt="" fetchPriority="high"/>
+        {activeId==='castilian_empire'?<FactionLivingBackdrop factionId={activeId} posterSrc={activeBackdrop} active={choose} variant="stage"/>:<MediaImage src={activeBackdrop} alt="" fetchPriority="high"/>}
        </motion.div>
       </AnimatePresence>
       <div className="horizon-stage-scrim"/>
@@ -269,7 +271,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
      <div className="horizon-stage-content">
       <div className="horizon-stage-identity">
        <div className="horizon-stage-emblem" aria-hidden="true">
-        {activeFlag&&<MediaImage className="horizon-stage-flag" src={activeFlag} alt=""/>}
+        {activeFlag&&(activeId==='castilian_empire'?<FactionFlagCloth className="horizon-stage-flag" src={activeFlag} alt=""/>:<MediaImage className="horizon-stage-flag" src={activeFlag} alt=""/>)}
         {!activeAvailable&&<img className="horizon-stage-lock-overlay" src="/art/update210/chain-lock.webp" alt="" decoding="async"/>}
        </div>
        <div className="horizon-stage-copy">

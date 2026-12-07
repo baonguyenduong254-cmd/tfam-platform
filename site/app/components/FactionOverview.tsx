@@ -16,6 +16,8 @@ import {traitArtwork} from '../../lib/trait-art';
 import {unitIllustration} from '../../lib/unit-art';
 import {militaryCutout} from '../../lib/military-cutouts';
 import {rosterIconPath} from './CharacterRosterIcon';
+import FactionFlagCloth from './FactionFlagCloth';
+import FactionLivingBackdrop from './FactionLivingBackdrop';
 import MediaImage from './MediaImage';
 import '../national-standards.css';
 import '../overview-empire.css';
@@ -223,11 +225,11 @@ export default function FactionOverview({faction:f,characters,units,previousFact
  const slides=[
   <header data-screen-index={0} className="story-screen screen-arrival" aria-labelledby={sectionId+'-arrival-title'}>
    <ScreenBackdrop name="arrival">
-    <MediaImage className="screen-bg-img is-hero" src={arrivalBackdrop} alt="" width={1920} height={1080} fetchPriority="high"/>
+    {f.id==='castilian_empire'?<FactionLivingBackdrop factionId={f.id} posterSrc={arrivalBackdrop} imgClassName="screen-bg-img is-hero" active={activeScreen===0} variant="overview"/>:<MediaImage className="screen-bg-img is-hero" src={arrivalBackdrop} alt="" width={1920} height={1080} fetchPriority="high"/>}
    </ScreenBackdrop>
    <div className="screen-inner screen-arrival-inner">
     <div className="screen-arrival-lockup">
-     {f.flag_asset&&<MediaImage className="screen-flag" src={f.flag_asset} width={320} height={220} alt="" style={{viewTransitionName:'tfam-faction-banner'}}/>}
+     {f.flag_asset&&(f.id==='castilian_empire'?<FactionFlagCloth className="screen-flag" src={f.flag_asset} width={320} height={220} alt="" style={{viewTransitionName:'tfam-faction-banner'}}/>:<MediaImage className="screen-flag" src={f.flag_asset} width={320} height={220} alt="" style={{viewTransitionName:'tfam-faction-banner'}}/>)}
      <div className="screen-arrival-copy">
       <h1 id={sectionId+'-arrival-title'}>{factionName}</h1>
       {quoteLine&&<p className="screen-arrival-quote">{presentationPunctuation(quoteLine)}</p>}

@@ -244,6 +244,37 @@ main[data-tfam211] .empire-v255-screens .screen-bg-img.is-hero{
   object-position:56% 36%;
   transform:scale(1.012);
 }
+main[data-tfam211] .empire-v255-screens .living-backdrop-wrap,
+main[data-tfam211] .empire-v255-screens .living-backdrop-parallax{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+main[data-tfam211] .empire-v255-screens .living-backdrop-parallax{
+  transform:scale(1.035);
+  will-change:transform;
+}
+main[data-tfam211] .empire-v255-screens .living-scene-canvas,
+main[data-tfam211] .empire-v255-screens .living-atmosphere-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+main[data-tfam211] .empire-v255-screens .living-scene-canvas{
+  z-index:1;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+main[data-tfam211] .empire-v255-screens .living-scene-canvas.is-ready{
+  opacity:1;
+}
+main[data-tfam211] .empire-v255-screens .living-atmosphere-canvas{
+  z-index:2;
+  mix-blend-mode:screen;
+}
 main[data-tfam211] .empire-v255-screens .scrim-arrival{
   background:
     linear-gradient(90deg,rgba(9,6,15,.88) 0%,rgba(10,7,17,.58) 38%,rgba(10,7,17,.12) 72%,transparent 100%),
@@ -270,6 +301,32 @@ main[data-tfam211] .empire-v255-screens .screen-flag{
   display:block;
   object-fit:contain;
   filter:drop-shadow(0 14px 28px rgba(0,0,0,.8));
+}
+main[data-tfam211] .empire-v255-screens .flag-cloth-wrap{
+  position:relative;
+  display:block;
+  overflow:visible;
+}
+main[data-tfam211] .empire-v255-screens .flag-cloth-base{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:opacity .2s ease;
+}
+main[data-tfam211] .empire-v255-screens .flag-cloth-base.is-under-webgl{
+  opacity:0;
+}
+main[data-tfam211] .empire-v255-screens .flag-cloth-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+main[data-tfam211] .empire-v255-screens .flag-cloth-canvas.is-ready{
+  opacity:1;
 }
 main[data-tfam211] .empire-v255-screens .screen-arrival-copy{
   display:grid;

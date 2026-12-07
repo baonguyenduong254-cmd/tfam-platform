@@ -451,6 +451,37 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .horizon-intro p{
   object-fit:cover;
   object-position:62% 36%;
 }
+.tfam-opening-210 .living-backdrop-wrap,
+.tfam-opening-210 .living-backdrop-parallax{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.tfam-opening-210 .living-backdrop-parallax{
+  transform:scale(1.035);
+  will-change:transform;
+}
+.tfam-opening-210 .living-scene-canvas,
+.tfam-opening-210 .living-atmosphere-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+.tfam-opening-210 .living-scene-canvas{
+  z-index:1;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+.tfam-opening-210 .living-scene-canvas.is-ready{
+  opacity:1;
+}
+.tfam-opening-210 .living-atmosphere-canvas{
+  z-index:2;
+  mix-blend-mode:screen;
+}
 .tfam-opening-210 .horizon-stage.is-sealed .horizon-stage-media img{
   filter:saturate(.68) brightness(.72);
 }
@@ -497,6 +528,32 @@ body.tfam-editorial.tfam-royal .tfam-opening-210 .horizon-intro p{
   width:100%;
   height:100%;
   object-fit:cover;
+}
+.tfam-opening-210 .flag-cloth-wrap{
+  position:relative;
+  display:block;
+}
+.tfam-opening-210 .flag-cloth-base{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:opacity .2s ease;
+}
+.tfam-opening-210 .flag-cloth-base.is-under-webgl{
+  opacity:0;
+}
+.tfam-opening-210 .flag-cloth-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+.tfam-opening-210 .flag-cloth-canvas.is-ready{
+  opacity:1;
 }
 .tfam-opening-210 .horizon-stage.is-sealed .horizon-stage-flag{
   filter:brightness(.58) saturate(.6);
