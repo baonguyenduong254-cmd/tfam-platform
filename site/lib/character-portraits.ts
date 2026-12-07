@@ -4,6 +4,7 @@ import expansion from './castilian-expansion-20261029.json';
 import lokoh from './castilian-lokoh-20261029.json';
 import {withCastilianPresentation} from './castilian-presentation';
 import {withHorizonPresentation} from './horizon-presentation';
+import {castilianPortraitPath} from './castilian-dossier-art';
 import {restoreMissingGuardEntries} from './castilian-guard-register';
 const retired=new Set<string>(retiredPortraits);
 const anime=new Map<string,Record<string,any>>([...profiles,...expansion,lokoh].map(p=>[p.id,p]));
@@ -19,6 +20,12 @@ export function withCharacterPortraits<T extends {characters?:Array<Record<strin
   if(isRetired(next.portrait_thumbnail))next.portrait_thumbnail=null;
   const bundled=anime.get(character.id);
   if(!next.portrait_asset&&bundled?.portrait_asset){next.portrait_asset=bundled.portrait_asset;next.portrait_thumbnail=bundled.portrait_thumbnail;}
+  if(character.id==='martinez'){
+   const legacy='/portraits/castilian-dossiers-v1/martinez-portrait.webp';
+   const approved=castilianPortraitPath(character.id);
+   if(next.portrait_asset===legacy)next.portrait_asset=approved;
+   if(next.portrait_thumbnail===legacy)next.portrait_thumbnail=approved;
+  }
   return next;
  })};
 }
