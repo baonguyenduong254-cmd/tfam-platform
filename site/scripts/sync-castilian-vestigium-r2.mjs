@@ -13,6 +13,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const {baseUrl} = await read('lib/media/config.json');
 const releases = await read('../.github/vestigium-r2-manifest.json');
 const patch = await read('content/vestigium/castilian-sync.json');
+const ngulinh = await read('lib/ngulinh-dossiers.json');
+const cutouts = await read('lib/character-cutouts.json');
 const expectedNames = Object.values(patch).flatMap(item => item.artFile || []).sort();
 assert.equal(expectedNames.length, 40);
 assert.deepEqual([...releases.files.map(file => file.name), releases.fallback.name].sort(), expectedNames);
@@ -29,14 +31,19 @@ async function cdnFile(key) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-async function sync({name, bytes, sha256}, file) {
-  const asset = '/vestigium/art/' + name;
-  const key = 'images/vestigium/full/' + name;
+async function sync({name, bytes, sha256}, file, {
+  asset = '/vestigium/art/' + name,
+  key = 'images/vestigium/full/' + name,
+  requireAlpha = true,
+} = {}) {
   const input = await readFile(file);
   assert.equal(input.length, bytes, name);
   assert.equal(hash(input), sha256, name);
-  assert.equal(input.toString('ascii', 8, 16), 'WEBPVP8X', name);
-  assert.ok(input[20] & 0x10, name + ' missing alpha');
+  assert.equal(input.toString('ascii', 8, 12), 'WEBP', name);
+  if (requireAlpha) {
+    assert.equal(input.toString('ascii', 12, 16), 'VP8X', name);
+    assert.ok(input[20] & 0x10, name + ' missing alpha');
+  }
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
       let current = await cdnFile(key);
@@ -79,6 +86,22 @@ try {
     metadata.assets[asset] = {key:releases.fallback.key,bytes:fallback.length,sha256:hash(fallback)};
     console.log('Stormroar keeps its verified existing artwork.');
   }
+  // The new profiles must never go live with unmapped or unverified media.
+  await Promise.all(Object.values(ngulinh).map(async character => {
+    const {full, thumbnail} = cutouts[character.id];
+    for (const [asset, requireAlpha] of [
+      [character.portrait_asset, false], [character.portrait_thumbnail, false],
+      [full, true], [thumbnail, true],
+    ]) {
+      assert.match(asset, /^\/portraits\/ngulinh-v1\/[a-z-]+\.webp$/);
+      const file = 'public' + asset;
+      const input = await readFile(file);
+      const name = asset.split('/').at(-1);
+      await sync({name, bytes: input.length, sha256: hash(input)}, file, {
+        asset, key: 'images' + asset, requireAlpha,
+      });
+    }
+  }));
   await writeFile(pathsFile, JSON.stringify(mappings, null, 2) + '\n');
   await writeFile(metadataFile, JSON.stringify(metadata, null, 2) + '\n');
   console.log('Verified exhibit CDN mapping count: ' + expectedNames.filter(name => mappings['/vestigium/art/' + name]).length);

@@ -4,9 +4,11 @@ import exhibitRequirements from './exhibit-revelations.json';
 import exhibitLinks from './castilian-exhibit-links.json';
 import {publicCastilianDossier} from './castilian-dossiers-sync';
 import {castilianGuardRegister} from './castilian-guard-register';
+import ngulinhDossiers from './ngulinh-dossiers.json';
 import type {VestigiumRecord} from './vestigium';
 type Row=Record<string,any>;
 const preludes=new Map(Object.entries(preludeRecords) as [string,Row][]);
+const ngulinh=new Map<string,Row>(Object.entries(ngulinhDossiers));
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const publicExhibits=new Set(Object.values(exhibitLinks).flat().map(item=>item.id));
 const signatures=fingerprints as Record<string,Record<string,string>>;
@@ -27,7 +29,13 @@ export function presentCharacter(row:Row,earned:ReadonlySet<string>){
   if(guard.name){next.name=guard.name;next.name_en=guard.name;}
  }
  if(revealed)return next;
- const publicDossier:Row|undefined=publicCastilianDossier(row.id);
+ const wraith=ngulinh.get(row.id);
+ const publicDossier:Row|undefined=wraith?{
+  lore_en:wraith.public_lore_en,lore:wraith.public_lore_vi,
+  traits_en:wraith.traits_en,traits:wraith.traits_vi,
+  skills_en:[wraith.skills_en[0].split('. ')[0]],skills:[wraith.skills_vi[0].split('. ')[0]],
+ }:publicCastilianDossier(row.id);
+ if(wraith)next.specialBonds=[];
  if(publicDossier)next.presentation_visible=true;
  for(const key of ['lore','lore_en','traits','traits_en','skills','skills_en'])if(!isPrelude(row,key))next[key]=prelude?.[key]??publicDossier?.[key]??(key.startsWith('lore')?'This part of the dossier awaits your reading discoveries.':[]);
  if(prelude)next.presentation_prelude=true;
