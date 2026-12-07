@@ -4,10 +4,27 @@
   "target": "https://through-frost-and-myth.tfamatlas.workers.dev",
   "d1Database": "tfam-content",
   "atlasDossierRevision": 9,
-  "guardSeats": [15, 16, 17, 19, 20],
+  "guardSeats": [
+    15,
+    16,
+    17,
+    19,
+    20
+  ],
   "r2AssetPrefix": "images/portraits/ngulinh-v1/",
   "checks": [
     "Existing production roster checked before release: 41 characters, revision 42, dossier revision 8, all five seats vacant.",
-    "Production pipeline must verify R2 artwork hashes before deploy and verify the five persisted dossiers directly in D1 after deploy."
-  ]
+    "Production pipeline must verify R2 artwork hashes before deploy and verify the five persisted dossiers directly in D1 after deploy.",
+    "Deploy job confirmed all five dossiers persisted in D1 under revision 43, with no seat conflicts and unchanged reader-account count.",
+    "All five dossier pages rendered and displayed the matching transparent 1024px hero from R2. Independent CDN verification matched hashes for all twenty WebPs."
+  ],
+  "githubCommit": "9c94c06166ecf9e0669551c6ec318359183b57a3",
+  "workerVersionId": "eed3aae0-76b5-4f70-be1a-afb7871caf63",
+  "workflow": "https://github.com/baonguyenduong254-cmd/tfam-platform/actions/runs/47788627174",
+  "verified": true,
+  "verifiedAt": "2026-12-07T09:21:01Z",
+  "characters": 46,
+  "liveContentRevision": 43,
+  "verifiedR2Objects": 20,
+  "rollbackGithubCommit": "b282b24b9068c14195cb86d2fe6c7c7bca3bd5a2"
 }
