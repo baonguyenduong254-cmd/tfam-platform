@@ -2,7 +2,7 @@
 import {MotionConfig,motion} from 'motion/react';
 import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronDown,Crown,Search,Shield,Users,X} from 'lucide-react';
-import {characterArtwork} from '../../lib/character-artwork';
+import {characterArtwork,hasFullBleedRosterPortrait} from '../../lib/character-artwork';
 import {canonicalCharacterArtwork,canonicalCharacterRole,canonicalCharacters} from '../../lib/canonical-characters';
 import {characterHref,resolveCharacterId} from '../../lib/character-slug';
 import {courtGroup} from '../../lib/character-attributes';
@@ -181,6 +181,7 @@ export default function CharacterShowcase({
      const subtitle=role||(guardNum?'Royal Guard · '+guardNum:'Imperial Official');
      const rating=characterRating(c);
      const pal=AXIS_PALETTE[rating?rating.topAxes[0]:'statecraft'];
+     const fullBleed=hasFullBleedRosterPortrait(c,rosterIconPath(c.id)||canonicalCharacterArtwork(c));
      return <a
       key={c.id}
       href={characterHref(c.id)}
@@ -199,7 +200,7 @@ export default function CharacterShowcase({
       <span className="roster-card-mark" aria-hidden="true">
        {isCrown?<Crown size={17}/>:guardNum?guardNum:''}
       </span>
-      <span className="roster-card-media" aria-hidden="true">
+      <span className={'roster-card-media'+(fullBleed?' is-portrait-full-bleed':'')} aria-hidden="true">
        <RosterCardArt character={c} eager={idx<8}/>
       </span>
       <span className="roster-card-scrim" aria-hidden="true"/>

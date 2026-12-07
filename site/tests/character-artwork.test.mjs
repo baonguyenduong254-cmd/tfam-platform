@@ -9,7 +9,17 @@ const cutouts=JSON.parse(fs.readFileSync('lib/character-cutouts.json','utf8'));
 const module={exports:{}};
 const code=ts.transpileModule(fs.readFileSync('lib/character-artwork.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true,target:ts.ScriptTarget.ES2022}}).outputText;
 vm.runInNewContext(code,{module,exports:module.exports,URL,require:id=>{assert.equal(id,'./character-cutouts.json');return cutouts;}});
-const {characterCutout,characterArtwork}=module.exports;
+const {characterCutout,characterArtwork,hasFullBleedRosterPortrait}=module.exports;
+test('all five Ngũ Linh portraits fill roster cards without changing other or replacement art',()=>{
+ const ids=['la_dama_blanca','la_lechuza','la_llorona','la_mortaja','la_sayona'];
+ for(const [id,record] of Object.entries(cutouts)){
+  const character={id,portrait_asset:record.source};
+  assert.equal(hasFullBleedRosterPortrait(character),ids.includes(id),id);
+  assert.equal(hasFullBleedRosterPortrait(character,'https://example.test'+record.source+'?art=2'),ids.includes(id),id);
+  assert.equal(hasFullBleedRosterPortrait(character,record.full),false,id);
+  assert.equal(hasFullBleedRosterPortrait({...character,portrait_asset:'/custom.webp'}),false,id);
+ }
+});
 test('approved portrait source paths select full and thumbnail derivatives',()=>{
  for(const [id,record] of Object.entries(cutouts)){
   for(const source of [record.source,record.source+'?version=34#portrait','https://example.test'+record.source]){

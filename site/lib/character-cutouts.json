@@ -130,30 +130,35 @@
     "source": "/portraits/ngulinh-v1/la-mortaja-portrait.webp",
     "full": "/portraits/ngulinh-v1/la-mortaja-hero.webp",
     "thumbnail": "/portraits/ngulinh-v1/la-mortaja-hero-thumb.webp",
-    "stageOnly": true
+    "stageOnly": true,
+    "rosterFullBleed": true
   },
   "la_dama_blanca": {
     "source": "/portraits/ngulinh-v1/la-dama-blanca-portrait.webp",
     "full": "/portraits/ngulinh-v1/la-dama-blanca-hero.webp",
     "thumbnail": "/portraits/ngulinh-v1/la-dama-blanca-hero-thumb.webp",
-    "stageOnly": true
+    "stageOnly": true,
+    "rosterFullBleed": true
   },
   "la_sayona": {
     "source": "/portraits/ngulinh-v1/la-sayona-portrait.webp",
     "full": "/portraits/ngulinh-v1/la-sayona-hero.webp",
     "thumbnail": "/portraits/ngulinh-v1/la-sayona-hero-thumb.webp",
-    "stageOnly": true
+    "stageOnly": true,
+    "rosterFullBleed": true
   },
   "la_llorona": {
     "source": "/portraits/ngulinh-v1/la-llorona-portrait.webp",
     "full": "/portraits/ngulinh-v1/la-llorona-hero.webp",
     "thumbnail": "/portraits/ngulinh-v1/la-llorona-hero-thumb.webp",
-    "stageOnly": true
+    "stageOnly": true,
+    "rosterFullBleed": true
   },
   "la_lechuza": {
     "source": "/portraits/ngulinh-v1/la-lechuza-portrait.webp",
     "full": "/portraits/ngulinh-v1/la-lechuza-hero.webp",
     "thumbnail": "/portraits/ngulinh-v1/la-lechuza-hero-thumb.webp",
-    "stageOnly": true
+    "stageOnly": true,
+    "rosterFullBleed": true
   }
 }
