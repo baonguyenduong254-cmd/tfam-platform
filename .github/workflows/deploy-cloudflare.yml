@@ -99,6 +99,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/sync-castilian-vestigium-r2.mjs
 
+      - name: Sync hero 4K/1080p backdrop video pack to R2
+        if: steps.check_secrets.outputs.ready == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/sync-hero-video-r2.mjs
+
       - name: Build production bundle
         if: steps.check_secrets.outputs.ready == 'true'
         working-directory: site
