@@ -2,8 +2,8 @@
 import {carryArtwork} from '../../lib/motion/artwork-transition';
 import {AnimatePresence,MotionConfig,motion} from 'motion/react';
 import {startTransition,useCallback,useEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
-import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Lock,Pause,Play,Trophy} from 'lucide-react';
-import OpeningLivingScene,{useCoverMotion} from './OpeningLivingScene';
+import {ArrowLeft,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Lock,Trophy} from 'lucide-react';
+import OpeningLivingScene from './OpeningLivingScene';
 import ImperialMaterialIcon from './ImperialMaterialIcon';
 import ImperialPhysicalCard from './ImperialPhysicalCard';
 import FactionFlagCloth from './FactionFlagCloth';
@@ -50,8 +50,6 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const [choose,setChoose]=useState(replay),[notice,setNotice]=useState(''),[activeId,setActiveId]=useState<string>('castilian_empire'),[activeGroup,setActiveGroup]=useState<number>(0);
  const tilt=useRef<{frame:number;crest:HTMLElement|null;card:HTMLElement|null;x:number;y:number}>({frame:0,crest:null,card:null,x:0,y:0});
  const stageRef=useRef<HTMLElement>(null);
- const {motion:coverMotion,toggle:toggleMotion}=useCoverMotion();
- const motionLabel=coverMotion==='playing'?'Pause cover animation':'Play cover animation';
  const discovery=useDiscovery();
  const account=useReaderAccount();
  const positionKey=scopedReaderKey(READING_POSITION_KEY,account.data?.profile?.id);
@@ -214,16 +212,13 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const poolIndex=Math.max(0,activePool.indexOf(activeId));
  const visibleGroups=[{group:factionGroups[activeGroup]||factionGroups[0],index:activeGroup}];
 
- return <MotionConfig reducedMotion="user"><div className={'atlas-opening tfam-opening-210 tfam-astral-v250 tfam-opening-v251 '+(choose?'choosing':'')} data-opening-motion={choose||coverMotion==='playing'?'on':'off'} style={{'--astral-tint':ambientTint} as CSSProperties}>
-  <OpeningLivingScene scene={choose?'court':'opening'} motion={coverMotion}/>
+ return <MotionConfig reducedMotion="user"><div className={'atlas-opening tfam-opening-210 tfam-astral-v250 tfam-opening-v251 '+(choose?'choosing':'')} style={{'--astral-tint':ambientTint} as CSSProperties}>
+  <OpeningLivingScene scene={choose?'court':'opening'}/>
   <div className="opening-mist" aria-hidden="true"/>
   <div className="astral-nebula-veil" aria-hidden="true"/>
 
   <header className="opening-toolbar astral-toolbar">
    <a className="opening-wordmark" href="/" aria-label="Through Frost and Myth" onClick={returnToPortal}><ImperialMaterialIcon kind="seal" size={26} interactive /><span>Through Frost and Myth</span></a>
-   {!choose&&<button type="button" className="opening-motion-control" aria-label={motionLabel} title={motionLabel} onClick={toggleMotion}>
-    {coverMotion==='playing'?<Pause size={16} aria-hidden="true"/>:<Play size={16} aria-hidden="true"/>}
-   </button>}
    {choose&&<button type="button" className="opening-return-btn" onClick={()=>returnToPortal()}><ArrowLeft size={16} aria-hidden="true"/><span>Portal</span></button>}
   </header>
 

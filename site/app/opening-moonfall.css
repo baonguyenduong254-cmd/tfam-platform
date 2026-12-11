@@ -77,46 +77,16 @@ body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing){
   pointer-events:none;
 }
 
-.tfam-opening-210 .opening-motion-control{
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  flex-shrink:0;
-  border:0;
-  padding:0;
-  border-radius:50%;
-  color:#f4e3c3;
-  background:transparent;
-  cursor:pointer;
-  isolation:isolate;
-  position:relative;
+/* Keep a soft change in light without moving the scene in reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  .tfam-opening-210:not(.choosing) :is(.opening-plate,.opening-plate-bg,.tfam-material-icon){
+    transform:none!important;
+  }
+  .tfam-opening-210 .opening-weather{
+    animation:moonfall-lustre 5s ease-in-out infinite alternate;
+  }
 }
-@media(min-width:761px) and (min-aspect-ratio:3/2){
-  /* Keep the upper-right crescent visible on the panoramic crop. */
-  .tfam-opening-210 .opening-motion-control{margin-right:4.5vw}
-}
-.tfam-opening-210 .opening-motion-control::before{
-  content:'';
-  position:absolute;
-  inset:5px;
-  z-index:-1;
-  border-radius:inherit;
-  border:1px solid #e6ce9d7a;
-  background:#0b1020b8;
-  transition:background-color .18s,border-color .18s;
-}
-.tfam-opening-210 .opening-motion-control:is(:hover,:focus-visible)::before{
-  border-color:var(--horizon-gold);
-  background:#171b2d;
-}
-.tfam-opening-210 .opening-motion-control svg{fill:currentColor;stroke-width:1.4}
-.tfam-opening-210[data-opening-motion="off"] .tfam-material-icon-aura{animation:none}
-.tfam-opening-210[data-opening-motion="off"] .opening-plate,
-.tfam-opening-210[data-opening-motion="off"] .opening-plate-bg,
-.tfam-opening-210[data-opening-motion="off"] .tfam-material-icon{
-  transform:none!important;
-}
+@keyframes moonfall-lustre{from{opacity:.55}to{opacity:.85}}
 
 @media(prefers-reduced-motion:no-preference){
   .tfam-opening-210 .opening-crest-rule{
@@ -130,10 +100,10 @@ body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing){
   .tfam-opening-210 .opening-title .opening-byline{animation-delay:130ms}
   .tfam-opening-210 .opening-title .opening-quote{animation-delay:185ms}
   .tfam-opening-210 .opening-title :is(.opening-actions,.opening-continue){animation-delay:235ms}
-  .tfam-opening-210[data-opening-motion="on"] .opening-enter>svg{
+  .tfam-opening-210 .opening-enter>svg{
     transition:transform .3s cubic-bezier(.16,1,.3,1);
   }
-  .tfam-opening-210[data-opening-motion="on"] .opening-enter:is(:hover,:focus-visible)>svg{
+  .tfam-opening-210 .opening-enter:is(:hover,:focus-visible)>svg{
     transform:translate(3px,-3px);
   }
 }

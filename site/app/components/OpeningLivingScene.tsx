@@ -9,50 +9,18 @@ const HERO_4K_WEBM = media.video('backgrounds/tfam-hero-4k.webm');
 const HERO_4K_MP4 = media.video('backgrounds/tfam-hero-4k.mp4');
 const HERO_1080P_WEBM = media.video('backgrounds/tfam-hero-1080p.webm');
 const HERO_1080P_MP4 = media.video('backgrounds/tfam-hero-1080p.mp4');
-const PAUSE_KEY = 'tfam-opening-paused';
 
-type CoverMotion = 'still' | 'playing' | 'paused';
-
-// Start with just the poster. Do not fetch video until preferences are known.
-export function useCoverMotion() {
-  const [motion, setMotion] = useState<CoverMotion>('still');
-  useEffect(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & {connection?: EventTarget & {saveData?: boolean}}).connection;
-    function sync() {
-      let paused = false;
-      try { paused = localStorage.getItem(PAUSE_KEY) === '1'; } catch {}
-      setMotion(reduce.matches || connection?.saveData || paused ? 'still' : 'playing');
-    }
-    sync();
-    reduce.addEventListener('change', sync);
-    connection?.addEventListener('change', sync);
-    return () => {
-      reduce.removeEventListener('change', sync);
-      connection?.removeEventListener('change', sync);
-    };
-  }, []);
-  function toggle() {
-    const pause = motion === 'playing';
-    setMotion(pause ? 'paused' : 'playing');
-    try {
-      if (pause) localStorage.setItem(PAUSE_KEY, '1');
-      else localStorage.removeItem(PAUSE_KEY);
-    } catch {}
-  }
-  return {motion, toggle};
-}
-
-function Moonfall({paused, poster}: {paused: boolean; poster: RefObject<HTMLImageElement | null>}) {
+function Moonfall({poster}: {poster: RefObject<HTMLImageElement | null>}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const renderer = useRef<ReturnType<typeof moonfallRenderer>>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !poster.current) return;
-    const field = renderer.current ??= moonfallRenderer(canvas, poster.current);
+    const video = videoRef.current, canvas = canvasRef.current;
+    if (!video || !canvas || !poster.current) return;
+    const field = moonfallRenderer(canvas, poster.current);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & {connection?: EventTarget & {saveData?: boolean}}).connection;
     const resize = () => {
       field?.resize();
       field?.draw(0);
@@ -60,13 +28,7 @@ function Moonfall({paused, poster}: {paused: boolean; poster: RefObject<HTMLImag
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     resize();
-    return () => observer.disconnect();
-  }, [poster]);
 
-  useEffect(() => {
-    const video = videoRef.current, canvas = canvasRef.current;
-    if (paused || !video || !canvas) return;
-    const field = renderer.current;
     let visible = false, running = false, raf = 0, last = 0, next = 0;
     function tick(now: number) {
       if (!running || !field) return;
@@ -78,19 +40,27 @@ function Moonfall({paused, poster}: {paused: boolean; poster: RefObject<HTMLImag
       }
       raf = requestAnimationFrame(tick);
     }
+
+    // The foreground runs independently of video availability. Reduced motion
+    // keeps a fixed frame with a slow CSS change in luminosity.
     const sync = () => {
-      const play = visible && !document.hidden;
-      if (play === running) return;
-      running = play;
-      if (play) {
-        // A blocked autoplay or unsupported codec still leaves a living poster.
+      const active = visible && !document.hidden;
+      const animate = active && !reduce.matches;
+      canvas.style.animationPlayState = active ? 'running' : 'paused';
+      if (animate && !connection?.saveData) {
         video.muted = true;
         video.play().catch(() => {});
+      } else {
+        video.pause();
+        if (active) setReady(false);
+      }
+      if (animate === running) return;
+      running = animate;
+      if (running && field) {
         last = next = performance.now();
-        if (field) raf = requestAnimationFrame(tick);
+        raf = requestAnimationFrame(tick);
       } else {
         cancelAnimationFrame(raf);
-        video.pause();
       }
     };
     const move = (event: PointerEvent) => {
@@ -103,17 +73,23 @@ function Moonfall({paused, poster}: {paused: boolean; poster: RefObject<HTMLImag
     });
     intersection.observe(canvas);
     document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    connection?.addEventListener('change', sync);
     window.addEventListener('pointermove', move, {passive: true});
     document.documentElement.addEventListener('pointerleave', center);
     return () => {
+      observer.disconnect();
       intersection.disconnect();
       document.removeEventListener('visibilitychange', sync);
+      reduce.removeEventListener('change', sync);
+      connection?.removeEventListener('change', sync);
       window.removeEventListener('pointermove', move);
       document.documentElement.removeEventListener('pointerleave', center);
-      visible = false;
-      sync();
+      running = false;
+      cancelAnimationFrame(raf);
+      video.pause();
     };
-  }, [paused]);
+  }, [poster]);
 
   return <>
     <video ref={videoRef} className={'opening-hero-video' + (ready ? ' is-ready' : '')}
@@ -128,7 +104,7 @@ function Moonfall({paused, poster}: {paused: boolean; poster: RefObject<HTMLImag
   </>;
 }
 
-export default function OpeningLivingScene({scene, motion}: {scene: 'opening' | 'court'; motion: CoverMotion}) {
+export default function OpeningLivingScene({scene}: {scene: 'opening' | 'court'}) {
   const poster = useRef<HTMLImageElement>(null);
   const court = scene === 'court';
   return <div className={'opening-living-scene' + (court ? ' court-living-scene' : '')} aria-hidden="true">
@@ -136,6 +112,6 @@ export default function OpeningLivingScene({scene, motion}: {scene: 'opening' | 
       <img ref={poster} src={court ? '/overview223/imperial-court.webp' : HERO_POSTER}
         alt="" fetchPriority="high" decoding="async"/>
     </picture>
-    {!court && motion !== 'still' && <Moonfall paused={motion === 'paused'} poster={poster}/>}
+    {!court && <Moonfall poster={poster}/>}
   </div>;
 }
