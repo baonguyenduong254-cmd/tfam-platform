@@ -6,7 +6,7 @@ import ts from 'typescript';
 import * as quality from '../lib/engine/quality.ts';
 
 // Run the real renderer with a recording context, without browser globals in CI.
-function engine() {
+function engine(globals = {}) {
   const stamps = [];
   const ink = {
     createRadialGradient: () => ({addColorStop() {}}),
@@ -24,6 +24,7 @@ function engine() {
     window: {devicePixelRatio: 2}, navigator: {hardwareConcurrency: 8},
     document: {createElement: () => ({getContext: () => ink})},
     getComputedStyle: () => ({objectPosition: '85% 18%'}),
+    ...globals,
   });
   return {api, canvas, stamps};
 }
@@ -77,4 +78,105 @@ test('snow advances with time, holds at pause, and reprojects on resize', () => 
   assert.equal(field.interval(), 1000 / 30);
   assert.ok(stamps.length < first.length);
   assert.ok(stamps.every(row => row.every(Number.isFinite) && row[4] > 0 && row[4] <= 1));
+});
+
+function scene({reduced = false, blocked = false, saving = false} = {}) {
+  const reduce = Object.assign(new EventTarget(), {matches: reduced});
+  const connection = Object.assign(new EventTarget(), {saveData: saving});
+  const window = new EventTarget();
+  const document = Object.assign(new EventTarget(), {hidden: false, documentElement: new EventTarget()});
+  const video = {
+    paused: true, attempts: 0,
+    play() {
+      this.attempts++;
+      if (blocked) return Promise.reject(new Error('Autoplay blocked'));
+      this.paused = false;
+      return Promise.resolve();
+    },
+    pause() { this.paused = true; },
+  };
+  const times = [];
+  const callbacks = new Map();
+  let id = 0, now = 0, report;
+  const {api, canvas} = engine({
+    window, document, navigator: {connection}, matchMedia: () => reduce, AbortController,
+    performance: {now: () => now},
+    requestAnimationFrame(fn) { callbacks.set(++id, fn); return id; },
+    cancelAnimationFrame(key) { callbacks.delete(key); },
+    IntersectionObserver: class {
+      constructor(fn) { report = fn; }
+      observe() {}
+      disconnect() {}
+    },
+  });
+  const stop = api.playMoonfall(Object.assign(canvas, {style: {}, dataset: {}}), video, {
+    resize() {}, draw(dt) { times.push(dt); }, interval: () => 1000 / 60, point() {},
+  });
+  return {
+    video, times, stop, callbacks, connection, reduce, document, window,
+    show(isIntersecting) { report([{isIntersecting}]); },
+    allow() { blocked = false; window.dispatchEvent(new Event('pointerdown')); },
+    advance() {
+      now += 50;
+      for (const [key, callback] of [...callbacks]) {
+        callbacks.delete(key);
+        callback(now);
+      }
+    },
+  };
+}
+
+test('cover starts before any observer callback and resumes only once after being hidden', () => {
+  const s = scene();
+  assert.equal(s.video.paused, false);
+  assert.equal(s.video.muted, true);
+  s.advance();
+  assert.deepEqual(s.times, [0, .05]);
+  s.show(true);
+  assert.equal(s.callbacks.size, 1);
+  s.show(false);
+  assert.equal(s.video.paused, true);
+  assert.equal(s.callbacks.size, 0);
+  s.document.hidden = true;
+  s.show(true);
+  assert.equal(s.callbacks.size, 0);
+  s.document.hidden = false;
+  s.document.dispatchEvent(new Event('visibilitychange'));
+  s.window.dispatchEvent(new Event('pageshow'));
+  assert.equal(s.callbacks.size, 1);
+  assert.equal(s.video.paused, false);
+  s.stop();
+  s.allow();
+  assert.equal(s.video.paused, true);
+  assert.equal(s.callbacks.size, 0);
+});
+
+test('reduced motion runs a slower cover from the first frame, including with Data Saver', () => {
+  const s = scene({reduced: true, saving: true});
+  s.advance();
+  assert.equal(s.video.attempts, 0);
+  assert.ok(s.times.at(-1) > 0 && s.times.at(-1) < .05);
+  s.connection.saveData = false;
+  s.connection.dispatchEvent(new Event('change'));
+  assert.equal(s.video.paused, false);
+  assert.equal(s.video.playbackRate, .5);
+  s.reduce.matches = false;
+  s.reduce.dispatchEvent(new Event('change'));
+  s.advance();
+  assert.equal(s.times.at(-1), .05);
+  assert.equal(s.video.playbackRate, 1);
+  s.stop();
+});
+
+test('blocked video does not stall the weather and can recover on user activation', async () => {
+  const s = scene({blocked: true});
+  await Promise.resolve();
+  assert.equal(s.video.paused, true);
+  s.advance();
+  s.advance();
+  assert.deepEqual(s.times, [0, .05, .05]);
+  s.allow();
+  assert.equal(s.video.paused, false);
+  assert.equal(s.video.attempts, 2);
+  s.stop();
 });
