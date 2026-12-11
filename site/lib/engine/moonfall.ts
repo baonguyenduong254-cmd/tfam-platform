@@ -13,7 +13,7 @@ export function snowBudget(width: number, height: number, dpr: number, modest: b
   const density = modest ? 0.00028 : 0.00032;
   return {
     ratio: Math.min(Math.max(1, dpr || 1), modest ? 1.25 : 1.6, Math.sqrt(pixels / area)),
-    count: Math.min(modest ? 260 : 490, Math.max(64, Math.round(area * density))),
+    count: Math.min(modest ? 260 : 490, Math.max(84, Math.round(area * density))),
     fps: modest ? 30 : 60,
   };
 }
@@ -68,9 +68,9 @@ export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElem
     return {
       x: seeded(seed + 1), y: seeded(seed + 2),
       phase: tau * seeded(seed + 3), depth,
-      size: (near ? 11.5 : z > .6 ? 4.6 : 2.5) * (.65 + seeded(seed + 4) * .85),
-      speed: (10 + depth * 65) * (.72 + seeded(seed + 5) * .63),
-      opacity: (near ? .69 : .96) * (.62 + .38 * seeded(seed + 6)),
+      size: (near ? 14 : z > .6 ? 6 : 3.1) * (.65 + seeded(seed + 4) * .85),
+      speed: (18 + depth * 90) * (.72 + seeded(seed + 5) * .63),
+      opacity: (near ? .82 : .98) * (.62 + .38 * seeded(seed + 6)),
       tile: near ? haze : snow,
     };
   });
@@ -155,7 +155,7 @@ export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElem
     breeze += (clamp(4 * movement) - breeze) * ease;
     px += (targetX - px) * ease;
     py += (targetY - py) * ease;
-    drift += dt * (-22 + 17 * Math.sin(time * .82) + 9 * Math.sin(time * .34));
+    drift += dt * (-35 + 19 * Math.sin(time * .82) + 9 * Math.sin(time * .34));
     ctx.setTransform(budget.ratio, 0, 0, budget.ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ribbonLight();
@@ -194,5 +194,105 @@ export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElem
     resize, draw,
     interval: () => 1000 / budget.fps,
     point(x: number, y: number) { targetX = clamp(x) - .5; targetY = clamp(y) - .5; },
+  };
+}
+
+// Start on mount. Intersection updates may arrive after the first visible
+// frames, and a browser can block video without blocking the snow.
+export function playMoonfall(
+  canvas: HTMLCanvasElement, video: HTMLVideoElement, field: ReturnType<typeof moonfallRenderer>,
+) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = (navigator as Navigator & {connection?: EventTarget & {saveData?: boolean}}).connection;
+  const listeners = new AbortController();
+  const {signal} = listeners;
+  let visible = true, running = false, gentle = false;
+  let raf = 0, last = 0, next = 0;
+
+  function resize() {
+    if (!field) return;
+    field.resize();
+    field.draw(0);
+    canvas.dataset.painted = '';
+  }
+
+  function tick(now: number) {
+    if (!running || !field) return;
+    if (now >= next - .8) {
+      const dt = Math.min(.067, Math.max(0, now - last) / 1000);
+      field.draw(gentle ? dt * .3 : dt);
+      last = now;
+      const step = gentle ? 1000 / 24 : field.interval();
+      next = Math.max(next + step, now + step * .5);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function tryPlay() {
+    if (!video.autoplay || !video.paused || video.error) return;
+    video.muted = true;
+    // A blocked video gets another chance on a trusted interaction. The
+    // poster and the foreground remain usable during the entire wait.
+    video.play().catch(() => {});
+  }
+
+  function sync() {
+    if (signal.aborted) return;
+    gentle = reduce.matches;
+    const active = visible && !document.hidden;
+    if (active !== running) {
+      running = active;
+      canvas.style.animationPlayState = active ? 'running' : 'paused';
+      if (active && field) {
+        last = next = performance.now();
+        raf = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(raf);
+      }
+    }
+    if (gentle) field?.point(.5, .5);
+    video.autoplay = active && !connection?.saveData;
+    if (video.autoplay) {
+      const rate = gentle ? .5 : 1;
+      if (video.defaultPlaybackRate !== rate) video.defaultPlaybackRate = rate;
+      if (video.playbackRate !== rate) video.playbackRate = rate;
+      tryPlay();
+    } else {
+      video.pause();
+    }
+  }
+
+  resize();
+  const sizing = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+  if (sizing) sizing.observe(canvas);
+  else window.addEventListener('resize', resize, {signal});
+  const intersection = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    sync();
+  }) : null;
+  intersection?.observe(canvas);
+  document.addEventListener('visibilitychange', sync, {signal});
+  window.addEventListener('pageshow', sync, {signal});
+  reduce.addEventListener('change', sync, {signal});
+  connection?.addEventListener('change', sync, {signal});
+  window.addEventListener('pointerdown', tryPlay, {passive: true, signal});
+  window.addEventListener('touchend', tryPlay, {passive: true, signal});
+  window.addEventListener('keydown', tryPlay, {signal});
+  window.addEventListener('pointermove', event => {
+    if (running && !gentle && event.pointerType === 'mouse') {
+      field?.point(event.clientX / innerWidth, event.clientY / innerHeight);
+    }
+  }, {passive: true, signal});
+  document.documentElement.addEventListener('pointerleave', () => field?.point(.5, .5), {signal});
+  sync();
+
+  return () => {
+    listeners.abort();
+    sizing?.disconnect();
+    intersection?.disconnect();
+    running = false;
+    cancelAnimationFrame(raf);
+    video.autoplay = false;
+    video.pause();
   };
 }

@@ -77,16 +77,27 @@ body.tfam-editorial.tfam-royal .tfam-opening-210:not(.choosing){
   pointer-events:none;
 }
 
-/* Keep a soft change in light without moving the scene in reduced motion. */
+/* Drift from the server-rendered frame until the canvas takes over. Also
+   keeps snow visible if the browser can't supply a 2D context. */
+.tfam-opening-210 .opening-weather:not([data-painted]){
+  background-image:
+    radial-gradient(circle at 14% 28%,#e3f3ffad 0.7px,transparent 2.3px),
+    radial-gradient(circle at 73% 49%,#c8e5ff88 1px,transparent 3.5px),
+    radial-gradient(circle at 37% 83%,#f3faff82 0.7px,transparent 1.8px),
+    radial-gradient(circle at 92% 9%,#dfedff9c 0.6px,transparent 1.7px);
+  background-size:178px 252px;
+  animation:moonfall-snow 4.8s linear infinite;
+}
+@keyframes moonfall-snow{to{background-position:-178px 252px}}
+
 @media(prefers-reduced-motion:reduce){
   .tfam-opening-210:not(.choosing) :is(.opening-plate,.opening-plate-bg,.tfam-material-icon){
     transform:none!important;
   }
-  .tfam-opening-210 .opening-weather{
-    animation:moonfall-lustre 5s ease-in-out infinite alternate;
+  .tfam-opening-210 .opening-weather:not([data-painted]){
+    animation-duration:16s;
   }
 }
-@keyframes moonfall-lustre{from{opacity:.55}to{opacity:.85}}
 
 @media(prefers-reduced-motion:no-preference){
   .tfam-opening-210 .opening-crest-rule{
