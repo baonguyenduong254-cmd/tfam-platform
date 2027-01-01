@@ -395,11 +395,14 @@ function AtlasPlateStage({
                       (isSelected ? ' is-selected' : '')
                     }
                     style={{left: `${pin.x}%`, top: `${pin.y}%`}}
+                    data-holding-id={place.id}
                     aria-pressed={isSelected}
                     aria-label={`${place.name} · ${kindMeta[place.kind].label}`}
                     onClick={ev => {
                       ev.stopPropagation();
-                      selectHolding(place.id, true);
+                      const targets=Array.from(ev.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[data-holding-id]')||[]);
+                      const nearest=ev.detail===0?ev.currentTarget:targets.reduce((best,candidate)=>{const distance=(el:HTMLButtonElement)=>{const r=el.getBoundingClientRect();return Math.hypot(ev.clientX-r.left-r.width/2,ev.clientY-r.top-r.height/2);};return distance(candidate)<distance(best)?candidate:best;},ev.currentTarget);
+                      selectHolding(nearest.dataset.holdingId||place.id, true);
                     }}
                   >
                     <span className="atlas-glow-halo" aria-hidden="true" />

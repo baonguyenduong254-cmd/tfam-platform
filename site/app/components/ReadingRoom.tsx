@@ -23,13 +23,13 @@ export default function ReadingRoom({initialChapter}:{initialChapter:string}){
       <ArrowLeft size={16} aria-hidden="true"/>
       <span>Chronicles</span>
      </a>
-     <a className="rr266-world-link" href="/#map">
+     <a className="rr266-world-link" href="/#atlas/castilian_empire/1715">
       <CompassAtlasIcon size={20}/>
-      <span>The World</span>
+      <span>Atlas</span>
      </a>
     </div>
 
-    <TfamBrandLogo variant="compact" href="/#map" className="rr266-brand" />
+    <TfamBrandLogo variant="compact" href="/" className="rr266-brand" />
 
     <div className="rr266-nav-right">
      <a className="rr266-ach-link" href="/achievements" aria-label="Reading achievements">

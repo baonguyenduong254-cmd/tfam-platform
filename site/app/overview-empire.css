@@ -1126,3 +1126,16 @@ main[data-tfam211] .empire-v255-screens .screen-room-links{
     padding-bottom:clamp(32px,6vh,48px);
   }
 }
+
+main[data-tfam211] .empire-v255-screens .screen-rail-dot{display:flex;justify-content:flex-end;gap:10px;width:auto;min-height:44px;padding-inline:8px;opacity:.83;text-align:right}
+.screen-rail-label,.screen-rail-home{color:#f6e6ca;text-shadow:0 1px 4px #000,0 2px 7px #000;font-size:12px;letter-spacing:.04em;font-weight:600}
+.screen-rail-home{display:block;min-height:36px;text-align:right;text-decoration:none;padding:8px}
+.screen-rail-dot.is-active .screen-rail-label{color:#ffe6ad}
+@media(max-width:1100px){main[data-tfam211] .empire-v255-screens .screen-rail-dot{min-height:36px}.screen-rail-label{font-size:11px}}
+
+@media(max-width:1080px){
+ main[data-tfam211] .empire-v255-screens .screen-chapter-rail{display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:#100d19ed;overflow-x:auto;gap:4px;max-width:100%;box-sizing:border-box;scrollbar-width:none}
+ main[data-tfam211] .empire-v255-screens .screen-rail-dot{min-height:44px;flex:0 0 auto;padding-inline:8px}
+ .screen-rail-home{flex:0 0 auto;min-height:44px;display:flex;align-items:center}
+ main[data-tfam211] .empire-v255-screens .overview-deck-scroll{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+}

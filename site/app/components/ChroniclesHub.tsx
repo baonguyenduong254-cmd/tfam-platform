@@ -2,6 +2,8 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,BookOpen,Search,Sparkles,X} from 'lucide-react';
 import englishIndex from '../../lib/story/english-arc1-final-index.json';
+import {useReaderAccount} from './ReaderAccount';
+import {scopedReaderKey,latestAccountCheckpoint} from '../../lib/accounts';
 import {parseReadingPosition,READING_POSITION_KEY} from '../../lib/reading-position';
 import ImperialSectionHeader from './ImperialSectionHeader';
 import ImperialAmbientShader from './ImperialAmbientShader';
@@ -29,16 +31,19 @@ const sixArcs = [
 ];
 
 type ArcEdition = (typeof sixArcs)[number];
-const publishedChapters = englishIndex as EnglishChapter[];
-const publishedChapterIds = publishedChapters.map(chapter => chapter.id);
-const firstArcChapter = publishedChapters.find(chapter => chapter.arc === 1);
-const estimatedWords = publishedChapters.length * 2500;
+const indexedChapters = englishIndex as EnglishChapter[];
+
 const numberFormat = new Intl.NumberFormat('en');
 
 export default function ChroniclesHub(){
   const [selectedArc, setSelectedArc] = useState<ArcEdition | null>(null);
   const [chapterQuery, setChapterQuery] = useState('');
   const [resumeChapterId, setResumeChapterId] = useState<string>();
+  const account=useReaderAccount();
+  const [publishedChapters,setPublishedChapters]=useState<EnglishChapter[]>(indexedChapters);
+  const publishedChapterIds=useMemo(()=>publishedChapters.map(chapter=>chapter.id),[publishedChapters]);
+  const firstArcChapter=publishedChapters.find(chapter=>chapter.arc===1);
+  useEffect(()=>{const controller=new AbortController();fetch('/api/story',{signal:controller.signal,cache:'no-store'}).then(async res=>{if(!res.ok)throw Error();const data=await res.json() as {chapters:(EnglishChapter&{complete?:boolean})[]};if(Array.isArray(data.chapters)&&!controller.signal.aborted)setPublishedChapters(data.chapters.filter(c=>c.id.startsWith('en_book')&&c.complete));}).catch(()=>{});return()=>controller.abort();},[]);
 
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -47,16 +52,16 @@ export default function ChroniclesHub(){
 
   useEffect(() => {
     try {
-      const position = parseReadingPosition(localStorage.getItem(READING_POSITION_KEY), publishedChapterIds);
-      if (position?.lang === 'en') setResumeChapterId(position.chapterId);
+      const position = latestAccountCheckpoint(parseReadingPosition(localStorage.getItem(scopedReaderKey(READING_POSITION_KEY,account.data?.profile?.id)), publishedChapterIds),account.data?.progress||[]);
+      setResumeChapterId(position?.lang==='en'&&publishedChapterIds.includes(position.chapterId)?position.chapterId:undefined);
     } catch {
       // Storage can be unavailable in the browser.
     }
-  }, []);
+  }, [account.ready,account.epoch,account.data,publishedChapterIds]);
 
   const arcChapters = useMemo(
     () => (selectedArc ? publishedChapters.filter(ch => ch.arc === selectedArc.arc) : []),
-    [selectedArc]
+    [selectedArc,publishedChapters]
   );
 
   const filteredChapters = useMemo(() => {
@@ -108,7 +113,7 @@ export default function ChroniclesHub(){
       <div className="chr265-book-stats">
         <ul aria-label="Book statistics">
           <li>{numberFormat.format(publishedChapters.length)} published English chapters</li>
-          <li title="Estimated at 2,500 words per chapter">≈ {numberFormat.format(estimatedWords)} words</li>
+          <li>English edition · {new Set(publishedChapters.map(c=>c.arc)).size} available volume(s)</li>
         </ul>
       </div>
 
@@ -123,7 +128,8 @@ export default function ChroniclesHub(){
               key={arc.cover}
               type="button"
               className={'v250-arc-volume ' + (isPublished ? 'is-published' : 'is-forthcoming')}
-              onClick={() => openArc(arc)}
+              disabled={!isPublished}
+              onClick={() => isPublished&&openArc(arc)}
               aria-label={`${arc.roman}: ${arc.title}${isPublished ? ` (${count} chapters available)` : ' (In preparation)'}`}
             >
               <div className="chr265-book-stage">
@@ -132,7 +138,7 @@ export default function ChroniclesHub(){
                   <img
                     src={arc.cover}
                     alt={`${arc.roman}: ${arc.title}`}
-                    loading="eager"
+                    loading={arc.arc===1?"eager":"lazy"}
                     onError={e => {
                       if (e.currentTarget.getAttribute('src') !== fallbackArtwork) {
                         e.currentTarget.src = fallbackArtwork;
@@ -153,13 +159,13 @@ export default function ChroniclesHub(){
                       <span>{count} Chapters Available</span>
                     </span>
                   ) : (
-                    <span className="chr265-status-pill is-quiet">In Preparation</span>
+                    <span className="chr265-status-pill is-quiet">Not Yet on This Site</span>
                   )}
                 </div>
                 <span className="v250-arc-caption">{arc.title}</span>
                 <span className="chr265-volume-cta">
-                  <span>{isPublished ? 'Open volume index' : 'Inspect volume dossier'}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span>{isPublished ? 'Open volume index' : 'Coming to the reader'}</span>
+                  {isPublished&&<ArrowUpRight size={14} aria-hidden="true" />}
                 </span>
               </div>
             </ImperialPhysicalCard>

@@ -150,3 +150,7 @@ dialog.vest-dialog .vest-detail-copy>.vest-components{margin-top:28px}
 @media(min-width:768px) and (max-width:1050px){
   .vest-gallery{grid-template-columns:156px minmax(0,1fr)}
 }
+
+.vest-detail-copy .vest-spoiler-preview{margin-block:1.5rem;padding:1.1rem 0;border-block:1px solid #c5ad7950;max-width:42rem}
+.vest-reveal-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;background:#211a22;border:1px solid #cbb79380;color:#f8e8c8;font:inherit;cursor:pointer}
+.vest-reveal-button:focus-visible{outline:2px solid #ffe5ab;outline-offset:3px}

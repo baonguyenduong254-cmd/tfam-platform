@@ -180,7 +180,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
    setNotice(discovery.condition(id));
    if(stageRef.current){
     const rect=stageRef.current.getBoundingClientRect();
-    if(rect.top<-120||rect.bottom<120)stageRef.current.scrollIntoView({behavior:'smooth',block:'nearest'});
+    if(rect.top<0||rect.top>window.innerHeight*.35)stageRef.current.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
    }
    return;
   }
@@ -196,11 +196,11 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
   onEnter(0,dest);
  }
 
- const activeFaction=findRecord(activeId)||findRecord('castilian_empire');
+ const activeFaction=findRecord(activeId);
  const activeGroupObj=factionGroups.find(g=>g.ids.includes(activeId))||factionGroups[0];
  const activeIsRevolt=activeGroupObj?.name==='The Unscored Revolt';
  const activeAvailable=discovery.canExplore(activeId);
- const activeName=activeId==='england_ruins'?'Remnants of England':(activeFaction?.name_en||'Castilian Empire');
+ const activeName=activeId==='england_ruins'?'Remnants of England':(activeFaction?.name_en||revoltSlots.find(s=>s.id===activeId)?.name_en||activeId.replaceAll('_',' '));
  const activeTagline=activeFaction?factionSelectionTagline(activeFaction):'';
  const activeFlag=revoltSlots.find(s=>s.id===activeId)?.flag_asset||flags[activeId]||activeFaction?.flag_asset;
  const activeBackdrop=resolveStageBackdrop(activeId,activeFaction);
@@ -231,26 +231,26 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
     </div>
     <blockquote className="opening-quote">Who are you in a world buried beneath snow, where history itself has been bent from its true course?</blockquote>
     <div className="opening-actions">
-     <ImperialPhysicalCard as="a" maxTilt={4} className="opening-enter opening-plate opening-plate-realms" href="/#horizons" onClick={horizons}>
+     <ImperialPhysicalCard as="a" maxTilt={4} className="opening-enter opening-plate opening-plate-chronicles is-reading-primary" href={continueId?'/read/'+encodeURIComponent(continueId):'/chronicles'} onClick={continueId?undefined:e=>openDestination(e,'reader')}>
       <span className="opening-plate-bg" aria-hidden="true"/>
-      <ImperialMaterialIcon kind="crown" size={32} active interactive />
-      <span className="opening-plate-copy"><strong>Enter the Realms</strong></span>
+      <ImperialMaterialIcon kind="seal" size={32} active interactive />
+      <span className="opening-plate-copy"><strong>{continueId?'Continue Reading':'Read the Novel'}</strong><small>The Chronicles</small></span>
       <ArrowUpRight size={17} aria-hidden="true"/>
      </ImperialPhysicalCard>
      <div className="opening-secondary-actions">
-      <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-chronicles" href="/chronicles" onClick={e=>openDestination(e,'reader')}>
+      <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-realms" href="/#horizons" onClick={horizons}>
        <span className="opening-plate-bg" aria-hidden="true"/>
-       <ImperialMaterialIcon kind="seal" size={28} interactive />
-       <span className="opening-plate-copy"><strong>The Chronicles</strong></span>
+       <ImperialMaterialIcon kind="crown" size={28} interactive />
+       <span className="opening-plate-copy"><strong>Explore the World</strong><small>Realms &amp; atlas</small></span>
       </ImperialPhysicalCard>
       <ImperialPhysicalCard as="a" maxTilt={5.5} className="opening-reader-button opening-plate opening-plate-vestigium" href="/vestigium" onClick={e=>openDestination(e,'vestigium')}>
        <span className="opening-plate-bg" aria-hidden="true"/>
        <ImperialMaterialIcon kind="vestigium" size={28} interactive />
-       <span className="opening-plate-copy"><strong>Maison Vestigium</strong></span>
+       <span className="opening-plate-copy"><strong>Artifact Archive</strong><small>Maison Vestigium</small></span>
       </ImperialPhysicalCard>
      </div>
     </div>
-    {continueId&&<a className="opening-continue" href={`/read/${encodeURIComponent(continueId)}`}>Continue Reading</a>}
+
    </motion.section>:<motion.section key="banners" className="faction-selection faction-depth astral-portal-grid" aria-labelledby="horizon-title" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.36,ease:[0.2,0,0,1]}}>
     <header className="horizon-intro astral-intro">
      <h1 id="horizon-title">Choose Your Realm</h1>
@@ -282,7 +282,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
         {activeLore&&activeAvailable&&<p className="horizon-stage-excerpt">{activeLore}</p>}
         {!activeAvailable&&<p className="horizon-stage-seal-note"><Lock size={14} aria-hidden="true"/><span>{discovery.condition(activeId)}</span></p>}
         <div className="horizon-stage-actions">
-         {activeAvailable?<button type="button" className="horizon-stage-enter" onClick={e=>enter(activeId,e.currentTarget)}><span>Enter {activeName}</span><ArrowUpRight size={17} aria-hidden="true"/></button>:<><a className="horizon-stage-enter is-chronicle" href="/chronicles" onClick={e=>openDestination(e,'reader')}><BookOpen size={17} aria-hidden="true"/><span>Read Chronicles to Unlock</span><ArrowUpRight size={16} aria-hidden="true"/></a><a className="horizon-stage-secondary" href="/achievements"><Trophy size={15} aria-hidden="true"/><span>Achievements</span></a></>}
+         {activeAvailable?<button type="button" className="horizon-stage-enter" onClick={e=>enter(activeId,e.currentTarget)}><span>Enter {activeName}</span><ArrowUpRight size={17} aria-hidden="true"/></button>:<><a className="horizon-stage-enter is-chronicle" href="/chronicles" onClick={e=>openDestination(e,'reader')}><BookOpen size={17} aria-hidden="true"/><span>{discovery.condition(activeId).includes('Not yet available')?'Browse available chapters':'Read to unlock'}</span><ArrowUpRight size={16} aria-hidden="true"/></a><a className="horizon-stage-secondary" href="/achievements"><Trophy size={15} aria-hidden="true"/><span>Achievements</span></a></>}
         </div>
        </div>
       </div>

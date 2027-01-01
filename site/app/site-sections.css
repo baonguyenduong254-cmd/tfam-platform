@@ -62,3 +62,7 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .site-section-nav>div{
  }
 }
 .site-section-nav a:focus-visible{outline:2px solid #ffe8ba;outline-offset:3px}
+
+/* Short functional navigation labels, one horizontal row on phones. */
+@media(max-width:700px){body.tfam-editorial .site-section-nav>div{display:flex;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}body.tfam-editorial .site-section-nav>div>a{flex:none;min-height:44px;white-space:nowrap;font-size:13px}}
+.tfam-room-label{font-family:Cinzel,Georgia,serif;color:#e9d5ad;font-size:14px;letter-spacing:.08em;padding-inline:1rem}

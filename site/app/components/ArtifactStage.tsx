@@ -19,10 +19,10 @@ function InspectionTable({children}:{children:ReactNode}){
     <div className="artifact-scene-object" data-scene-plane="subject">{children}</div>
    </div>
   </div>
-  <div className="artifact-depth-controls" role="group" aria-label="Exhibit viewing angle">
-   <button type="button" aria-label="View from the left" aria-pressed={angle==='left'} onClick={()=>setAngle('left')}><ChevronLeft size={19}/></button>
-   <button type="button" aria-label="Front view" aria-pressed={angle==='front'} onClick={()=>setAngle('front')}><ScanLine size={18}/></button>
-   <button type="button" aria-label="View from the right" aria-pressed={angle==='right'} onClick={()=>setAngle('right')}><ChevronRight size={19}/></button>
+  <div className="artifact-depth-controls" role="group" aria-label="Tilt the artwork (2D)">
+   <button type="button" aria-label="Tilt artwork left" aria-pressed={angle==='left'} onClick={()=>setAngle('left')}><ChevronLeft size={19}/></button>
+   <button type="button" aria-label="Reset artwork tilt" aria-pressed={angle==='front'} onClick={()=>setAngle('front')}><ScanLine size={18}/></button>
+   <button type="button" aria-label="Tilt artwork right" aria-pressed={angle==='right'} onClick={()=>setAngle('right')}><ChevronRight size={19}/></button>
   </div>
  </>;
 }

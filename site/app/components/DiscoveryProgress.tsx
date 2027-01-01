@@ -4,8 +4,9 @@ import {ArrowUpRight,BookOpen,ChevronDown,Cloud,CloudOff,Compass,Crown,HardDrive
 import ImperialSectionHeader from './ImperialSectionHeader';
 import '../achievements-211.css';
 import {useReaderAccount} from './ReaderAccount';
-import {scopedReaderKey,mergeAccountHistory} from '../../lib/accounts';
-import {READING_HISTORY_KEY,parseReadingHistory} from '../../lib/reader-state';
+import {scopedReaderKey,mergeAccountHistory,latestAccountCheckpoint} from '../../lib/accounts';
+import {READING_HISTORY_KEY,parseReadingHistory,chapterPath} from '../../lib/reader-state';
+import {parseReadingPosition,READING_POSITION_KEY} from '../../lib/reading-position';
 import {storyIndex} from '../../lib/story';
 import {DISCOVERY_EVENT,coveredChapters,factionGroups,unlockRequirements,milestoneState,canExplore,requirementText,type CatalogEntry,type Milestone} from '../../lib/discovery';
 import definitions from '../../lib/discovery-milestones.json';
@@ -28,7 +29,7 @@ export function DiscoveryProvider({children}:{children:ReactNode}){
  const ready=localReady&&catalog.length>0;
  useEffect(()=>{if(!ready)return;if(seen.current){const fresh=milestones.filter(m=>earned.has(m.id)&&!seen.current!.has(m.id));if(fresh.length)setNotice('Achievement unlocked · '+fresh.map(m=>m.title).join(', '));}seen.current=new Set(earned);},[earned,ready]);
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),5000);return()=>clearTimeout(timer);},[notice]);
- return <Context.Provider value={{ready,earned,covered,states,canExplore:id=>canExplore(id,ready?earned:new Set()),condition:id=>ready?requirementText(id,earned,milestones):'Loading reading progress...'}}>{children}{notice&&<div className="discovery-toast" role="status">{notice}</div>}</Context.Provider>;
+ return <Context.Provider value={{ready,earned,covered,states,canExplore:id=>canExplore(id,ready?earned:new Set()),condition:id=>{if(!ready)return 'Loading reading progress...';const key=unlockRequirements[id],i=milestones.findIndex(m=>m.id===key);if(canExplore(id,earned))return 'Available';if(i>=0&&!states[i]?.available)return milestones[i].title+' · Not yet available on this site';return requirementText(id,earned,milestones);}}}>{children}{notice&&<div className="discovery-toast" role="status">{notice}</div>}</Context.Provider>;
 }
 
 const MILESTONE_ICONS=[Trophy,Crown,Compass] as const;
@@ -42,8 +43,10 @@ const EARNED_ACCENT={from:'#ffe8a3',to:'#249a79',glow:'rgba(246, 200, 108, 0.52)
 
 export function AchievementTracker(){
  const d=useDiscovery(),account=useReaderAccount();
- const published=milestones.map((m,i)=>({m,state:d.states[i]})).filter(({m})=>m.required.length>0);
- const forthcoming=milestones.filter(m=>!m.required.length);
+ const published=milestones.map((m,i)=>({m,state:d.states[i]})).filter(({state})=>state?.available);
+ const forthcoming=milestones.filter((_,i)=>!d.states[i]?.available);
+ const [resume,setResume]=useState<string|null>(null);
+ useEffect(()=>{if(!account.ready)return;try{const local=parseReadingPosition(localStorage.getItem(scopedReaderKey(READING_POSITION_KEY,account.data?.profile?.id)),englishIds);const checkpoint=latestAccountCheckpoint(local,account.data?.progress||[]);setResume(checkpoint?.chapterId||null);}catch{setResume(null);}},[account.ready,account.epoch,account.data]);
 
  const hasProfile=Boolean(account.data?.profile);
  const syncInfo=hasProfile
@@ -63,8 +66,8 @@ export function AchievementTracker(){
    countValue={d.earned.size}
    countLabel="achieved"
    rightControls={
-    <a className="ach265-primary-cta" href="/chronicles">
-     <span>Continue Reading</span>
+    <a className="ach265-primary-cta" href={resume?chapterPath(resume):"/chronicles"}>
+     <span>{resume?"Continue Reading":"Read the Chronicles"}</span>
      <ArrowUpRight size={15} aria-hidden="true"/>
     </a>
    }
@@ -89,17 +92,17 @@ export function AchievementTracker(){
      <strong>{d.earned.size}</strong>
      <span>/ {published.length}</span>
     </div>
-    <p className="ach265-kpi-sub">{completionPct}% of published imperial codex unlocked</p>
+    <p className="ach265-kpi-sub">{completionPct}% of available milestones achieved</p>
    </article>
 
    <article className="ach265-kpi-card" style={{'--kpi-from':'var(--glow-frost-from)','--kpi-to':'var(--glow-frost-to)','--kpi-glow':'var(--glow-frost)','--kpi-tint':'rgba(44, 135, 230, 0.16)'} as CSSProperties}>
     <div className="ach265-kpi-top">
      <span className="ach265-medallion" aria-hidden="true"><BookOpen size={16} strokeWidth={2}/></span>
-     <span className="ach265-kpi-label">Verified Chapters Read</span>
+     <span className="ach265-kpi-label">Verified Story Progress</span>
     </div>
     <div className="ach265-kpi-value">
-     <strong>{d.covered.size}</strong>
-     <span>{d.covered.size===1?'chapter':'chapters'}</span>
+     <strong>{published.reduce((sum,{state})=>sum+(state?.count||0),0)}</strong>
+     <span>story units</span>
     </div>
     <p className="ach265-kpi-sub">{d.ready?'Verified against the live English canon':'Syncing chapter catalog…'}</p>
    </article>
@@ -141,7 +144,7 @@ export function AchievementTracker(){
       <i style={{width:pct+'%'}} data-empty={pct===0?'true':undefined}/>
      </div>
      <div className="ach241-foot">
-      <small>{count} of {total} verified chapters</small>
+      <small>{count} of {total} story milestones</small>
       <span className="ach265-realms">{realms}</span>
      </div>
     </article>;

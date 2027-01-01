@@ -284,7 +284,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
      <a className="char-page-back" href="/#archive/castilian_empire/characters">
       <ArrowLeft size={16} aria-hidden="true"/><span>Character Register</span>
      </a>
-     <a className="char-page-home" href="/" aria-label="Imperial Atlas">
+     <a className="char-page-home" href="/#atlas/castilian_empire/1715" aria-label="Imperial Atlas">
       <Compass size={15} aria-hidden="true"/><span>Atlas</span>
      </a>
     </div>
@@ -407,7 +407,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       </span>
       <button type="button" aria-label={nextLabel} title={nextLabel} onClick={()=>stepCharacter(1)}><ChevronRight size={16}/></button>
      </div>}
-     <a className="char-page-home" href="/" aria-label="Imperial Atlas">
+     <a className="char-page-home" href="/#atlas/castilian_empire/1715" aria-label="Imperial Atlas">
       <Compass size={15} aria-hidden="true"/><span>Atlas</span>
      </a>
     </div>
@@ -447,17 +447,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       </div>}
      </motion.div>
 
-     {availableSkins.length>1&&<div className="char-page-stage-bar" role="group" aria-label="Switch active stage attire">
-      {availableSkins.map(skin=><button
-       key={skin.id}
-       type="button"
-       className={(skin.adult?'is-adult ':'')+(activeSkin.id===skin.id?'is-active':'')}
-       aria-pressed={activeSkin.id===skin.id}
-       onClick={()=>chooseSkin(skin.id)}
-      >
-       {skin.name}
-      </button>)}
-     </div>}
+
     </div>
 
     {/* RIGHT: DEDICATED IDENTITY BRIEF & ACTIONS */}
@@ -481,9 +471,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
       {showWardrobeSection&&<button type="button" className="char-page-cta" onClick={()=>scrollToBlock('wardrobe')}>
        <Shirt size={16} aria-hidden="true"/><span>Wardrobe ({availableSkins.length})</span>
       </button>}
-      {rating&&<button type="button" className="char-page-cta is-ghost" onClick={()=>scrollToBlock('evaluation')}>
-       <span>Six-Pillar Radar</span><ChevronRight size={15} aria-hidden="true"/>
-      </button>}
+
      </div>
     </div>
    </div>
@@ -494,7 +482,7 @@ export default function CharacterProfilePage({initialId}:{initialId:string}){
    <div className="char-page-section-head">
     <span className="char-page-eyebrow">Imperial Evaluation</span>
     <h2 id="eval-heading">Six-Pillar Assessment</h2>
-    <p>{activeSkin.scene} · Click any pillar to inspect editorial rationale.</p>
+    <p>{activeSkin.scene} · Authorial assessment, not measured combat statistics. Select a pillar to read its editorial rationale.</p>
    </div>
    <div className="char-page-eval-deck">
     <CharacterRadar key={safeCharacter.id} rating={rating} group={archetypeGroup}/>

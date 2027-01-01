@@ -101,6 +101,8 @@ export default function MilitaryRoster({
   // Side-by-side unit comparison (up to 2 units)
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  const compareDialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{const dialog=compareDialog.current;if(!compareOpen||!dialog)return;const prev=document.activeElement as HTMLElement|null;dialog.showModal();return()=>{dialog.close();prev?.focus({preventScroll:true});};},[compareOpen]);
 
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -395,7 +397,7 @@ export default function MilitaryRoster({
           activeFactionId={factionId}
           onFaction={onFaction}
           countValue={loading ? '—' : filtered.length}
-          countLabel={filtered.length === 1 ? 'regiment' : 'regiments'}
+          countLabel={filtered.length === 1 ? 'unit' : 'units'}
           rightControls={
             <>
               {entry && (
@@ -489,7 +491,7 @@ export default function MilitaryRoster({
                   type="search"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  placeholder="Search regiment, role, or trait…"
+                  placeholder="Find a unit…"
                 />
                 {search && (
                   <button
@@ -707,7 +709,7 @@ export default function MilitaryRoster({
                     ? 'Complete Order of Battle'
                     : `${militaryBranchNames[branch][1]} · ${echelonLabel[branch]}`}
                 </h4>
-                <small>Click a unit plate to inspect on stage · Double-click for full chronicle</small>
+                <small>Select a unit to open its dossier</small>
               </div>
 
               <div className="warfolio-deck-grid">
@@ -726,8 +728,7 @@ export default function MilitaryRoster({
                         (isSpot ? ' is-active' : '') +
                         (isPinned ? ' is-pinned' : '')
                       }
-                      onClick={() => selectSpotlight(u, true)}
-                      onDoubleClick={() => openDossier(u)}
+                      onClick={() => {selectSpotlight(u, false);openDossier(u);}}
                     >
                       <span className="warfolio-tile-art" aria-hidden="true">
                         <MediaImage
@@ -1010,11 +1011,13 @@ export default function MilitaryRoster({
 
         {/* SIDE-BY-SIDE UNIT COMPARISON MODAL */}
         {compareOpen && comparedUnits.length > 0 && (
-          <div
-            className="warroom-compare-backdrop"
+          <dialog
+            ref={compareDialog}
+            className="warroom-compare-backdrop warroom-compare-native"
+            onCancel={e=>{e.preventDefault();setCompareOpen(false);}}
             role="dialog"
             aria-modal="true"
-            aria-label="Compare military regiments"
+            aria-label="Compare military units"
             onClick={e => {
               if (e.target === e.currentTarget) setCompareOpen(false);
             }}
@@ -1023,7 +1026,7 @@ export default function MilitaryRoster({
               <header className="warroom-compare-head">
                 <div>
                   <span className="warfolio-kicker">Tactical Comparison Table</span>
-                  <h3>Regimental Side-by-Side Assessment</h3>
+                  <h3>Compare Units</h3>
                 </div>
                 <div className="warroom-compare-actions">
                   <button
@@ -1083,7 +1086,7 @@ export default function MilitaryRoster({
                 )}
               </div>
             </div>
-          </div>
+          </dialog>
         )}
       </section>
     </MotionConfig>
