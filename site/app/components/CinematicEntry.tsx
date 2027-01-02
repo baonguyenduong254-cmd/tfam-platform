@@ -26,7 +26,7 @@ import '../opening-moonfall.css';
 import '../faction-depth.css';
 
 type R=Record<string,any>;
-type Props={contentSettled:boolean;data:R;geo:R[];provinces:R[];lang:string;year:string;replay:boolean;onLanguage:(lang:string)=>void;onPrepare:()=>void;onEnter:(index:number,tab?:string)=>void};
+type Props={quality:'low'|'high';contentSettled:boolean;data:R;geo:R[];provinces:R[];lang:string;year:string;replay:boolean;onLanguage:(lang:string)=>void;onPrepare:()=>void;onEnter:(index:number,tab?:string)=>void};
 const flags=standards.flags as Record<string,string>;
 const chapterIds=editionIndex('en').map(({id})=>id);
 
@@ -46,7 +46,7 @@ function summarizeLore(raw:unknown){
  return clean.slice(0,165).replace(/\s+\S*$/,'')+'…';
 }
 
-export default function CinematicEntry({data,replay,year,onEnter}:Props){
+export default function CinematicEntry({data,replay,year,onEnter,quality}:Props){
  const [choose,setChoose]=useState(replay),[notice,setNotice]=useState(''),[activeId,setActiveId]=useState<string>('castilian_empire'),[activeGroup,setActiveGroup]=useState<number>(0);
  const tilt=useRef<{frame:number;crest:HTMLElement|null;card:HTMLElement|null;x:number;y:number}>({frame:0,crest:null,card:null,x:0,y:0});
  const stageRef=useRef<HTMLElement>(null);
@@ -213,7 +213,7 @@ export default function CinematicEntry({data,replay,year,onEnter}:Props){
  const visibleGroups=[{group:factionGroups[activeGroup]||factionGroups[0],index:activeGroup}];
 
  return <MotionConfig reducedMotion="user"><div className={'atlas-opening tfam-opening-210 tfam-astral-v250 tfam-opening-v251 '+(choose?'choosing':'')} style={{'--astral-tint':ambientTint} as CSSProperties}>
-  <OpeningLivingScene scene={choose?'court':'opening'}/>
+  <OpeningLivingScene scene={choose?'court':'opening'} quality={quality}/>
   <div className="opening-mist" aria-hidden="true"/>
   <div className="astral-nebula-veil" aria-hidden="true"/>
 

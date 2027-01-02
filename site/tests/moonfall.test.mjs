@@ -180,3 +180,18 @@ test('blocked video does not stall the weather and can recover on user activatio
   assert.equal(s.video.attempts, 2);
   s.stop();
 });
+
+test('Low graphics setting forces bounded canvas and reduced frame cadence on a wide screen', () => {
+  const {api,canvas} = engine();
+  canvas.clientWidth=1363;canvas.clientHeight=936;
+  const high=api.moonfallRenderer(canvas,{});high.resize();const highPixels=canvas.width*canvas.height;
+  const low=api.moonfallRenderer(canvas,{},true);low.resize();
+  assert.ok(canvas.width*canvas.height < highPixels);
+  assert.equal(low.interval(),1000/30);
+  assert.equal(high.interval(),1000/60);
+});
+test('campaign quality reaches Moonfall; 4K sources only render in High',()=>{
+ assert.match(readFileSync('app/page.tsx','utf8'),/<CinematicEntry quality=\{quality\}/);
+ assert.match(readFileSync('app/components/CinematicEntry.tsx','utf8'),/<OpeningLivingScene[^>]*quality=\{quality\}/);
+ assert.match(readFileSync('app/components/OpeningLivingScene.tsx','utf8'),/quality==='high'&&<><source src=\{HERO_4K_WEBM\}/);
+});
