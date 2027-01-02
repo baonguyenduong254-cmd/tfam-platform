@@ -894,3 +894,7 @@
 @media(prefers-reduced-motion:reduce){
   .atlas-glow-halo{animation:none!important}
 }
+
+.atlas-glow-pin{width:32px;height:32px}
+.atlas-glow-tooltip{pointer-events:none}
+@media(pointer:coarse){.atlas-glow-pin{width:44px;height:44px}}

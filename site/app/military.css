@@ -871,3 +871,13 @@
   .warfolio-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .warfolio-tile-copy strong{font-size:14px}
 }
+
+/* Native top-layer dialog avoids transformed faction stage clipping. */
+dialog.warroom-compare-native[open]{display:grid;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:transparent;padding:clamp(8px,2vw,24px);color:#fff5e3;overflow:hidden;box-sizing:border-box;backdrop-filter:none}
+dialog.warroom-compare-native::backdrop{background:rgba(6,3,12,.86);backdrop-filter:blur(8px)}
+.warroom-compare-native .warroom-compare-sheet{max-height:calc(100dvh - 48px);max-width:100%;overscroll-behavior:contain}
+.warroom-compare-native .warroom-compare-head{position:sticky;top:0;z-index:1;background:#171020;padding:14px 18px}
+.warroom-compare-native .warroom-compare-art{height:clamp(100px,21dvh,200px);padding:4px}
+.warroom-compare-native .warroom-compare-cols{gap:12px;padding:14px}
+.warroom-compare-native .warroom-compare-col{min-width:0;padding:12px;background:transparent;border:1px solid #cbb79330}
+@media(max-width:640px){dialog.warroom-compare-native[open]{padding:8px}.warroom-compare-native .warroom-compare-sheet{max-height:calc(100dvh - 16px)}.warroom-compare-native .warroom-compare-head h3{font-size:16px}.warroom-compare-native .warroom-compare-head{padding:10px;gap:6px}.warroom-compare-native .warroom-compare-cols{padding:8px;gap:8px}.warroom-compare-native .warroom-compare-col h4{font-size:18px}}

@@ -463,9 +463,9 @@ export default function FactionOverview({faction:f,characters,units,previousFact
     </motion.div>
    </AnimatePresence>
   </div>
-  <nav className="screen-chapter-rail" aria-label="Overview chapters">
+  <nav className="screen-chapter-rail" aria-label="Overview chapters"><a className="screen-rail-home" href="/">Home</a><a className="screen-rail-home" href="/chronicles">Read</a>
    {SCREEN_LABELS.map((label,index)=><button type="button" key={label} className={'screen-rail-dot '+(activeScreen===index?'is-active':'')} aria-current={activeScreen===index?'step':undefined} aria-label={label} title={label} onClick={()=>showScreen(index)}>
-    <span className="screen-rail-pip" aria-hidden="true"/>
+    <span className="screen-rail-label" aria-hidden="true">{label}</span><span className="screen-rail-pip" aria-hidden="true"/>
    </button>)}
   </nav>
  </div></MotionConfig>;

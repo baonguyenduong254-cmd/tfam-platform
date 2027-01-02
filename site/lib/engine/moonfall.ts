@@ -45,7 +45,7 @@ const threads = [
   [895, 345, 952, 404, 1019, 457],
 ] as const;
 
-export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement) {
+export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, forceModest = false) {
   const context = canvas.getContext('2d');
   if (!context) return null;
   const ctx = context;
@@ -53,7 +53,7 @@ export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElem
   const haze = sprite('#bcdefe', .09);
   const fire = sprite('#ff533b', .18);
   const pearl = sprite('#fff2d7', .15);
-  const modest = navigator.hardwareConcurrency <= 4 ||
+  const modest = forceModest || navigator.hardwareConcurrency <= 4 ||
     ((navigator as Navigator & {deviceMemory?: number}).deviceMemory ?? 8) <= 4;
   let width = 1, height = 1, time = 0, drift = 0;
   let px = 0, py = 0, targetX = 0, targetY = 0;
@@ -135,7 +135,7 @@ export function moonfallRenderer(canvas: HTMLCanvasElement, image: HTMLImageElem
         if (!k) light(pearl, x, y, 24, 14, a);
       }
     }
-    for (let i = 0; i < (width < 761 ? 28 : sparks.length); i++) {
+    for (let i = 0; i < (modest || width < 761 ? 28 : sparks.length); i++) {
       const s = sparks[i];
       const u = wrap(s.phase + time / s.life);
       const reach = 1 - (1 - u) ** 2;

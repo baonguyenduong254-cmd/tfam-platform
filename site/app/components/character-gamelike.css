@@ -1111,3 +1111,9 @@ body.tfam-editorial.tfam-royal main[data-tfam211] .reader-account-button .accoun
 @media(prefers-reduced-motion:reduce){
   .roster-spotlight:hover,.roster-spotlight:hover .roster-spotlight-art img,.roster-card:hover,.roster-card:hover .roster-card-media img,.char-axis-cell:hover{transform:none}
 }
+
+.roster-hall .roster-spotlight{grid-template-columns:minmax(100px,220px) minmax(0,1fr);min-height:0;gap:clamp(10px,2vw,24px);padding:0 clamp(12px,2vw,24px);box-shadow:none}
+.roster-hall .roster-spotlight-art{height:clamp(150px,25vh,230px);padding:6px 4px 0}
+.roster-hall .roster-spotlight-body{padding:14px 0;gap:8px}
+.roster-hall .roster-spotlight-body>strong{font-size:clamp(20px,2.3vw,30px);overflow-wrap:anywhere}
+@media(max-width:640px){.roster-hall .roster-spotlight{grid-template-columns:105px minmax(0,1fr)}.roster-hall .roster-spotlight-art{height:180px}.roster-hall .roster-spotlight-stats{display:none}.roster-hall .roster-spotlight-kicker{font-size:10px;letter-spacing:.04em;padding:4px 6px}}

@@ -69,7 +69,7 @@ export default function TimelineClient() {
                     <div className="imperial-timeline__links">
                       {milestone.chapterId && <a href={`/read/${encodeURIComponent(milestone.chapterId)}`}>Read chapter</a>}
                       {milestone.characterSlug && <a href={characterHref(milestone.characterSlug)}>Character dossier</a>}
-                      {milestone.factionId && <a href={`/#map/${encodeURIComponent(milestone.factionId)}/${milestone.eraId === '1716' ? '1716' : '1715'}`}>Open atlas</a>}
+                      {milestone.factionId && <a href={`/#atlas/${encodeURIComponent(milestone.factionId)}/${milestone.eraId === '1716' ? '1716' : '1715'}`}>Open atlas</a>}
                     </div>
                   </div>
                 </article>

@@ -106,7 +106,7 @@ export default function MonumentShowcase({
   const [viewMode, setViewMode] = useState<'voyage' | 'grid'>('voyage');
   const [tourIndex, setTourIndex] = useState(0);
   const [tourDir, setTourDir] = useState(1);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(false);
   const [paceMs, setPaceMs] = useState<7500 | 12000>(7500);
   const [hoverPaused, setHoverPaused] = useState(false);
 
@@ -256,10 +256,11 @@ export default function MonumentShowcase({
 
   // Auto-pilot timer (pauses cleanly when dialog is open, hovered, in grid mode, or <=1 stop)
   useEffect(() => {
-    if (!autoPlay || hoverPaused || !!opened || viewMode !== 'voyage' || filtered.length < 2) {
+    if (!autoPlay || hoverPaused || !!opened || viewMode !== 'voyage' || filtered.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
     const timer = window.setInterval(() => {
+      if(document.hidden||document.activeElement?.closest('.voyage-stop-node, .voyage-card-actions'))return;
       setTourDir(1);
       setTourIndex(prev => (prev + 1) % filtered.length);
     }, paceMs);
@@ -627,10 +628,10 @@ export default function MonumentShowcase({
                           playBrassClick();
                           setAutoPlay(v => !v);
                         }}
-                        aria-label={autoPlay ? 'Pause automated tour' : 'Resume automated tour'}
+                        aria-label={autoPlay ? 'Pause automated tour' : 'Play guided tour'}
                       >
                         {autoPlay ? <Pause size={14} /> : <Play size={14} />}
-                        <span>{autoPlay ? (hoverPaused ? 'Paused on Hover' : 'Auto-Tour On') : 'Tour Paused'}</span>
+                        <span>{autoPlay ? (hoverPaused ? 'Paused on Hover' : 'Auto-Tour On') : 'Play Guided Tour'}</span>
                       </button>
 
                       <button

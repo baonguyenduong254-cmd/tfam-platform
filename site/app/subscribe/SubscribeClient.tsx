@@ -117,12 +117,12 @@ export default function SubscribeClient(){
     <p className="subscribe-subtitle">
      Unlock every main-story NSFW chapter, private side stories, uncensored artwork, and early chapter releases while directly funding new volumes.
     </p>
-    <div className="subscribe-sale-banner">
+    {catalog.paymentsEnabled&&<div className="subscribe-sale-banner">
      <Crown size={18} />
      <span>
       <strong>Launch Sale: $9.99 / month</strong> <s>$19.90 / month</s> · Lock in the Founding Imperial rate
      </span>
-    </div>
+    </div>}
     {account.data?.authenticated&&(
      <div className={`subscribe-status-pill${isImperial?' is-imperial':''}`}>
       <ShieldCheck size={16} />
@@ -151,13 +151,11 @@ export default function SubscribeClient(){
     <article className="subscribe-tier-card featured">
      <div className="tier-card-head">
       <div>
-       <span className="tier-badge">Launch Sale -50%</span>
+       <span className="tier-badge">{catalog.paymentsEnabled?"Founding rate":"Coming soon"}</span>
        <h2>Imperial Tier</h2>
       </div>
       <div className="tier-price">
-       <s>$19.90</s>
-       <strong>$9.99</strong>
-       <span>/month</span>
+       {catalog.paymentsEnabled?<><s>$19.90</s><strong>$9.99</strong><span>/month</span></>:<strong className="tier-coming-soon">Coming soon</strong>}
       </div>
      </div>
      <ul>
@@ -170,21 +168,21 @@ export default function SubscribeClient(){
 
    <section className="subscribe-checkout">
     <div className="subscribe-checkout-head">
-     <h2>Choose Payment Method</h2>
+     <h2>{catalog.paymentsEnabled?"Choose Payment Method":"Membership preview"}</h2>
      {!catalog.paymentsEnabled&&(
       <span className="subscribe-preview-pill">Pre-Launch Preview · Payments Opening Soon</span>
      )}
     </div>
     {!catalog.paymentsEnabled&&(
      <p className="subscribe-preview-note">
-      Google Sign-In and account profiles are live now. Founding Imperial Tier billing ($9.99/mo launch offer) is currently in showcase preview and will open once Volume releases go live.
+      Reader accounts are available now. Membership billing is not open yet; no payment is required or accepted.
      </p>
     )}
     {!account.ready?(
      <p className="subscribe-muted">Checking account session…</p>
     ):!account.data?.authenticated?(
      <div className="subscribe-gate">
-      <p>Sign in with Google right now to reserve your reader profile, sync progress across devices, and be ready when Founding Imperial Tier opens.</p>
+      <p>Sign in with Google to create a reader profile and sync reading progress.</p>
       <div className="subscribe-auth-row">
        <a className="sub-btn primary" href="/api/auth/google?return_to=%2Fsubscribe"><LogIn size={16} />Continue with Google</a>
        {catalog.paymentsEnabled&&(
@@ -200,7 +198,7 @@ export default function SubscribeClient(){
       </button>
      </div>
     ):(
-     <div className={`checkout-grid${!catalog.paymentsEnabled?' is-preview':''}`}>
+     catalog.paymentsEnabled?<div className="checkout-grid">
       <div className="checkout-panel">
        <h3>1. Instant Monthly Billing via Patreon</h3>
        <p>
@@ -294,7 +292,7 @@ export default function SubscribeClient(){
         </div>
        )}
       </div>
-     </div>
+     </div>:<p className="subscribe-muted">Your reader account is ready. Membership will open with future releases.</p>
     )}
    </section>
   </main>
