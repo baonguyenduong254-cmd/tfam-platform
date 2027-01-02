@@ -14,22 +14,22 @@ import definitions from '../../lib/discovery-milestones.json';
 const milestones=definitions as Milestone[];
 const englishIds=storyIndex.filter(c=>c.id.startsWith('en_book')).map(c=>c.id);
 
-const Context=createContext<{ready:boolean;earned:Set<string>;covered:Set<string>;states:ReturnType<typeof milestoneState>[];canExplore:(id:string)=>boolean;condition:(id:string)=>string}>({ready:false,earned:new Set<string>(),covered:new Set<string>(),states:[] as ReturnType<typeof milestoneState>[],canExplore:(_id:string)=>false,condition:(_id:string)=>'Loading reading progress...'});
+const Context=createContext<{ready:boolean;catalogStatus:'loading'|'ready'|'error';earned:Set<string>;covered:Set<string>;states:ReturnType<typeof milestoneState>[];canExplore:(id:string)=>boolean;condition:(id:string)=>string}>({ready:false,catalogStatus:'loading',earned:new Set<string>(),covered:new Set<string>(),states:[] as ReturnType<typeof milestoneState>[],canExplore:(_id:string)=>false,condition:(_id:string)=>'Loading reading progress...'});
 export const useDiscovery=()=>useContext(Context);
 
 export function DiscoveryProvider({children}:{children:ReactNode}){
- const account=useReaderAccount(),[history,setHistory]=useState<ReturnType<typeof parseReadingHistory>>([]),[catalog,setCatalog]=useState<CatalogEntry[]>([]),[localReady,setReady]=useState(false),[notice,setNotice]=useState('');
+ const account=useReaderAccount(),[history,setHistory]=useState<ReturnType<typeof parseReadingHistory>>([]),[catalog,setCatalog]=useState<CatalogEntry[]>([]),[catalogStatus,setCatalogStatus]=useState<'loading'|'ready'|'error'>('loading'),[localReady,setReady]=useState(false),[notice,setNotice]=useState('');
  const scope=account.data?.profile?.id||'guest',seen=useRef<Set<string>|null>(null),priorScope=useRef(scope);
  useEffect(()=>{if(priorScope.current!==scope){seen.current=null;priorScope.current=scope;setNotice('');}},[scope]);
- useEffect(()=>{let live=true;fetch('/api/story',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json() as Promise<{chapters:CatalogEntry[]}>;}).then(x=>{if(live)setCatalog(x.chapters.filter(c=>c.id.startsWith('en_book')));}).catch(()=>{});return()=>{live=false;};},[]);
+ useEffect(()=>{let live=true;fetch('/api/story',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json() as Promise<{chapters:CatalogEntry[]}>;}).then(x=>{if(live){setCatalog(x.chapters.filter(c=>c.id.startsWith('en_book')));setCatalogStatus('ready');}}).catch(()=>{if(live)setCatalogStatus('error');});return()=>{live=false;};},[]);
  useEffect(()=>{if(!account.ready)return;const sync=()=>{try{setHistory(mergeAccountHistory(parseReadingHistory(localStorage.getItem(scopedReaderKey(READING_HISTORY_KEY,account.data?.profile?.id)),englishIds),account.data?.progress||[]));}catch{setHistory(mergeAccountHistory([],account.data?.progress||[]));}setReady(true);};sync();window.addEventListener(DISCOVERY_EVENT,sync);window.addEventListener('storage',sync);return()=>{window.removeEventListener(DISCOVERY_EVENT,sync);window.removeEventListener('storage',sync);};},[account.ready,account.data,account.epoch]);
  const states=useMemo(()=>{const read=new Set(history.filter(v=>v.status==='read').map(v=>v.chapterId));return milestones.map(m=>milestoneState(m,read,catalog));},[history,catalog]);
  const earned=useMemo(()=>new Set(milestones.filter((_,i)=>states[i].earned).map(m=>m.id)),[states]);
  const covered=useMemo(()=>coveredChapters(milestones,new Set(history.filter(v=>v.status==='read').map(v=>v.chapterId)),catalog),[history,catalog]);
- const ready=localReady&&catalog.length>0;
+ const ready=localReady&&catalogStatus==='ready';
  useEffect(()=>{if(!ready)return;if(seen.current){const fresh=milestones.filter(m=>earned.has(m.id)&&!seen.current!.has(m.id));if(fresh.length)setNotice('Achievement unlocked · '+fresh.map(m=>m.title).join(', '));}seen.current=new Set(earned);},[earned,ready]);
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),5000);return()=>clearTimeout(timer);},[notice]);
- return <Context.Provider value={{ready,earned,covered,states,canExplore:id=>canExplore(id,ready?earned:new Set()),condition:id=>{if(!ready)return 'Loading reading progress...';const key=unlockRequirements[id],i=milestones.findIndex(m=>m.id===key);if(canExplore(id,earned))return 'Available';if(i>=0&&!states[i]?.available)return milestones[i].title+' · Not yet available on this site';return requirementText(id,earned,milestones);}}}>{children}{notice&&<div className="discovery-toast" role="status">{notice}</div>}</Context.Provider>;
+ return <Context.Provider value={{ready,catalogStatus,earned,covered,states,canExplore:id=>canExplore(id,ready?earned:new Set()),condition:id=>{if(canExplore(id,new Set()))return 'Available';if(catalogStatus==='error')return 'Chapter catalog temporarily unavailable';if(!ready)return 'Loading reading progress...';const key=unlockRequirements[id],i=milestones.findIndex(m=>m.id===key);if(canExplore(id,earned))return 'Available';if(i>=0&&!states[i]?.available)return milestones[i].title+' · Not yet available on this site';return requirementText(id,earned,milestones);}}}>{children}{notice&&<div className="discovery-toast" role="status">{notice}</div>}</Context.Provider>;
 }
 
 const MILESTONE_ICONS=[Trophy,Crown,Compass] as const;
@@ -89,10 +89,10 @@ export function AchievementTracker(){
      <span className="ach265-kpi-label">Milestones Achieved</span>
     </div>
     <div className="ach265-kpi-value">
-     <strong>{d.earned.size}</strong>
-     <span>/ {published.length}</span>
+     <strong>{d.ready?d.earned.size:'—'}</strong>
+     <span>/ {d.ready?published.length:'—'}</span>
     </div>
-    <p className="ach265-kpi-sub">{completionPct}% of available milestones achieved</p>
+    <p className="ach265-kpi-sub">{d.ready?completionPct+'% of available milestones achieved':d.catalogStatus==='error'?'Refresh to verify milestones':'Loading reading progress…'}</p>
    </article>
 
    <article className="ach265-kpi-card" style={{'--kpi-from':'var(--glow-frost-from)','--kpi-to':'var(--glow-frost-to)','--kpi-glow':'var(--glow-frost)','--kpi-tint':'rgba(44, 135, 230, 0.16)'} as CSSProperties}>
@@ -101,10 +101,10 @@ export function AchievementTracker(){
      <span className="ach265-kpi-label">Verified Story Progress</span>
     </div>
     <div className="ach265-kpi-value">
-     <strong>{published.reduce((sum,{state})=>sum+(state?.count||0),0)}</strong>
+     <strong>{d.ready?published.reduce((sum,{state})=>sum+(state?.count||0),0):'—'}</strong>
      <span>story units</span>
     </div>
-    <p className="ach265-kpi-sub">{d.ready?'Verified against the live English canon':'Syncing chapter catalog…'}</p>
+    <p className="ach265-kpi-sub">{d.ready?'Verified against the live English canon':d.catalogStatus==='error'?'Chapter catalog temporarily unavailable':'Syncing chapter catalog…'}</p>
    </article>
 
    <article className="ach265-kpi-card" style={{'--kpi-from':syncInfo.from,'--kpi-to':syncInfo.to,'--kpi-glow':syncInfo.glow,'--kpi-tint':syncInfo.tint} as CSSProperties}>
@@ -151,7 +151,7 @@ export function AchievementTracker(){
    })}
   </div>
 
-  <details className="achievement211-future">
+  {d.ready&&<details className="achievement211-future">
    <summary>
     <span className="ach265-future-title">
      <Sparkles size={15} aria-hidden="true"/>
@@ -166,7 +166,7 @@ export function AchievementTracker(){
     <p>These milestones open automatically as upcoming volumes are published.</p>
     <div className="ach265-future-chips">{forthcoming.map(m=><span key={m.id}>{m.title}</span>)}</div>
    </div>
-  </details>
+  </details>}
  </section>
  </>;
 }
